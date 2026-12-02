@@ -9,7 +9,7 @@ nodes:
     layout: {mode: auto, gap: 1.8}
     parts:
       - {id: user, shape: person, label: "User", geom: {w: 110, d: 90, h: 35}}
-      - {id: api, shape: rectangle, label: "API", geom: {w: 110, d: 90, h: 35}}
+      - {id: api, shape: rectangle, label: "Public API", geom: {w: 110, d: 90, h: 35}}
       - {id: db, shape: cylinder, label: "Database", geom: {w: 110, d: 90, h: 35}}
     connectors:
       - {from: user, to: api, routing: orthogonal, arrow: triangle}
