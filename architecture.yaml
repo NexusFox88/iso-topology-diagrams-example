@@ -1,0 +1,16 @@
+# Keep this source for your next edit.
+canvas: {background: "#fafbf7", padding: 50, projection: iso}
+theme:
+  text: {size: 22, family: "Source Sans Pro", color: "#263e33"}
+  palette: {top: "#aec69f", left: "#759e85", right: "#a8c0a1"}
+nodes:
+  scene:
+    shape: composite
+    layout: {mode: auto, gap: 1.8}
+    parts:
+      - {id: user, shape: person, label: "User", geom: {w: 110, d: 90, h: 35}}
+      - {id: api, shape: rectangle, label: "API", geom: {w: 110, d: 90, h: 35}}
+      - {id: db, shape: cylinder, label: "Database", geom: {w: 110, d: 90, h: 35}}
+    connectors:
+      - {from: user, to: api, routing: orthogonal, arrow: triangle}
+      - {from: api, to: db, routing: orthogonal, arrow: triangle}

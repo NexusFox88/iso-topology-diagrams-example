@@ -1,0 +1,33 @@
+# Editable architecture, kept current by CI
+
+A small, working iso-topology example: edit `architecture.yaml`, push the change,
+and GitHub Actions redraws `docs/architecture.svg`. This is a maintainer-created
+reference project, not an independent customer adoption.
+
+![Service architecture](docs/architecture.svg)
+
+## Try a change
+
+1. Fork this repository and enable Actions. Change the API label in
+   `architecture.yaml` to the name of your service.
+2. Open a pull request. CI builds the pinned renderer and attaches the updated
+   SVG as `architecture-svg`; inspect that artifact before merging.
+3. After merging, the main-branch workflow commits the regenerated image. Reload
+   this README and check that the label matches your source.
+
+Fork pull requests never push changes. Branch protection may reject the bot's
+main-branch update; in that case download the artifact and commit it through your
+normal review process. The workflow does not bypass repository rules.
+
+## Local workflow
+
+Install the renderer from the pinned revision in `.github/workflows/diagrams.yml`,
+then run `scripts/render.sh`. Or set `ISOTOPO_BIN=/absolute/path/to/isotopo`.
+Retain both the YAML and SVG in Git. Use `isotopo serve architecture.yaml` for
+local Studio; parseable source edits automatically save to the bound file.
+
+- [Try without installing](https://nexusfox88.github.io/iso-topology/)
+- [Renderer and license](https://github.com/NexusFox88/iso-topology)
+- [Workflow evidence](https://iso-topology.mintlify.site/agent/evaluation)
+
+Apache-2.0. No credentials, source uploads, or model API calls are needed to render.

@@ -1,0 +1,41 @@
+name: Update architecture diagram
+on:
+  push:
+    branches: [main]
+    paths: ['architecture.yaml', 'scripts/render.sh', '.github/workflows/diagrams.yml']
+  pull_request:
+    paths: ['architecture.yaml', 'scripts/render.sh', '.github/workflows/diagrams.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: NexusFox88/iso-topology
+          ref: 28ee6d3f54e124be3d1af8e14fd96d088dab4bd0
+          path: .renderer
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: .renderer/go.mod
+      - name: Build pinned renderer
+        run: cd .renderer && go build -o "$RUNNER_TEMP/isotopo" ./cmd/isotopo
+      - name: Render from current source
+        run: ISOTOPO_BIN="$RUNNER_TEMP/isotopo" scripts/render.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: architecture-svg
+          path: docs/architecture.svg
+      - name: Update documentation on main
+        if: github.event_name != 'pull_request'
+        run: |
+          if ! git diff --quiet -- docs/architecture.svg; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -am 'docs: redraw architecture from source'
+            git push
+          fi
