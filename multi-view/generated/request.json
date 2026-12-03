@@ -18,7 +18,7 @@
             "h": 20
           },
           "offset": {
-            "wx": 120,
+            "wx": 240,
             "wy": 0
           },
           "style": {
@@ -43,7 +43,7 @@
             "h": 20
           },
           "offset": {
-            "wx": 120,
+            "wx": 240,
             "wy": 150
           },
           "style": {
@@ -107,6 +107,31 @@
               "width": 2
             }
           }
+        },
+        {
+          "id": "pod_c",
+          "shape": "rectangle",
+          "label": "Pod C",
+          "geom": {
+            "w": 160,
+            "d": 70,
+            "h": 20
+          },
+          "offset": {
+            "wx": 480,
+            "wy": 300
+          },
+          "style": {
+            "palette": {
+              "top": "#FFFFFF",
+              "left": "#E2E8F0",
+              "right": "#E2E8F0"
+            },
+            "stroke": {
+              "color": "#0F766E",
+              "width": 2
+            }
+          }
         }
       ],
       "connectors": [
@@ -133,6 +158,16 @@
         {
           "from": "service",
           "to": "pod_b",
+          "routing": "orthogonal",
+          "arrow": "triangle",
+          "stroke": {
+            "color": "#0F766E",
+            "width": 2.5
+          }
+        },
+        {
+          "from": "service",
+          "to": "pod_c",
           "routing": "orthogonal",
           "arrow": "triangle",
           "stroke": {
