@@ -1,0 +1,8 @@
+{
+  "scope": "Illustrative application in one namespace; in-cluster client; selector-based Service.",
+  "state": "Steady state with one active ReplicaSet. No live-cluster discovery.",
+  "pods": [
+    {"id": "pod_a", "label": "Pod A"},
+    {"id": "pod_b", "label": "Pod B"}
+  ]
+}
