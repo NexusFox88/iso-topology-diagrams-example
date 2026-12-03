@@ -1,0 +1,53 @@
+name: Update shared-inventory views
+on:
+  push:
+    branches: [main]
+    paths: ['multi-view/**', 'scripts/views.py', 'scripts/test_views.py', 'scripts/render-views.sh', '.github/workflows/multi-view.yml']
+  pull_request:
+    paths: ['multi-view/**', 'scripts/views.py', 'scripts/test_views.py', 'scripts/render-views.sh', '.github/workflows/multi-view.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: multi-view-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test shared identities, propagation and drift detection
+        run: python3 -m unittest discover -s scripts -p test_views.py -v
+      - uses: actions/checkout@v4
+        with:
+          repository: NexusFox88/iso-topology
+          ref: d9da59f4e810644db79b3623ae30a5e101bc63c9
+          path: .renderer
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: .renderer/go.mod
+      - name: Build pinned renderer
+        run: cd .renderer && go build -o "$RUNNER_TEMP/isotopo" ./cmd/isotopo
+      - name: Generate and render both views
+        run: ISOTOPO_BIN="$RUNNER_TEMP/isotopo" bash scripts/render-views.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shared-inventory-views
+          path: |
+            multi-view/inventory.json
+            multi-view/generated/
+            docs/multi-view/
+      - name: Update generated files on main
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          git add -- multi-view/generated docs/multi-view
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'docs: regenerate shared-inventory views'
+            git push
+          fi

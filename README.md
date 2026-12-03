@@ -19,6 +19,16 @@ Fork pull requests never push changes. Branch protection may reject the bot's
 main-branch update; in that case download the artifact and commit it through your
 normal review process. The workflow does not bypass repository rules.
 
+## Keep multiple views consistent
+
+The [shared-inventory example](multi-view/README.md) generates a Kubernetes
+request view and an ownership view from one Pod list. Change an ID or label once,
+then regenerate both JSON documents and SVGs. Its separate workflow tests shared
+identity and drift detection and attaches both views to pull requests.
+
+This example-specific generator is included in the repository; it is not an
+automatic cluster-import or cross-view synchronization feature of the renderer.
+
 ## Local workflow
 
 Install the renderer from the pinned revision in `.github/workflows/diagrams.yml`,
