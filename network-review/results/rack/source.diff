@@ -1,0 +1,16 @@
+--- base.yaml
++++ candidate.yaml
+@@ -394,13 +394,6 @@
+       stroke:
+         color: '#76DCED'
+         width: 4
+-    - from: leaf_a.port-right
+-      to: rack_a.port-left
+-      routing: orthogonal2
+-      arrow: triangle
+-      stroke:
+-        color: '#DAE6F4'
+-        width: 4
+     - from: leaf_b.port-left
+       to: rack_b.port-right
+       routing: orthogonal2

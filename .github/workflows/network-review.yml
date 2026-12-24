@@ -34,6 +34,10 @@ jobs:
             initial=$(git log --diff-filter=A -1 --format=%H -- "$project")
             git show "$initial:$project" > "$RUNNER_TEMP/base.isotopo.json"
             python3 network-review/check.py --replay "$RUNNER_TEMP/base.isotopo.json"
+            # Verify the public snapshots even when Actions downloads expire.
+            for snapshot in network-review/results/*/{review.*,after.isotopo.json,source.diff,*/topology.svg}; do
+              cmp "$snapshot" "tmp/network-review/${snapshot#network-review/results/}"
+            done
           fi
       - uses: actions/upload-artifact@v4
         if: always()

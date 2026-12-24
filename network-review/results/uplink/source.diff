@@ -1,0 +1,16 @@
+--- base.yaml
++++ candidate.yaml
+@@ -366,13 +366,6 @@
+           size: 36
+           orient: iso
+     connectors:
+-    - from: spine_a.port-right
+-      to: leaf_a.port-left
+-      routing: orthogonal2
+-      arrow: triangle
+-      stroke:
+-        color: '#FFCD78'
+-        width: 4
+     - from: spine_a.port-front
+       to: leaf_b.port-back
+       routing: orthogonal2

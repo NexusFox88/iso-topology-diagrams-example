@@ -1,0 +1,5 @@
+Nodes: 0 added, 0 removed, 0 moved in saved layout
+Connections: 0 added, 1 removed, 5 preserved
+  - spine_a.port-right → leaf_a.port-left
+Routes: 5 unchanged, 0 changed, 0 unverified
+  warning iso-route-clearance-unresolved iso routes: uncertain opaque body coverage

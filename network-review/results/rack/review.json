@@ -1,0 +1,35 @@
+{
+  "nodes": {},
+  "connections": {
+    "removed": [
+      {
+        "from": "leaf_a.port-right",
+        "to": "rack_a.port-left"
+      }
+    ],
+    "preserved": 5
+  },
+  "routes": {
+    "unchanged": 5
+  },
+  "before": {
+    "defects": [
+      {
+        "kind": "iso-route-clearance-unresolved",
+        "severity": "warning",
+        "location": "iso routes",
+        "message": "uncertain opaque body coverage"
+      }
+    ]
+  },
+  "after": {
+    "defects": [
+      {
+        "kind": "iso-route-clearance-unresolved",
+        "severity": "warning",
+        "location": "iso routes",
+        "message": "uncertain opaque body coverage"
+      }
+    ]
+  }
+}

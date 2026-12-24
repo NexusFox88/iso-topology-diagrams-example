@@ -10,6 +10,16 @@ removes one link. Five remain. Can Rack 01 still reach the network?
 Both exports come from [fabric.isotopo.json](fabric.isotopo.json).
 [Compare them at full size](https://iso-topology.beauty/solutions/data-center-network).
 
+## Check the two proposals
+
+| A · Take one uplink offline | B · Disconnect the rack |
+|---|---|
+| [![Spine B still reaches Leaf A and Rack 01](results/uplink/top/topology.svg)](results/uplink/top/topology.svg) | [![The white link to Rack 01 is gone](results/rack/top/topology.svg)](results/rack/top/topology.svg) |
+| [2.5D view](results/uplink/iso/topology.svg) · [Project](results/uplink/after.isotopo.json) · [Source diff](results/uplink/source.diff) · [Review](results/uplink/review.txt) | [2.5D view](results/rack/iso/topology.svg) · [Project](results/rack/after.isotopo.json) · [Source diff](results/rack/source.diff) · [Review](results/rack/review.txt) |
+
+These snapshots came from [the first CI replay](https://github.com/NexusFox88/iso-topology-diagrams-example/actions/runs/51581519212).
+The workflow compares them with a fresh replay on the pinned CLI.
+
 ## Replay both edits
 
 From the root of this repository, with Python 3.9+, Node.js 20+ and tar available, run
