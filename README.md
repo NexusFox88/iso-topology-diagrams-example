@@ -1,10 +1,16 @@
 # Editable architecture, kept current by CI
 
 A small, working iso-topology example: edit `architecture.yaml`, push the change,
-and GitHub Actions redraws `docs/architecture.svg`. This is a maintainer-created
-reference project, not an independent customer adoption.
+and GitHub Actions redraws `docs/architecture.svg`. This repository contains working examples
+maintained by the iso-topology team.
 
 ![Service architecture](docs/architecture.svg)
+
+## Which cable did the agent remove?
+
+[Replay a network change in Git](network-review/README.md). One project renders
+a flat topology for checking links and a 2.5D diagram for locating racks.
+Both proposed edits remove one cable. Only one leaves Rack 01 connected.
 
 ## Try a change
 
@@ -38,6 +44,6 @@ local Studio; parseable source edits automatically save to the bound file.
 
 - [Try without installing](https://nexusfox88.github.io/iso-topology/)
 - [Renderer and license](https://github.com/NexusFox88/iso-topology)
-- [Workflow evidence](https://iso-topology.mintlify.site/agent/evaluation)
+- [Workflow evidence](https://iso-topology.beauty/evaluation)
 
 Apache-2.0. No credentials, source uploads, or model API calls are needed to render.

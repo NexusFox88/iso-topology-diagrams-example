@@ -22,7 +22,7 @@ is an access abstraction, not a separate application process on every packet pat
 conceptual replicas in both views. This is a steady state with one active
 ReplicaSet; a rollout needs its own state-specific view.
 
-The [Kubernetes tutorial](https://iso-topology.mintlify.site/examples/kubernetes-architecture)
+The [Kubernetes tutorial](https://iso-topology.beauty/examples/kubernetes-architecture)
 explains the domain relationships and links to the official Kubernetes sources.
 This repository focuses on keeping the two authored models consistent.
 
