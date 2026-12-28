@@ -1,5 +1,7 @@
 # Can the stable CLI still open my edited diagram?
 
+[简体中文](README.zh-CN.md) · [Recover a draft](../recover.md)
+
 This check is for a trusted [Office C17 preview](../try.md) after `node office.mjs start`. It renders a temporary copy of the project in plan and isometric views with both the stable CLI and the preview. It checks the original bytes again before reporting success.
 
 Use Node.js 22 or later on macOS Apple silicon, Windows x64 or Linux x64. Download or clone this repository. In `office-wiring/reopen` run the following commands. Replace the last argument with your extracted **Office C17** folder.

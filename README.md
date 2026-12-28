@@ -14,6 +14,8 @@ maintained by the iso-topology team.
 Two proposals connect the same devices. Only one names the correct jack.
 The read-only workflow compares both drawings with the ticket on the base branch.
 
+[Keep both changes when two editors save the same project](office-wiring/recover.md) · [双编辑器冲突恢复](office-wiring/recover.zh-CN.md)
+
 ## Which cable did the agent remove?
 
 [Replay a network change in Git](network-review/README.md). One project renders

@@ -25,6 +25,8 @@
 
 想在编辑器里操作，另解压一份并执行 `node office.mjs start`。在 VS Code 用 **Extensions: Install from VSIX…** 安装随包扩展，打开 `Office/Network/office.isotopo.json`。在 Obsidian 桌面版把 **Office** 作为笔记库打开，确认信任后启用内含的插件。从 **Cable schedule** 跳到 **Rack view**，两篇笔记共用同一个工程。关闭编辑器前请先保存自己的修改。
 
+[同事先保存了，怎么找回我的草稿？](recover.zh-CN.md) · [验证旧版能否打开工程](reopen/README.zh-CN.md)
+
 ## 在项目里试用 SDK
 
 [下载 SDK 示例](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/SDK-preview.zip)。网页示例自带渲染器。Node 示例需要将 `ISOTOPO_BINARY` 指向桌面包里的 `bin/isotopo`（Windows 为 `isotopo.exe`）。也可以在包含 package.json 的新目录里直接从这次预览版安装同一个包。

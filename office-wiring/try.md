@@ -25,6 +25,8 @@ From **Office C17**, run each command separately. These commands use the include
 
 To try the editors, use a second extraction and run `node office.mjs start`. Install the bundled VSIX in VS Code with **Extensions: Install from VSIX…** and open `Office/Network/office.isotopo.json`. In Obsidian Desktop, open **Office** as a vault. Enable the included plugin if you trust it. Follow **Cable schedule** to **Rack view**. The two notes read the same project. Save separate work before closing either editor.
 
+[Recover a draft after a teammate saves](recover.md) · [Reopen the file with the stable CLI](reopen/README.md)
+
 ## Use the SDK
 
 [Download the SDK examples](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/SDK-preview.zip). The web example includes a browser renderer. For Node, point `ISOTOPO_BINARY` at the desktop kit’s `bin/isotopo` (`isotopo.exe` on Windows). In a new folder with a package.json, install the same tarball directly from this release.
