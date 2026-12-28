@@ -59,6 +59,33 @@ git push
 The same check should pass. Close the practice PR without merging to keep
 the original A08 baseline available.
 
+## Keep one comment as the diagram changes
+
+[See the comment on PR #4](https://github.com/NexusFox88/iso-topology-diagrams-example/pull/4#issuecomment-8146283377).
+The first review rejected B07. After the correction the same comment showed
+a pass, with eight routes unchanged and no devices moved.
+
+The wiring check runs without posting. To preview a summary in your own
+personal fork, open a pull request **within that fork**, targeting `main`.
+
+1. Wait for **Check the C17 wiring change** to finish. Copy the numeric run
+   ID from the URL after `/actions/runs/`. Use the original run, even when
+   the diagram failed the check. A build error with no receipt cannot be reviewed.
+2. As the fork owner, open **Actions → Preview a C17 review → Run workflow**.
+   Choose `main`, enter the PR number and run ID, and leave the comment box
+   unchecked. Read the preview on the workflow summary page.
+3. To put that result on the PR, run it again with the comment box checked.
+   Repeat with a new run ID after the next edit. If either commit changed,
+   use a fresh wiring check. Repeating the same result leaves the comment alone.
+
+[The verifier](../.github/workflows/office-summary.yml) reads only the receipt
+from the artifact. It rebuilds the decision from the two Git objects with
+the policy on `main`. Only the optional comment job has permission to write
+to pull requests. That job loads the pinned Action and checks the latest
+commits again before writing. It never checks out the proposed project.
+A successful preview means the decision was verified. The wiring check still
+decides whether the change passed.
+
 ## Use your own ticket
 
 [The workflow](../.github/workflows/office-wiring.yml) pins the
