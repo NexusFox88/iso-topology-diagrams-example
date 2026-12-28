@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "format": "yaml",
+  "source": "# Keep the original 24 positions, route choices and embedded storefront mark.\ncanvas:\n  background: '#101925'\n  padding: 65\n  iconMode: face\n  aspectRatio: -1\ntheme:\n  text:\n    family: Source Sans Pro\n    size: 36\nnodes:\n  scene:\n    shape: composite\n    parts:\n    - id: web\n      label: Web\n      shape: rectangle\n      icon: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZmlsbD0iIzBmNDM2MCIgZD0iTTQgOWg0MHY5SDE4djhoMjZ2MTNINHoiLz48cGF0aCBmaWxsPSIjZTBmNmZmIiBkPSJNMjggMTJoMTJ2M0gyOHoiLz48L3N2Zz4=\n      offset:\n        wx: 0\n        wy: 0\n        wz: 0\n      geom:\n        w: 210\n        d: 184\n        h: 38\n      style:\n        palette:\n          top: '#bce7fc'\n          left: '#6293b9'\n          right: '#89b7d9'\n        text:\n          color: '#14324a'\n          weight: '600'\n          size: 36\n          orient: iso\n        stroke:\n          color: '#6bacc9'\n          width: 2\n    - id: cdn\n      label: CDN\n      shape: rectangle\n      icon: iso://glyph/globe/d1e4f9\n      offset:\n        wx: 332\n        wy: 0\n        wz: 0\n      geom:\n        w: 210\n        d: 184\n        h: 38\n      style:\n        palette:\n          top: '#243449'\n          left: '#172338'\n          right: '#1e2c43'\n        text:\n          color: '#eff7ff'\n          weight: '600'\n          size: 36\n          orient: iso\n        stroke:\n          color: '#6589ad'\n          width: 2\n    - id: waf\n      label: WAF\n      shape: rectangle\n      icon: iso://glyph/shield/d1e4f9\n      offset:\n        wx: 664\n        wy: 0\n        wz: 0\n      geom:\n        w: 210\n        d: 184\n        h: 38\n      style:\n        palette:\n          top: '#243449'\n          left: '#172338'\n          right: '#1e2c43'\n        text:\n          color: '#eff7ff'\n          weight: '600'\n          size: 36\n          orient: iso\n        stroke:\n          color: '#6589ad'\n          width: 2\n    - id: auth\n      label: Auth\n      shape: rectangle\n      icon: iso://glyph/lock/d1e4f9\n      offset:\n        wx: 996\n        wy: 0\n        wz: 0\n      geom:\n        w: 210\n        d: 184\n        h: 38\n      style:\n        palette:\n          top: '#243449'\n          left: '#172338'\n          right: '#1e2c43'\n        text:\n          color: '#eff7ff'\n          weight: '600'\n          size: 36\n          orient: iso\n        stroke:\n          color: '#6589ad'\n          width: 2\n    - id: users\n      label: Users\n      shape: rectangle\n      icon: iso://glyph/user/d1e4f9\n      offset:\n        wx: 1328\n        wy: 0\n        wz: 0\n      geom:\n        w: 210\n        d: 184\n        h: 38\n      style:\n        palette:\n          top: '#243449'\n          left: '#172338'\n          right: '#1e2c43'\n        text:\n          color: '#eff7ff'\n          weight: '600'\n          size: 36\n          orient: iso\n        stroke:\n          color: '#6589ad'\n          width: 2\n    - id: mobile\n      label: Mobile\n      shape: rectangle\n      icon: iso://glyph/mobile/d4f9ff\n      offset:\n        wx: 0\n        wy: 332\n        wz: 0\n      geom:\n        w: 210\n        d: 184\n        h: 38\n      style:\n        palette:\n          top: '#174566'\n          left: '#122d4a'\n          right: '#163756'\n        text:\n          color: '#eff7ff'\n          weight: '600'\n          size: 36\n          orient: iso\n        stroke:\n          color: '#60b9ef'\n          width: 2\n    - id: lb\n      label: LB\n      shape: rectangle\n      icon: iso://glyph/layers/d4f9ff\n      offset:\n        wx: 332\n        wy: 332\n        wz: 0\n      geom:\n        w: 210\n        d: 184\n        h: 38\n      style:\n        palette:\n          top: '#174566'\n          left: '#122d4a'\n          right: '#163756'\n        text:\n          color: '#eff7ff'\n          weight: '600'\n          size: 36\n          orient: iso\n        stroke:\n          color: '#60b9ef'\n          width: 2\n    - id: api\n      label: API\n      shape: rectangle\n      icon: iso://glyph/code/d4f9ff\n      offset:\n        wx: 664\n        wy: 332\n        wz: 0\n      geom:\n        w: 210\n        d: 184\n        h: 38\n      style:\n        palette:\n          top: '#174566'\n          left: '#122d4a'\n          right: '#163756'\n        text:\n          color: '#eff7ff'\n          weight: '600'\n          size: 36\n          orient: iso\n        stroke:\n          color: '#60b9ef'\n          width: 2\n    - id: orders\n      label: Orders\n      shape: rectangle\n      icon: iso://glyph/table/d4f9ff\n      offset:\n        wx: 996\n        wy: 332\n        wz: 0\n      geom:\n        w: 210\n        d: 184\n        h: 38\n      style:\n        palette:\n          top: '#174566'\n          left: '#122d4a'\n          right: '#163756'\n        text:\n          color: '#eff7ff'\n          weight: '600'\n          size: 36\n          orient: iso\n        stroke:\n          color: '#60b9ef'\n          width: 2\n    - id: replica\n      label: Replica\n      shape: rectangle\n      icon: iso://glyph/database/d4f9ff\n      offset:\n        wx: 1328\n        wy: 332\n        wz: 0\n      geom:\n        w: 210\n        d: 184\n        h: 38\n      style:\n        palette:\n          top: '#174566'\n          left: '#122d4a'\n          right: '#163756'\n        text:\n          color: '#eff7ff'\n          weight: '600'\n          size: 36\n          orient: iso\n        stroke:\n          color: '#60b9ef'\n          width: 2\n    - id: mail\n      label: Mail\n      shape: rectangle\n      icon: iso://glyph/doc/c1fee7\n      offset:\n        wx: 0\n        wy: 664\n        wz: 0\n      geom:\n        w: 210\n        d: 184\n        h: 38\n      style:\n        palette:\n          top: '#254447'\n          left: '#132d33'\n          right: '#163b3d'\n        text:\n          color: '#eff7ff'\n          weight: '600'\n          size: 36\n          orient: iso\n        stroke:\n          color: '#56c9b0'\n          width: 2\n    - id: queue\n      label: Queue\n      shape: rectangle\n      icon: iso://glyph/queue/c1fee7\n      offset:\n        wx: 332\n        wy: 664\n        wz: 0\n      geom:\n        w: 210\n        d: 184\n        h: 38\n      style:\n        palette:\n          top: '#254447'\n          left: '#132d33'\n          right: '#163b3d'\n        text:\n          color: '#eff7ff'\n          weight: '600'\n          size: 36\n          orient: iso\n        stroke:\n          color: '#56c9b0'\n          width: 2\n    - id: outbox\n      label: Outbox\n      shape: rectangle\n      icon: iso://glyph/stream/c1fee7\n      offset:\n        wx: 996\n        wy: 664\n        wz: 0\n      geom:\n        w: 210\n        d: 184\n        h: 38\n      style:\n        palette:\n          top: '#254447'\n          left: '#132d33'\n          right: '#163b3d'\n        text:\n          color: '#eff7ff'\n          weight: '600'\n          size: 36\n          orient: iso\n        stroke:\n          color: '#56c9b0'\n          width: 2\n    - id: broker\n      label: Broker\n      shape: rectangle\n      icon: iso://glyph/queue/c1fee7\n      offset:\n        wx: 1328\n        wy: 664\n        wz: 0\n      geom:\n        w: 210\n        d: 184\n        h: 38\n      style:\n        palette:\n          top: '#254447'\n          left: '#132d33'\n          right: '#163b3d'\n        text:\n          color: '#eff7ff'\n          weight: '600'\n          size: 36\n          orient: iso\n        stroke:\n          color: '#56c9b0'\n          width: 2\n    - id: smtp\n      label: SMTP\n      shape: rectangle\n      icon: iso://glyph/cloud/eee4ff\n      offset:\n        wx: 0\n        wy: 996\n        wz: 0\n      geom:\n        w: 210\n        d: 184\n        h: 38\n      style:\n        palette:\n          top: '#44375d'\n          left: '#241d42'\n          right: '#3b2854'\n        text:\n          color: '#eff7ff'\n          weight: '600'\n          size: 36\n          orient: iso\n        stroke:\n          color: '#aa96dc'\n          width: 2\n    - id: billing\n      label: Billing\n      shape: rectangle\n      icon: iso://glyph/key/eee4ff\n      offset:\n        wx: 332\n        wy: 996\n        wz: 0\n      geom:\n        w: 210\n        d: 184\n        h: 38\n      style:\n        palette:\n          top: '#44375d'\n          left: '#241d42'\n          right: '#3b2854'\n        text:\n          color: '#eff7ff'\n          weight: '600'\n          size: 36\n          orient: iso\n        stroke:\n          color: '#aa96dc'\n          width: 2\n    - id: worker\n      label: Worker\n      shape: rectangle\n      icon: iso://glyph/cpu/eee4ff\n      offset:\n        wx: 664\n        wy: 996\n        wz: 0\n      geom:\n        w: 210\n        d: 184\n        h: 38\n      style:\n        palette:\n          top: '#44375d'\n          left: '#241d42'\n          right: '#3b2854'\n        text:\n          color: '#eff7ff'\n          weight: '600'\n          size: 36\n          orient: iso\n        stroke:\n          color: '#aa96dc'\n          width: 2\n    - id: ledger\n      label: Ledger\n      shape: rectangle\n      icon: iso://glyph/table/eee4ff\n      offset:\n        wx: 996\n        wy: 996\n        wz: 0\n      geom:\n        w: 210\n        d: 184\n        h: 38\n      style:\n        palette:\n          top: '#44375d'\n          left: '#241d42'\n          right: '#3b2854'\n        text:\n          color: '#eff7ff'\n          weight: '600'\n          size: 36\n          orient: iso\n        stroke:\n          color: '#aa96dc'\n          width: 2\n    - id: events\n      label: Events\n      shape: rectangle\n      icon: iso://glyph/stream/eee4ff\n      offset:\n        wx: 1328\n        wy: 996\n        wz: 0\n      geom:\n        w: 210\n        d: 184\n        h: 38\n      style:\n        palette:\n          top: '#44375d'\n          left: '#241d42'\n          right: '#3b2854'\n        text:\n          color: '#eff7ff'\n          weight: '600'\n          size: 36\n          orient: iso\n        stroke:\n          color: '#aa96dc'\n          width: 2\n    - id: logs\n      label: Logs\n      shape: rectangle\n      icon: iso://glyph/terminal/d0e1ef\n      offset:\n        wx: 0\n        wy: 1328\n        wz: 0\n      geom:\n        w: 210\n        d: 184\n        h: 38\n      style:\n        palette:\n          top: '#29374b'\n          left: '#182136'\n          right: '#222d42'\n        text:\n          color: '#eff7ff'\n          weight: '600'\n          size: 36\n          orient: iso\n        stroke:\n          color: '#607f9c'\n          width: 2\n    - id: index\n      label: Index\n      shape: rectangle\n      icon: iso://glyph/search/d0e1ef\n      offset:\n        wx: 332\n        wy: 1328\n        wz: 0\n      geom:\n        w: 210\n        d: 184\n        h: 38\n      style:\n        palette:\n          top: '#29374b'\n          left: '#182136'\n          right: '#222d42'\n        text:\n          color: '#eff7ff'\n          weight: '600'\n          size: 36\n          orient: iso\n        stroke:\n          color: '#607f9c'\n          width: 2\n    - id: audit\n      label: Audit\n      shape: rectangle\n      icon: iso://glyph/shield/d0e1ef\n      offset:\n        wx: 664\n        wy: 1328\n        wz: 0\n      geom:\n        w: 210\n        d: 184\n        h: 38\n      style:\n        palette:\n          top: '#29374b'\n          left: '#182136'\n          right: '#222d42'\n        text:\n          color: '#eff7ff'\n          weight: '600'\n          size: 36\n          orient: iso\n        stroke:\n          color: '#607f9c'\n          width: 2\n    - id: lake\n      label: Lake\n      shape: rectangle\n      icon: iso://glyph/lake/d0e1ef\n      offset:\n        wx: 996\n        wy: 1328\n        wz: 0\n      geom:\n        w: 210\n        d: 184\n        h: 38\n      style:\n        palette:\n          top: '#29374b'\n          left: '#182136'\n          right: '#222d42'\n        text:\n          color: '#eff7ff'\n          weight: '600'\n          size: 36\n          orient: iso\n        stroke:\n          color: '#607f9c'\n          width: 2\n    - id: reports\n      label: Reports\n      shape: rectangle\n      icon: iso://glyph/chart/d0e1ef\n      offset:\n        wx: 1328\n        wy: 1328\n        wz: 0\n      geom:\n        w: 210\n        d: 184\n        h: 38\n      style:\n        palette:\n          top: '#29374b'\n          left: '#182136'\n          right: '#222d42'\n        text:\n          color: '#eff7ff'\n          weight: '600'\n          size: 36\n          orient: iso\n        stroke:\n          color: '#607f9c'\n          width: 2\n    connectors:\n    - from: web.port-right\n      to: cdn.port-left\n      arrow: triangle\n      routing: orthogonal2\n      stroke:\n        color: '#b2cde0'\n        width: 6\n    - from: cdn.port-right\n      to: waf.port-left\n      arrow: triangle\n      routing: orthogonal2\n      stroke:\n        color: '#b2cde0'\n        width: 6\n    - from: waf.port-front\n      to: api.port-back\n      arrow: triangle\n      routing: orthogonal2\n      stroke:\n        color: '#b2cde0'\n        width: 6\n    - from: api.port-right\n      to: orders.port-left\n      arrow: triangle\n      routing: orthogonal2\n      stroke:\n        color: '#b2cde0'\n        width: 6\n    - from: orders.port-right\n      to: replica.port-left\n      arrow: triangle\n      routing: orthogonal2\n      stroke:\n        color: '#b2cde0'\n        width: 6\n    - from: mobile.port-right\n      to: lb.port-left\n      arrow: triangle\n      routing: orthogonal2\n      stroke:\n        color: '#b2cde0'\n        width: 6\n    - from: lb.port-right\n      to: api.port-left\n      arrow: triangle\n      routing: orthogonal2\n      stroke:\n        color: '#b2cde0'\n        width: 6\n    - from: waf.port-right\n      to: auth.port-left\n      arrow: triangle\n      routing: orthogonal2\n      stroke:\n        color: '#b2cde0'\n        width: 6\n    - from: auth.port-right\n      to: users.port-left\n      arrow: triangle\n      routing: orthogonal2\n      stroke:\n        color: '#b2cde0'\n        width: 6\n    - from: orders.port-front\n      to: outbox.port-back\n      arrow: triangle\n      routing: orthogonal2\n      stroke:\n        color: '#b2cde0'\n        width: 6\n    - from: outbox.port-right\n      to: broker.port-left\n      arrow: triangle\n      routing: orthogonal2\n      stroke:\n        color: '#b2cde0'\n        width: 6\n    - from: broker.port-front\n      to: events.port-back\n      arrow: triangle\n      routing: orthogonal2\n      stroke:\n        color: '#b2cde0'\n        width: 6\n    - from: outbox.port-front\n      to: ledger.port-back\n      arrow: triangle\n      routing: orthogonal2\n      stroke:\n        color: '#b2cde0'\n        width: 6\n    - from: events.port-left\n      to: ledger.port-right\n      arrow: triangle\n      routing: orthogonal2\n      stroke:\n        color: '#b2cde0'\n        width: 6\n    - from: ledger.port-left\n      to: worker.port-right\n      arrow: triangle\n      routing: orthogonal2\n      stroke:\n        color: '#b2cde0'\n        width: 6\n    - from: worker.port-left\n      to: billing.port-right\n      arrow: triangle\n      routing: orthogonal2\n      stroke:\n        color: '#b2cde0'\n        width: 6\n    - from: billing.port-back\n      to: queue.port-front\n      arrow: triangle\n      routing: orthogonal2\n      stroke:\n        color: '#b2cde0'\n        width: 6\n    - from: queue.port-left\n      to: mail.port-right\n      arrow: triangle\n      routing: orthogonal2\n      stroke:\n        color: '#b2cde0'\n        width: 6\n    - from: mail.port-front\n      to: smtp.port-back\n      arrow: triangle\n      routing: orthogonal2\n      stroke:\n        color: '#b2cde0'\n        width: 6\n    - from: smtp.port-front\n      to: logs.port-back\n      arrow: triangle\n      routing: orthogonal2\n      stroke:\n        color: '#b2cde0'\n        width: 6\n    - from: logs.port-right\n      to: index.port-left\n      arrow: triangle\n      routing: orthogonal2\n      stroke:\n        color: '#b2cde0'\n        width: 6\n    - from: worker.port-front\n      to: audit.port-back\n      arrow: triangle\n      routing: orthogonal2\n      stroke:\n        color: '#b2cde0'\n        width: 6\n    - from: audit.port-right\n      to: lake.port-left\n      arrow: triangle\n      routing: orthogonal2\n      stroke:\n        color: '#b2cde0'\n        width: 6\n    - from: lake.port-right\n      to: reports.port-left\n      arrow: triangle\n      routing: orthogonal2\n      stroke:\n        color: '#b2cde0'\n        width: 6\n    - from: audit.port-left\n      to: index.port-right\n      arrow: triangle\n      routing: orthogonal2\n      stroke:\n        color: '#b2cde0'\n        width: 6\n    - from: ledger.port-front\n      to: lake.port-back\n      arrow: triangle\n      routing: orthogonal2\n      stroke:\n        color: '#b2cde0'\n        width: 6\n    - from: events.port-front\n      to: reports.port-back\n      arrow: triangle\n      routing: orthogonal2\n      stroke:\n        color: '#b2cde0'\n        width: 6\n",
+  "layout_state": {
+    "presentation": "compact",
+    "purpose": "overview",
+    "display_width": 1600,
+    "version": 1,
+    "positions": {
+      "api": {
+        "x": 664,
+        "y": 332,
+        "z": 0,
+        "w": 210,
+        "d": 184,
+        "h": 38
+      },
+      "audit": {
+        "x": 664,
+        "y": 1328,
+        "z": 0,
+        "w": 210,
+        "d": 184,
+        "h": 38
+      },
+      "auth": {
+        "x": 996,
+        "y": 0,
+        "z": 0,
+        "w": 210,
+        "d": 184,
+        "h": 38
+      },
+      "billing": {
+        "x": 332,
+        "y": 996,
+        "z": 0,
+        "w": 210,
+        "d": 184,
+        "h": 38
+      },
+      "broker": {
+        "x": 1328,
+        "y": 664,
+        "z": 0,
+        "w": 210,
+        "d": 184,
+        "h": 38
+      },
+      "cdn": {
+        "x": 332,
+        "y": 0,
+        "z": 0,
+        "w": 210,
+        "d": 184,
+        "h": 38
+      },
+      "events": {
+        "x": 1328,
+        "y": 996,
+        "z": 0,
+        "w": 210,
+        "d": 184,
+        "h": 38
+      },
+      "index": {
+        "x": 332,
+        "y": 1328,
+        "z": 0,
+        "w": 210,
+        "d": 184,
+        "h": 38
+      },
+      "lake": {
+        "x": 996,
+        "y": 1328,
+        "z": 0,
+        "w": 210,
+        "d": 184,
+        "h": 38
+      },
+      "lb": {
+        "x": 332,
+        "y": 332,
+        "z": 0,
+        "w": 210,
+        "d": 184,
+        "h": 38
+      },
+      "ledger": {
+        "x": 996,
+        "y": 996,
+        "z": 0,
+        "w": 210,
+        "d": 184,
+        "h": 38
+      },
+      "logs": {
+        "x": 0,
+        "y": 1328,
+        "z": 0,
+        "w": 210,
+        "d": 184,
+        "h": 38
+      },
+      "mail": {
+        "x": 0,
+        "y": 664,
+        "z": 0,
+        "w": 210,
+        "d": 184,
+        "h": 38
+      },
+      "mobile": {
+        "x": 0,
+        "y": 332,
+        "z": 0,
+        "w": 210,
+        "d": 184,
+        "h": 38
+      },
+      "orders": {
+        "x": 996,
+        "y": 332,
+        "z": 0,
+        "w": 210,
+        "d": 184,
+        "h": 38
+      },
+      "outbox": {
+        "x": 996,
+        "y": 664,
+        "z": 0,
+        "w": 210,
+        "d": 184,
+        "h": 38
+      },
+      "queue": {
+        "x": 332,
+        "y": 664,
+        "z": 0,
+        "w": 210,
+        "d": 184,
+        "h": 38
+      },
+      "replica": {
+        "x": 1328,
+        "y": 332,
+        "z": 0,
+        "w": 210,
+        "d": 184,
+        "h": 38
+      },
+      "reports": {
+        "x": 1328,
+        "y": 1328,
+        "z": 0,
+        "w": 210,
+        "d": 184,
+        "h": 38
+      },
+      "smtp": {
+        "x": 0,
+        "y": 996,
+        "z": 0,
+        "w": 210,
+        "d": 184,
+        "h": 38
+      },
+      "users": {
+        "x": 1328,
+        "y": 0,
+        "z": 0,
+        "w": 210,
+        "d": 184,
+        "h": 38
+      },
+      "waf": {
+        "x": 664,
+        "y": 0,
+        "z": 0,
+        "w": 210,
+        "d": 184,
+        "h": 38
+      },
+      "web": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 210,
+        "d": 184,
+        "h": 38
+      },
+      "worker": {
+        "x": 664,
+        "y": 996,
+        "z": 0,
+        "w": 210,
+        "d": 184,
+        "h": 38
+      }
+    }
+  }
+}
