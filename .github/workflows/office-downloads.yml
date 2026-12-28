@@ -66,6 +66,17 @@ jobs:
               z.extractall('sdk')
           PY
           if [[ "$RUNNER_OS" == Linux ]]; then chmod +x "Office C17/bin/"*; fi
+      - name: Check out the recovery exercise at the workflow revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: example
+          sparse-checkout: office-wiring/reopen
+          persist-credentials: false
+      - name: Reopen a cable change and a draft with the stable npm CLI
+        working-directory: example/office-wiring/reopen
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node test.mjs "../../../downloads/Office C17"
       - name: Install the local npm tarball and compare the rendered SVG
         run: |
           node integrations/distribution/verify.mjs downloads/sdk --sha256 d1b608a5f63716b2c08e157383e64e2768f28b7f17a8fc34565f801090f36d99

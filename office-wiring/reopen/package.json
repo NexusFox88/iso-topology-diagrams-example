@@ -1,0 +1,8 @@
+{
+  "name": "office-cli-check",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@nexusfox88/iso-topology": "0.29.1"
+  }
+}
