@@ -11,6 +11,23 @@ a wrong jack label. This example also pins the approved source and layout.
 | [Wrong jack](proposals/wrong-jack.isotopo.json) | Access B → Build 02 | C17 · B07 | Reject |
 | [Approved](proposals/approved.isotopo.json) | Access B → Build 02 | C17 · B08 | Pass |
 
+## Inspect a completed run
+
+[Pull request #3](https://github.com/NexusFox88/iso-topology-diagrams-example/pull/3)
+contains both revisions. In the [rejected run](https://github.com/NexusFox88/iso-topology-diagrams-example/actions/runs/52262845699),
+the endpoints pass but the label reads B07. The
+[corrected run](https://github.com/NexusFox88/iso-topology-diagrams-example/actions/runs/52263121636)
+keeps the same eight other routes and moves zero devices.
+
+| B07 · rejected | B08 · approved |
+| --- | --- |
+| [![Plan with C17 marked B07](results/wrong-jack/after-top.svg)](results/wrong-jack/after-top.svg) | [![Plan with C17 corrected to B08](results/approved/after-top.svg)](results/approved/after-top.svg) |
+| [Isometric SVG](results/wrong-jack/after-iso.svg) · [Receipt](results/wrong-jack/receipt.json) | [Isometric SVG](results/approved/after-iso.svg) · [Receipt](results/approved/receipt.json) |
+
+The links above keep the exported drawings and decisions available after the
+run artifacts expire. To reproduce the change with an interactive replay,
+try the two revisions below.
+
 ## Try both revisions
 
 Fork the repository and enable Actions in your copy. From the repository root,

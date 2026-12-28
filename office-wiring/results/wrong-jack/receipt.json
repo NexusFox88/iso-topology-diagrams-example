@@ -1,0 +1,19 @@
+{
+  "base": "6bf682b878f34aaeba152cd1373d1b82a799f7ad",
+  "head": "ec3a0bde2c0c3ef940fd5d326930f0d66622f5d4",
+  "status": "violation",
+  "problems": [
+    "Source includes changes outside the approved patch.",
+    "Expected exactly one label: C17 · B08"
+  ],
+  "endpointStatus": "pass",
+  "policyStatus": "pass",
+  "before": "d6cb125466794342858fa0d2baec22765f1a4d174690f03725be642cf3fa890c",
+  "after": "6853aaf3808661fca12b14a6b088fef453e2db427974d7deb58daa48c5832af1",
+  "added": 1,
+  "removed": 1,
+  "preserved": 8,
+  "unchanged": 8,
+  "moved": 0,
+  "version": "review"
+}

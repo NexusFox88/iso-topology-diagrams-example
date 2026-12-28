@@ -1,0 +1,16 @@
+{
+  "base": "6bf682b878f34aaeba152cd1373d1b82a799f7ad",
+  "head": "49a913bddcbc5019308a9ee8a1536fdcf1ab37f7",
+  "status": "pass",
+  "problems": [],
+  "endpointStatus": "pass",
+  "policyStatus": "pass",
+  "before": "d6cb125466794342858fa0d2baec22765f1a4d174690f03725be642cf3fa890c",
+  "after": "0fe6e0025ef378d479af63bb81d6fe618ae470d3b77ff2843eddd5bbbfa111bf",
+  "added": 1,
+  "removed": 1,
+  "preserved": 8,
+  "unchanged": 8,
+  "moved": 0,
+  "version": "review"
+}
