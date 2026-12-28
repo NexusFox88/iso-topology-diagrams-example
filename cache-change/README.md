@@ -26,3 +26,10 @@ All 24 existing positions and 27 routes stay put. The replay also moves Web
 in a temporary copy and checks that review rejects the unrequested move.
 Rollback means reopening the untouched baseline. Keep Terraform JSON local
 when trying this with your own data.
+
+[PR #6](https://github.com/NexusFox88/iso-topology-diagrams-example/pull/6)
+runs both commands on the proposed drawing. The
+[first run](https://github.com/NexusFox88/iso-topology-diagrams-example/actions/runs/52335235493)
+caught the missing Redis node. The
+[second run](https://github.com/NexusFox88/iso-topology-diagrams-example/actions/runs/52335487420)
+matched the four resources and verified the graph change.
