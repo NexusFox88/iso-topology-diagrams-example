@@ -1,0 +1,106 @@
+name: Try the published C17 downloads
+on: workflow_dispatch
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            archive: linux-amd64
+            target: linux-x64
+          - runner: windows-latest
+            archive: windows-amd64
+            target: win32-x64
+    defaults:
+      run:
+        shell: bash
+    env:
+      RELEASE: https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1
+      ARCHIVE: office-workflow-${{ matrix.archive }}.zip
+      EXTENSION: iso-topology-${{ matrix.target }}.vsix
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        env:
+          GIT_CONFIG_COUNT: 1
+          GIT_CONFIG_KEY_0: core.autocrlf
+          GIT_CONFIG_VALUE_0: 'false'
+        with:
+          repository: NexusFox88/iso-topology
+          ref: c36eab95f50c3097acf8aae2a4f1e885e0aa41a3
+          persist-credentials: false
+          sparse-checkout: |
+            integrations
+            docs/assets/office-network
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Download without signing in and verify the release checksums
+        run: |
+          mkdir downloads
+          cd downloads
+          for file in SHA256SUMS "$ARCHIVE" "$EXTENSION" SDK-preview.zip; do
+            curl -q --proto '=https' -fsSL --retry 3 --max-time 180 "$RELEASE/$file" -o "$file"
+          done
+          echo '633473b23ad24c7987d0c4806fec79eb8050f534d6d98411c405cb66dc3194df  SHA256SUMS' | sha256sum -c -
+          for file in "$ARCHIVE" "$EXTENSION" SDK-preview.zip; do
+            grep -F "  $file" SHA256SUMS | sha256sum -c -
+          done
+          python - <<'PY'
+          import os, zipfile
+          from pathlib import Path
+          with zipfile.ZipFile(os.environ['ARCHIVE']) as z:
+              vsix = Path(os.environ['EXTENSION'])
+              assert z.read('Office C17/' + vsix.name) == vsix.read_bytes()
+              z.extractall()
+          with zipfile.ZipFile('SDK-preview.zip') as z:
+              z.extractall('sdk')
+          PY
+          if [[ "$RUNNER_OS" == Linux ]]; then chmod +x "Office C17/bin/"*; fi
+      - name: Install the local npm tarball and compare the rendered SVG
+        run: |
+          node integrations/distribution/verify.mjs downloads/sdk --sha256 d1b608a5f63716b2c08e157383e64e2768f28b7f17a8fc34565f801090f36d99
+          cd downloads/sdk
+          npm install --ignore-scripts --offline --no-audit --no-fund
+          export ISOTOPO_BINARY="$(node -p "require('path').resolve('../Office C17/bin/isotopo'+(process.platform==='win32'?'.exe':''))")"
+          node demo.mjs
+      - name: Reject B07, accept B08 and restore the original project
+        run: python integrations/test/workflow_kit.py "downloads/$ARCHIVE"
+      - name: Check first launch, editing and proposal review in separate VS Code profiles
+        run: |
+          python -m pip install playwright==1.56.0 Pillow==12.2.0
+          npm ci --prefix integrations --ignore-scripts --no-audit --no-fund
+          (cd integrations && node --input-type=commonjs <<'NODE'
+          const {download} = require('@vscode/test-electron')
+          const cachePath = require('node:path').join(process.env.RUNNER_TEMP, 'code-test')
+          download({version: '1.147.0', cachePath}).then(exe => require('node:fs').writeFileSync('../code-path.txt', exe))
+          NODE
+          )
+          display=()
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            display=(xvfb-run -a --server-args="-screen 0 1600x1050x24")
+          fi
+          export ISOTOPO_MCP_BINARY="$(node -p "require('path').resolve('downloads/Office C17/bin/isotopo-mcp'+(process.platform==='win32'?'.exe':''))")"
+          for mode in walkthrough edit proposal; do
+            opts=()
+            if [[ "$mode" != edit ]]; then opts=("--$mode"); fi
+            "${display[@]}" python integrations/test/vscode_desktop.py "$(cat code-path.txt)" "downloads/$EXTENSION" "screens/$mode" "${opts[@]}"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: success()
+        with:
+          name: office-${{ matrix.target }}-screens
+          path: |
+            screens/*/*.png
+            screens/*/result.json
+          retention-days: 7
+          if-no-files-found: error
