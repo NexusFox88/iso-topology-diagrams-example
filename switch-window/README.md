@@ -32,3 +32,8 @@ Both jacks are free. The second command rejects B07. Replace
 check the approved move. The workflow reads only the proposed file from
 the pull request. Its baseline, command and authorized ports are fixed
 outside the candidate inventory.
+
+[Compare the two revisions in PR #5](https://github.com/NexusFox88/iso-topology-diagrams-example/pull/5/commits).
+The [B07 check](https://github.com/NexusFox88/iso-topology-diagrams-example/actions/runs/52333528820)
+failed. The [B08 check](https://github.com/NexusFox88/iso-topology-diagrams-example/actions/runs/52333841901)
+verified the other 11 cables and all 9 devices.

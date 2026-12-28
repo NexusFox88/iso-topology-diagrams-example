@@ -1,0 +1,39 @@
+name: Check the Redis change against the manifest and the diagram policy
+on:
+  pull_request:
+    paths:
+      - cache-change/diagram.isotopo.json
+permissions:
+  contents: read
+jobs:
+  redis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: NexusFox88/iso-topology
+          ref: c953d018a9a04d4d4b6d781266788d75d8d36bcc
+          path: .tools
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+        with:
+          go-version: '1.26.2'
+          cache: false
+      - name: Check the proposed drawing against the base manifests and change policy
+        env:
+          NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -eu
+          git fetch --no-tags --depth=1 origin "refs/pull/$NUMBER/head"
+          test "$(git rev-parse FETCH_HEAD)" = "$HEAD_SHA"
+          git show "$HEAD_SHA:cache-change/diagram.isotopo.json" > "$RUNNER_TEMP/candidate.isotopo.json"
+          go -C .tools build -trimpath -o "$RUNNER_TEMP/isotopo" ./cmd/isotopo
+          cd cache-change
+          "$RUNNER_TEMP/isotopo" drift "$RUNNER_TEMP/candidate.isotopo.json" bindings.yaml --kubernetes cluster.yaml --terraform values.json
+          "$RUNNER_TEMP/isotopo" verify before.isotopo.json "$RUNNER_TEMP/candidate.isotopo.json" --expect ticket.json
