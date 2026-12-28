@@ -6,7 +6,17 @@ maintained by the iso-topology team.
 
 ![Service architecture](docs/architecture.svg)
 
-[Check which hosts lose their uplink during a switch shutdown](switch-window/) · [Add Redis without moving 24 existing nodes](cache-change/)
+## Which file should I send?
+
+| Who asked? | Open this first | What to check |
+| --- | --- | --- |
+| A manager asking why writes cross zones | [AWS slides and project](https://nexusfox88.github.io/iso-topology/files/7a54f0c031b5440b3ba4d6cf82bf5d30726f28824dc07051794df0794b607487/aws-briefing.zip) | Follow API B to the writer on slide 2. |
+| An installer moving a server cable | [Rack drawings and patch list](https://nexusfox88.github.io/iso-topology/files/738a4c143fd6f1f94b8bee6651461edfebf437517ed8b42a569647303ac1e17e/rack-briefing.zip) | C17 moves from A08 to B08. Leave eth0 connected. |
+| An operator planning a switch shutdown | [Offline rehearsal](https://iso-topology.beauty/guides/switch-shutdown) | Compare the unplugged state with the [approved inventory](switch-window/). |
+| Support asking why the return page loaded before the order existed | [Five views of checkout](https://nexusfox88.github.io/iso-topology/files/9fe5677364a4f5de0fab0126a0dda1bbfb7302ad8bdc3ca2d02166d875e52dc3/payment-views.zip) | Open views.html. Follow the customer and the payment event separately. |
+| A reviewer checking an agent edit | [Redis replay](cache-change/) | [Check the missing service](https://iso-topology.beauty/guides/add-cache-without-reflow) and preserve the original 24 positions. |
+
+[Editor and SDK downloads](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/tag/handoff-preview.1) · [Install the CLI](https://iso-topology.beauty/getting-started/01-install)
 
 ## Can a correct connection still fail review?
 
