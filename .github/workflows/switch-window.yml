@@ -1,0 +1,38 @@
+name: Verify the C17 maintenance ticket
+on:
+  pull_request:
+    paths:
+      - switch-window/proposed.network.yaml
+permissions:
+  contents: read
+jobs:
+  ticket:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: NexusFox88/iso-topology
+          ref: c953d018a9a04d4d4b6d781266788d75d8d36bcc
+          path: .tools
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+        with:
+          go-version: '1.26.2'
+          cache: false
+      - name: Check only the proposed inventory against the trusted move
+        env:
+          NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -eu
+          git fetch --no-tags --depth=1 origin "refs/pull/$NUMBER/head"
+          test "$(git rev-parse FETCH_HEAD)" = "$HEAD_SHA"
+          git show "$HEAD_SHA:switch-window/proposed.network.yaml" > "$RUNNER_TEMP/candidate.yaml"
+          go -C .tools build -trimpath -o "$RUNNER_TEMP/isotopo" ./cmd/isotopo
+          "$RUNNER_TEMP/isotopo" network verify switch-window/current.network.yaml "$RUNNER_TEMP/candidate.yaml" C17 access_a:A08 access_b:B08
+          "$RUNNER_TEMP/isotopo" network impact "$RUNNER_TEMP/candidate.yaml" device:access_a

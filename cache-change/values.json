@@ -1,0 +1,11 @@
+{
+  "format_version": "1.0",
+  "values": {
+    "root_module": {
+      "resources": [
+        {"mode": "managed", "address": "aws_db_instance.orders"},
+        {"mode": "managed", "address": "aws_db_instance.replica"}
+      ]
+    }
+  }
+}

@@ -6,6 +6,8 @@ maintained by the iso-topology team.
 
 ![Service architecture](docs/architecture.svg)
 
+[Check which hosts lose their uplink during a switch shutdown](switch-window/) · [Add Redis without moving 24 existing nodes](cache-change/)
+
 ## Can a correct connection still fail review?
 
 [Try the 60-second cable check](office-wiring/try.md) · [中文练习](office-wiring/try.zh-CN.md) · [Watch the review](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/C17.mp4)

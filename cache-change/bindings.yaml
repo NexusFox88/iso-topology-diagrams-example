@@ -1,0 +1,6 @@
+version: 1
+bind:
+  k8s/Service/shop/orders: api
+  k8s/Service/shop/redis: redis
+  tf/aws_db_instance.orders: orders
+  tf/aws_db_instance.replica: replica

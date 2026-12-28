@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "nodes": {
+    "add": [
+      "redis"
+    ]
+  },
+  "connections": {
+    "add": [
+      {
+        "from": "api.port-front",
+        "to": "redis.port-back"
+      }
+    ]
+  },
+  "preserve": {
+    "positions": true,
+    "routes": true
+  }
+}

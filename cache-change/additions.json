@@ -1,0 +1,45 @@
+[
+  {
+    "id": "redis",
+    "label": "Redis",
+    "shape": "rectangle",
+    "icon": "iso://glyph/layers/ffffff",
+    "offset": {
+      "wx": 664,
+      "wy": 664,
+      "wz": 0
+    },
+    "geom": {
+      "w": 210,
+      "d": 184,
+      "h": 38
+    },
+    "style": {
+      "palette": {
+        "top": "#d64638",
+        "left": "#852522",
+        "right": "#ad302b"
+      },
+      "text": {
+        "color": "#ffffff",
+        "weight": "600",
+        "size": 36,
+        "orient": "iso"
+      },
+      "stroke": {
+        "color": "#ff9175",
+        "width": 2
+      }
+    }
+  },
+  {
+    "from": "api.port-front",
+    "to": "redis.port-back",
+    "arrow": "triangle",
+    "routing": "orthogonal2",
+    "stroke": {
+      "color": "#ff8272",
+      "width": 6
+    }
+  }
+]
