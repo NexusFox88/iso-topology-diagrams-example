@@ -42,4 +42,4 @@ cables:
   - {id: C10, a: patch_b:R02, b: nas:eth1, medium: Cat6A}
   - {id: C11, a: access_b:B03, b: backup:eth0, medium: Cat6A}
   # Build 02 has only one interface. Expect a break while moving the cable.
-  - {id: C17, a: access_a:A08, b: build02:eth0, medium: Cat6A}
+  - {id: C17, a: access_b:B07, b: build02:eth0, medium: Cat6A}
