@@ -1,0 +1,51 @@
+name: Check the C17 wiring change
+on:
+  pull_request:
+    paths:
+      - 'office-wiring/network.isotopo.json'
+permissions:
+  contents: read
+jobs:
+  diagram:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: NexusFox88/iso-topology
+          ref: c36eab95f50c3097acf8aae2a4f1e885e0aa41a3
+          path: .review-tools
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
+        with:
+          go-version: '1.26.2'
+          cache: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Prepare the trusted verifier and fetch proposed objects
+        env:
+          NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          go -C .review-tools build -trimpath -ldflags="-X main.buildVersion=review" -o "$RUNNER_TEMP/isotopo" ./cmd/isotopo
+          git fetch --no-tags --depth=1 origin "refs/pull/$NUMBER/head"
+      - uses: NexusFox88/iso-topology-action@a9dca61c8b09bdad2ec5ecd9bbd1c2d5c18c0b8f
+        id: diagram
+        with:
+          base: ${{ github.event.pull_request.base.sha }}
+          head: ${{ github.event.pull_request.head.sha }}
+          project: office-wiring/network.isotopo.json
+          policy: office-wiring/policy.json
+          binary: ${{ runner.temp }}/isotopo
+          version: review
+      - if: always() && steps.diagram.outputs.directory != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wiring-review
+          path: ${{ steps.diagram.outputs.directory }}
+          retention-days: 14
+          if-no-files-found: error

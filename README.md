@@ -6,6 +6,12 @@ maintained by the iso-topology team.
 
 ![Service architecture](docs/architecture.svg)
 
+## Can a correct connection still fail review?
+
+[Move cable C17 from Access A to Access B](office-wiring/README.md).
+Two proposals connect the same devices. Only one names the correct jack.
+The read-only workflow compares both drawings with the ticket on the base branch.
+
 ## Which cable did the agent remove?
 
 [Replay a network change in Git](network-review/README.md). One project renders
