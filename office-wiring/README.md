@@ -11,6 +11,8 @@ a wrong jack label. This example also pins the approved source and layout.
 | [Wrong jack](proposals/wrong-jack.isotopo.json) | Access B → Build 02 | C17 · B07 | Reject |
 | [Approved](proposals/approved.isotopo.json) | Access B → Build 02 | C17 · B08 | Pass |
 
+[Open the offline exercise](try.md) · [中文练习](try.zh-CN.md) · [Install the SDK in a clean project](try.md#use-the-sdk)
+
 ## Inspect a completed run
 
 [Pull request #3](https://github.com/NexusFox88/iso-topology-diagrams-example/pull/3)

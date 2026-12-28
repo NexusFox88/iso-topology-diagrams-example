@@ -8,6 +8,8 @@ maintained by the iso-topology team.
 
 ## Can a correct connection still fail review?
 
+[Try the 60-second cable check](office-wiring/try.md) · [中文练习](office-wiring/try.zh-CN.md) · [Watch the review](https://github.com/NexusFox88/iso-topology-diagrams-example/releases/download/office-c17-preview.1/C17.mp4)
+
 [Move cable C17 from Access A to Access B](office-wiring/README.md).
 Two proposals connect the same devices. Only one names the correct jack.
 The read-only workflow compares both drawings with the ticket on the base branch.
