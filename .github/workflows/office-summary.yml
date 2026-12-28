@@ -1,16 +1,28 @@
-name: Review a C17 pull request with one summary
+name: Preview a C17 review
+run-name: "C17 · PR #${{ inputs.pr }} · run ${{ inputs.run }}"
 on:
-  push:
-    branches: [example/office-summary-verifier]
-    paths: [.github/workflows/office-summary.yml]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Open pull request number
+        type: string
+        required: true
+      run:
+        description: Run ID of the completed C17 wiring check
+        type: string
+        required: true
+      post:
+        description: Post or update one comment after verification
+        type: boolean
+        default: false
 permissions: {}
-concurrency: office-summary-4
+concurrency: office-summary-${{ inputs.pr }}
 env:
-  PR_NUMBER: '4'
-  REVIEW_RUN: '52269680488'
+  PR_NUMBER: ${{ inputs.pr }}
+  REVIEW_RUN: ${{ inputs.run }}
 jobs:
   verify:
-    if: github.repository == 'NexusFox88/iso-topology-diagrams-example' && github.actor == 'NexusFox88' && github.triggering_actor == 'NexusFox88'
+    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner && github.triggering_actor == github.actor
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -29,52 +41,64 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           import hashlib, io, json, os, stat, subprocess, zipfile
+          def require(ok):
+              if not ok:
+                  raise ValueError('Expected the original C17 check on an open local PR with an intact receipt.')
           def api(path):
               return subprocess.check_output(['gh','api','repos/'+os.environ['GITHUB_REPOSITORY']+'/'+path])
+          for field in ('PR_NUMBER','REVIEW_RUN'):
+              value = os.environ[field]
+              if not (value.isascii() and value.isdigit() and 0 < len(value) <= 18):
+                  raise ValueError('Enter a number for the pull request and for the check run.')
           n = int(os.environ['PR_NUMBER'])
           run = json.loads(api('actions/runs/'+os.environ['REVIEW_RUN']))
-          assert run['event']=='pull_request' and run['path']=='.github/workflows/office-wiring.yml'
-          assert run['conclusion'] in ('failure','success') and run['run_attempt']==1
-          assert run['head_repository']['full_name']==os.environ['GITHUB_REPOSITORY']
+          require(run['event']=='pull_request' and run['path']=='.github/workflows/office-wiring.yml')
+          require(run['conclusion'] in ('failure','success') and run['run_attempt']==1)
+          require(run['head_repository']['full_name']==os.environ['GITHUB_REPOSITORY'])
           pr, = run['pull_requests']
-          assert pr['number']==n and pr['base']['ref']=='main'
+          require(pr['number']==n and pr['base']['ref']=='main')
           base,head = pr['base']['sha'],pr['head']['sha']
-          assert head==run['head_sha'] and pr['head']['ref']=='example/office-review-note'
+          live = json.loads(api('pulls/'+str(n)))
+          require(live['state']=='open' and live['base']['ref']=='main')
+          require(live['head']['repo']['full_name']==os.environ['GITHUB_REPOSITORY'])
+          if live['base']['sha']!=base or live['head']['sha']!=head or run['head_sha']!=head:
+              raise ValueError('The PR changed. Use a fresh wiring check for the current commits.')
           assets = json.loads(api('actions/runs/'+str(run['id'])+'/artifacts'))
           item, = [a for a in assets['artifacts'] if a['name']=='wiring-review']
-          assert not item['expired'] and item['size_in_bytes'] < 16*1024*1024
+          require(not item['expired'] and item['size_in_bytes'] < 16*1024*1024)
           blob = api('actions/artifacts/'+str(item['id'])+'/zip')
-          assert item['digest']=='sha256:'+hashlib.sha256(blob).hexdigest()
+          require(item['digest']=='sha256:'+hashlib.sha256(blob).hexdigest())
           with zipfile.ZipFile(io.BytesIO(blob)) as z:
               f, = [x for x in z.infolist() if x.filename=='receipt.json']
-              assert f.file_size <= 65536 and not stat.S_ISLNK(f.external_attr >> 16)
+              require(f.file_size <= 65536 and not stat.S_ISLNK(f.external_attr >> 16))
               with open(os.environ['RUNNER_TEMP']+'/receipt.json','xb') as out:
                   out.write(z.read(f))
           with open(os.environ['GITHUB_OUTPUT'],'a') as out:
               print('base='+base,'head='+head,sep='\n',file=out)
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ steps.source.outputs.base }}
           persist-credentials: false
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: NexusFox88/iso-topology
           ref: c36eab95f50c3097acf8aae2a4f1e885e0aa41a3
           path: .renderer
           persist-credentials: false
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: NexusFox88/iso-topology-action
           ref: a9dca61c8b09bdad2ec5ecd9bbd1c2d5c18c0b8f
           path: .action
           persist-credentials: false
-      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: '1.26.2'
           cache: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
+          package-manager-cache: false
       - name: Recompute both views and reject any altered counts
         id: review
         env:
@@ -99,32 +123,30 @@ jobs:
           grep -Fx 'Diagram summary failed. Unverified report.' "$RUNNER_TEMP/error"
           test "$(node .action/action/summary.js publish)" = disabled
           echo "Disabled by default. The altered receipt produced no summary."
-          verify "$RUNNER_TEMP/receipt.json" "$GITHUB_OUTPUT"
+          verify "$RUNNER_TEMP/receipt.json" "$GITHUB_OUTPUT" | tee -a "$GITHUB_STEP_SUMMARY"
   note:
     needs: verify
+    if: success() && inputs.post == true && needs.verify.outputs.summary != ''
     permissions:
       pull-requests: write
       contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: NexusFox88/iso-topology-action
           ref: a9dca61c8b09bdad2ec5ecd9bbd1c2d5c18c0b8f
           persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
+          package-manager-cache: false
       - name: Recheck the live revision and maintain one review comment
         env:
           BASE_SHA: ${{ needs.verify.outputs.base }}
           HEAD_SHA: ${{ needs.verify.outputs.head }}
           VERIFIED_SUMMARY: ${{ needs.verify.outputs.summary }}
-          POST_DIAGRAM_SUMMARY: 'true'
+          POST_DIAGRAM_SUMMARY: ${{ inputs.post }}
           DIAGRAM_COMMENT_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          node action/summary.js publish
-          test "$(node action/summary.js publish)" = unchanged
-          echo 'Already current on the second invocation.'
+        run: node action/summary.js publish
