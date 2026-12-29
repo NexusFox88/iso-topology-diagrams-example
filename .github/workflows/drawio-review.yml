@@ -1,0 +1,29 @@
+name: Review a draw.io queue insertion
+on:
+  push:
+    branches: [main]
+    paths: ['drawio-review/**', '.github/workflows/drawio-review.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25'
+          cache: false
+      - uses: NexusFox88/iso-topology/integrations/drawio-review@abf7a73086dbb9ebeccbea04d513d4f162d58d51
+        with:
+          base: d33ca1354d677f51a6e83b47c3259e08ce830e07
+          head: ${{ github.sha }}
+          diagram: drawio-review/orders.drawio
+          source: api
+          insert: queue
+          target: worker

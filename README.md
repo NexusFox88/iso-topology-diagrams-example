@@ -6,6 +6,14 @@ maintained by the iso-topology team.
 
 ![Service architecture](docs/architecture.svg)
 
+## Try an edit
+
+Drag a component and compare the plan and isometric views in your browser. Save the project to keep both in sync.
+
+[AWS](https://nexusfox88.github.io/iso-topology/aws/) · [Azure](https://nexusfox88.github.io/iso-topology/azure/) · [Google Cloud](https://nexusfox88.github.io/iso-topology/gcp/) · [Office wiring](https://nexusfox88.github.io/iso-topology/network/)
+
+Already have a draw.io file? [Check a queue insertion in GitHub Actions](drawio-review/) without converting the drawing.
+
 ## Explore the diagram in your editor
 
 [Install iso-topology in VS Code](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology). Open `architecture.yaml` and run **iso-topology: Open Preview to the Side**. Click a service to find its definition. For a change you can review, [move cable C17](office-wiring/try.md) and compare its two endpoints.
