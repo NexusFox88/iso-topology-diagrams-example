@@ -1,0 +1,4 @@
+{
+  "orders": {"operation": "write", "database": "primary"},
+  "reports": {"operation": "read", "database": "primary", "allows_replica_lag": true}
+}
