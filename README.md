@@ -10,7 +10,7 @@ maintained by the iso-topology team.
 
 Drag a component and compare the plan and isometric views in your browser. Save the project to keep both in sync.
 
-[AWS](https://nexusfox88.github.io/iso-topology/aws/) · [Azure](https://nexusfox88.github.io/iso-topology/azure/) · [Google Cloud](https://nexusfox88.github.io/iso-topology/gcp/) · [Office wiring](https://nexusfox88.github.io/iso-topology/network/)
+[AWS online editor](https://nexusfox88.github.io/iso-topology/aws/) · [Trace a cross-zone write](aws-editor/) · [Azure](https://nexusfox88.github.io/iso-topology/azure/) · [Google Cloud](https://nexusfox88.github.io/iso-topology/gcp/) · [Office wiring](https://nexusfox88.github.io/iso-topology/network/)
 
 Already have a draw.io file? [Check a queue insertion in GitHub Actions](drawio-review/) without converting the drawing.
 
