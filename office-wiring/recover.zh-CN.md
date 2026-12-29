@@ -8,7 +8,7 @@
 
 已有项目要连同本地素材、引用它的笔记和旧版编辑器一起备份，放在笔记库以外。练习时，请重新解压一份[桌面预览包](try.zh-CN.md)，在 **Office C17** 目录执行一次 `node office.mjs start`。命令行提案练习请另用一份。
 
-这里用的是 VS Code 扩展 0.1.1 和 Obsidian 桌面插件 0.1.3，共享 `Office/Network/office.isotopo.json`。如果需要用 Studio 0.29.1 查看，请打开**副本**。这一版的实时编辑器可能会在打开文件时改写 Windows 换行符。[只读兼容检查](reopen/README.zh-CN.md)使用命令行渲染器处理临时副本。
+当前版本请看 [VS Code](https://iso-topology.beauty/zh/integrations/vscode) 和 [Obsidian](https://iso-topology.beauty/zh/integrations/obsidian) 指南。复现下方的历史录屏使用的是 VS Code 扩展 0.1.1 和 Obsidian 桌面插件 0.1.3，共享 `Office/Network/office.isotopo.json`。如果需要用 Studio 0.29.1 查看，请打开**副本**。这一版的实时编辑器可能会在打开文件时改写 Windows 换行符。[只读兼容检查](reopen/README.zh-CN.md)使用命令行渲染器处理临时副本。
 
 ## 复现一次保存冲突
 

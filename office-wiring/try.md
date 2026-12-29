@@ -23,7 +23,7 @@ From **Office C17**, run each command separately. These commands use the include
 | `node office.mjs accept` | Reopen **Current.html**. Both drawings show B08. |
 | `node office.mjs rollback` | Reopen the page. A new commit restores A08. |
 
-To try the editors, use a second extraction and run `node office.mjs start`. Install the bundled VSIX in VS Code with **Extensions: Install from VSIX…** and open `Office/Network/office.isotopo.json`. In Obsidian Desktop, open **Office** as a vault. Enable the included plugin if you trust it. Follow **Cable schedule** to **Rack view**. The two notes read the same project. Save separate work before closing either editor.
+To try the editors, use a second extraction and run `node office.mjs start`. [Install the current VS Code extension](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology), skip the archived VSIX and open `Office/Network/office.isotopo.json`. In Obsidian Desktop, open **Office** as a vault. Enable the included plugin if you trust it. Follow **Cable schedule** to **Rack view**. The two notes read the same project. Save separate work before closing either editor.
 
 [Recover a draft after a teammate saves](recover.md) · [Reopen the file with the stable CLI](reopen/README.md)
 

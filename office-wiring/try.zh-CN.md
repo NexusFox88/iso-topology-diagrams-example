@@ -23,7 +23,7 @@
 | `node office.mjs accept` | 重新打开 **Current.html**，两张图都显示 B08。 |
 | `node office.mjs rollback` | 再次打开页面。新的提交将端口恢复到 A08。 |
 
-想在编辑器里操作，另解压一份并执行 `node office.mjs start`。在 VS Code 用 **Extensions: Install from VSIX…** 安装随包扩展，打开 `Office/Network/office.isotopo.json`。在 Obsidian 桌面版把 **Office** 作为笔记库打开，确认信任后启用内含的插件。从 **Cable schedule** 跳到 **Rack view**，两篇笔记共用同一个工程。关闭编辑器前请先保存自己的修改。
+想在编辑器里操作，另解压一份并执行 `node office.mjs start`。[安装当前版 VS Code 扩展](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology)，跳过压缩包内的旧版 VSIX，打开 `Office/Network/office.isotopo.json`。在 Obsidian 桌面版把 **Office** 作为笔记库打开，确认信任后启用内含的插件。从 **Cable schedule** 跳到 **Rack view**，两篇笔记共用同一个工程。关闭编辑器前请先保存自己的修改。
 
 [同事先保存了，怎么找回我的草稿？](recover.zh-CN.md) · [验证旧版能否打开工程](reopen/README.zh-CN.md)
 

@@ -6,6 +6,12 @@ maintained by the iso-topology team.
 
 ![Service architecture](docs/architecture.svg)
 
+## Explore the diagram in your editor
+
+[Install iso-topology in VS Code](https://marketplace.visualstudio.com/items?itemName=NexusFox88.iso-topology). Open `architecture.yaml` and run **iso-topology: Open Preview to the Side**. Click a service to find its definition. For a change you can review, [move cable C17](office-wiring/try.md) and compare its two endpoints.
+
+[VS Code walkthrough](https://iso-topology.beauty/integrations/vscode) · [Cursor](https://iso-topology.beauty/integrations/cursor) · [Obsidian vault](https://iso-topology.beauty/integrations/obsidian)
+
 ## Which file should I send?
 
 | Who asked? | Open this first | What to check |

@@ -8,7 +8,7 @@ You're renaming **Build 02** to **Build 03** in Obsidian. Your teammate saves a 
 
 Save a copy of the project folder, including linked assets, notes and the earlier editor. Keep it outside the vault. Use a fresh [desktop preview](try.md) for this exercise. Run `node office.mjs start` once from **Office C17**. Leave the command-line proposal exercise in a separate extraction.
 
-This example uses VS Code extension 0.1.1 and Obsidian Desktop plugin 0.1.3. Both read `Office/Network/office.isotopo.json`. If you need to see the file with Studio 0.29.1, use a **copy**. Its live editor can rewrite Windows line endings on open. The [read-only comparison](reopen/README.md) uses the CLI renderer on a temporary copy.
+For the current editors, see [VS Code](https://iso-topology.beauty/integrations/vscode) and [Obsidian](https://iso-topology.beauty/integrations/obsidian). The original conflict replay below uses VS Code extension 0.1.1 and Obsidian Desktop plugin 0.1.3. Both read `Office/Network/office.isotopo.json`. If you need to see the file with Studio 0.29.1, use a **copy**. Its live editor can rewrite Windows line endings on open. The [read-only comparison](reopen/README.md) uses the CLI renderer on a temporary copy.
 
 ## Reproduce the conflict
 
