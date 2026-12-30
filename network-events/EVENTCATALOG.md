@@ -6,6 +6,8 @@ Payment used to consume OrderCreated directly. After an extra check it consumes 
 
 [Recording](movies/catalog.mp4) · [Before](maps/catalog0/diagram.isotopo.json) · [After](maps/catalog1/diagram.isotopo.json) · [Mermaid](maps/catalog1/events.mmd) · [PNG](maps/catalog1/iso.png)
 
+[Keep the event selected in your service page](../graph-view/) · [Rebuild the two views](https://iso-topology.beauty/guides/embed?utm_source=github&utm_medium=adapter&utm_campaign=payment)
+
 ## Get Mermaid on stdout with Node alone
 
 Run from network-events with Node 24. The [standalone adapter](adapter.mjs) reads local MDX through @eventcatalog/sdk 2.35.0. It needs no running site. Its flags belong to this example, independently of the EventCatalog CLI.

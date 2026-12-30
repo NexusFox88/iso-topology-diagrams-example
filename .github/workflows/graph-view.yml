@@ -1,0 +1,23 @@
+name: Render adapter projects in a host app
+on:
+  push:
+    branches: [main]
+    paths: ['graph-view/**', 'network-events/focused/**', 'quarkus-arch/demo/**', '.github/workflows/graph-view.yml']
+  pull_request:
+    paths: ['graph-view/**', 'network-events/focused/**', 'quarkus-arch/demo/**', '.github/workflows/graph-view.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --prefix "$RUNNER_TEMP" --no-save @nexusfox88/iso-topology@0.31.0
+      - run: PATH="$RUNNER_TEMP/node_modules/.bin:$PATH" node --test graph-view/render.test.mjs

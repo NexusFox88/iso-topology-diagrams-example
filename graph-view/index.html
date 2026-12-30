@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Service dependencies</title>
+<style>
+  body {margin:5vh auto;width:min(92%,1080px);font:16px/1.5 system-ui;color:#162941;background:#fff}
+  h1 {font-size:clamp(26px,4vw,42px);letter-spacing:-.04em;margin:0 0 .6em}
+  p {color:#435976}
+</style>
+<h1>Service dependencies</h1>
+<architecture-view hidden></architecture-view>
+<p role="status">Loading the local project…</p>
+<script type="module">
+  import './graph-view.mjs'
+  const graph = document.querySelector('architecture-view')
+  const status = document.querySelector('[role=status]')
+  try {
+    const response = await fetch('./bundle.json')
+    if (!response.ok) throw new Error('Build bundle.json with render.mjs first.')
+    const data = await response.json()
+    graph.bundle = data
+    graph.hidden = false
+    const hint = 'Select a node to follow its connections in either view.'
+    status.textContent = hint
+    const labels = new Map(data.nodes.map(n => [n.id,n.label]))
+    graph.addEventListener('node-change', ({detail}) => {
+      const paths = data.connections.filter(pair => pair.includes(detail.id))
+      status.textContent = detail.id
+        ? paths.map(pair => pair.map(id => labels.get(id)).join(' → ')).join(' · ') || labels.get(detail.id)
+        : hint
+    })
+  } catch (e) { status.textContent = e.message }
+</script>
+</html>

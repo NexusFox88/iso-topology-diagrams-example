@@ -4,6 +4,8 @@ A small, working iso-topology example: edit `architecture.yaml`, push the change
 and GitHub Actions redraws `docs/architecture.svg`. This repository contains working examples
 maintained by the iso-topology team.
 
+[Embed two views in a service page](graph-view/) · [Trace the payment event](network-events/EVENTCATALOG.md) · [Move reporting reads to Replica while Orders keeps writing to Primary](https://nexusfox88.github.io/iso-topology/?example=replica&utm_source=github&utm_medium=example&utm_campaign=replica)
+
 ![Service architecture](docs/architecture.svg)
 
 [Explore 20 editable diagrams](atlas/) · [Follow Kafka messages across two views](shop/) · [Test a one-pixel move, a cross-zone write and a SQL bypass](field-tests/)
