@@ -6,6 +6,8 @@ Save `shop.html` and open it in a browser. Select **shipments**, then switch fro
 
 ![The same selection survives projection changes. Kafka delivers shipments to Shop, and Shop publishes orders to Kafka.](directions.gif)
 
+This Shop map follows a prototype screenshot. To inspect data from a running service, try the [Quarkus JSON adapter and Parcel Desk app](../quarkus-arch/).
+
 ## Why these two arrows?
 
 In the [Shop prototype screenshot](https://github.com/jnbdz/quarkus-arch-visualiser-screenshots/blob/bb9d83072c7cba7e59dbb307c73d0d2c8c378e36/L2-container.png), two messages travel in opposite directions between the same containers. The [prototype layout](https://github.com/SiteNetSoft/quarkus/blob/caddd61f0df8b8f4cc344f37eb535d382d78538f/extensions/devui/resources/src/main/resources/dev-ui/qwc/qwc-architecture.js#L812-L825) already groups edges by ordered endpoints. The viewer keeps the selection by that same rule. A pair identifies one folded direction here. To distinguish multiple topics going the same way, include a channel ID too.

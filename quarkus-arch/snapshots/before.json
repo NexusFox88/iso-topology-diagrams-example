@@ -1,0 +1,114 @@
+{
+  "application" : "parcel-desk",
+  "version" : "1.0.0",
+  "quarkusVersion" : "4.0.2",
+  "nodes" : [ {
+    "id" : "dev.shop.Dispatch",
+    "name" : "Dispatch",
+    "kind" : "bean",
+    "layer" : "logic",
+    "technology" : "CDI",
+    "className" : "dev.shop.Dispatch",
+    "details" : [ ],
+    "devService" : false,
+    "container" : false,
+    "external" : false
+  }, {
+    "id" : "dev.shop.ParcelApi",
+    "name" : "ParcelApi",
+    "kind" : "rest-endpoint",
+    "layer" : "entry",
+    "technology" : "Jakarta REST",
+    "className" : "dev.shop.ParcelApi",
+    "details" : [ "GET /parcels/{id}" ],
+    "devService" : false,
+    "container" : false,
+    "external" : false
+  }, {
+    "id" : "dev.shop.ParcelStore",
+    "name" : "ParcelStore",
+    "kind" : "bean",
+    "layer" : "logic",
+    "technology" : "CDI",
+    "className" : "dev.shop.ParcelStore",
+    "details" : [ ],
+    "devService" : false,
+    "container" : false,
+    "external" : false
+  }, {
+    "id" : "dev.shop.Postage",
+    "name" : "Postage",
+    "kind" : "bean",
+    "layer" : "logic",
+    "technology" : "CDI",
+    "className" : "dev.shop.Postage",
+    "details" : [ ],
+    "devService" : false,
+    "container" : false,
+    "external" : false
+  }, {
+    "id" : "dev.shop.RateCard",
+    "name" : "RateCard",
+    "kind" : "bean",
+    "layer" : "logic",
+    "technology" : "CDI",
+    "className" : "dev.shop.RateCard",
+    "details" : [ ],
+    "devService" : false,
+    "container" : false,
+    "external" : false
+  }, {
+    "id" : "dev.shop.Tracking",
+    "name" : "Tracking",
+    "kind" : "bean",
+    "layer" : "logic",
+    "technology" : "CDI",
+    "className" : "dev.shop.Tracking",
+    "details" : [ ],
+    "devService" : false,
+    "container" : false,
+    "external" : false
+  }, {
+    "id" : "db:<default>",
+    "name" : "H2",
+    "kind" : "database",
+    "layer" : "external",
+    "technology" : "H2",
+    "className" : null,
+    "details" : [ ],
+    "devService" : false,
+    "container" : true,
+    "external" : true
+  } ],
+  "edges" : [ {
+    "source" : "dev.shop.ParcelApi",
+    "target" : "dev.shop.Dispatch",
+    "kind" : "injects",
+    "label" : null
+  }, {
+    "source" : "dev.shop.Postage",
+    "target" : "dev.shop.RateCard",
+    "kind" : "injects",
+    "label" : null
+  }, {
+    "source" : "dev.shop.Dispatch",
+    "target" : "dev.shop.Postage",
+    "kind" : "injects",
+    "label" : null
+  }, {
+    "source" : "dev.shop.Dispatch",
+    "target" : "dev.shop.ParcelStore",
+    "kind" : "injects",
+    "label" : null
+  }, {
+    "source" : "dev.shop.Dispatch",
+    "target" : "dev.shop.Tracking",
+    "kind" : "injects",
+    "label" : null
+  }, {
+    "source" : "dev.shop.ParcelStore",
+    "target" : "db:<default>",
+    "kind" : "queries",
+    "label" : "DataSource"
+  } ]
+}

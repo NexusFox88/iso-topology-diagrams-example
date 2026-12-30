@@ -1,0 +1,94 @@
+{
+  "application": "parcel-desk",
+  "version": "4.0.2",
+  "nodes": [
+    {
+      "id": "n6d86997e294dcd7b",
+      "name": "Dispatch",
+      "kind": "bean",
+      "layer": "logic",
+      "service": false
+    },
+    {
+      "id": "nc8ce3d082bb092f4",
+      "name": "H2",
+      "kind": "database",
+      "layer": "external",
+      "service": false
+    },
+    {
+      "id": "n272b5a45b7f73253",
+      "name": "ParcelApi",
+      "kind": "rest-endpoint",
+      "layer": "entry",
+      "service": false
+    },
+    {
+      "id": "n541ab478b12c9f44",
+      "name": "ParcelStore",
+      "kind": "bean",
+      "layer": "logic",
+      "service": false
+    },
+    {
+      "id": "n186d2a839777d3af",
+      "name": "Postage",
+      "kind": "bean",
+      "layer": "logic",
+      "service": false
+    },
+    {
+      "id": "n9ff73858b76b27f4",
+      "name": "RateCard",
+      "kind": "bean",
+      "layer": "logic",
+      "service": false
+    },
+    {
+      "id": "n999b7869af63e589",
+      "name": "Tracking",
+      "kind": "bean",
+      "layer": "logic",
+      "service": false
+    }
+  ],
+  "edges": [
+    {
+      "source": "n186d2a839777d3af",
+      "target": "n9ff73858b76b27f4",
+      "kind": "injects",
+      "label": ""
+    },
+    {
+      "source": "n272b5a45b7f73253",
+      "target": "n6d86997e294dcd7b",
+      "kind": "injects",
+      "label": ""
+    },
+    {
+      "source": "n541ab478b12c9f44",
+      "target": "nc8ce3d082bb092f4",
+      "kind": "queries",
+      "label": "DataSource"
+    },
+    {
+      "source": "n6d86997e294dcd7b",
+      "target": "n186d2a839777d3af",
+      "kind": "injects",
+      "label": ""
+    },
+    {
+      "source": "n6d86997e294dcd7b",
+      "target": "n541ab478b12c9f44",
+      "kind": "injects",
+      "label": ""
+    },
+    {
+      "source": "n6d86997e294dcd7b",
+      "target": "n999b7869af63e589",
+      "kind": "injects",
+      "label": ""
+    }
+  ],
+  "warnings": []
+}

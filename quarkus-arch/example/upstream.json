@@ -1,0 +1,8 @@
+{
+  "extensions/devui/deployment/src/main/java/io/quarkus/devui/deployment/arch/ArchitectureExporter.java": "2cb820a6b323a94c517faaeadec30bfcb2d76f643a3836e10be04c8745e37112",
+  "extensions/devui/deployment/src/main/java/io/quarkus/devui/deployment/arch/ArchitectureModel.java": "8cf684bccc5aa9711cbc359f211331bd4ce260800bfcb09d96b26e49871e0c19",
+  "extensions/devui/deployment/src/main/java/io/quarkus/devui/deployment/arch/ArchitectureModelBuildItem.java": "ad1ace6c6cd71e6543510f2f53425ead72b756749c4418b01f0f2476f67b71ed",
+  "extensions/devui/deployment/src/main/java/io/quarkus/devui/deployment/arch/ArchitectureScanner.java": "f3651f11e04698e3f7c1aa13e6c3e25eaf651c50fc4e5da7a95f2842f7eacea6",
+  "extensions/devui/deployment/src/main/java/io/quarkus/devui/deployment/menu/ArchitectureProcessor.java": "841a7c4b3d76d37b0809b813454ddfa0e0f1a7801f27fbda31bd719732943753",
+  "extensions/devui/runtime/src/main/java/io/quarkus/devui/runtime/ArchitectureHandler.java": "0acadcbb11d616e72f8a7ac8a692474976469eed01f9ff68659163bc6c55655c"
+}

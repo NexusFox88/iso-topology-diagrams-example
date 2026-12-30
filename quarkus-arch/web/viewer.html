@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Component map</title>
+<style>
+*{box-sizing:border-box}
+:root{font:15px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#102c48;--line:#d3dfed;--blue:#075cab;--ink:#102f53;--paper:#fafcff}
+body,h1,h2,p{margin:0}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid #007aca;outline-offset:2px}
+header,.tools,.row,footer,.downloads,.switch{display:flex;align-items:center;gap:12px}
+header,.tools,footer,.row{justify-content:space-between}
+header{background:#0c223b;color:#fff;min-height:62px;padding:0 26px;gap:16px}
+header h1{margin-right:auto;font-size:17px;letter-spacing:-.03em;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header h1 span{color:#aec4dc;font-weight:400;letter-spacing:normal;margin-left:12px}
+header h1 span:before{content:"/";margin-right:14px;color:#6382a4}
+#logo{width:28px;flex-shrink:0}
+.mono,code{font:13px/1.45 ui-monospace,Menlo,monospace}
+#version{margin-left:auto;color:#bcd2e9;white-space:nowrap}
+.downloads{gap:20px;font-size:14px;white-space:nowrap}
+.downloads button:hover{text-decoration:underline}
+.downloads button:last-child{border:1px solid #6687a7;padding:6px 12px}
+.shell{display:grid;grid-template-columns:minmax(0,1fr) clamp(292px,25vw,372px);min-height:calc(100svh - 62px)}
+main{background:var(--paper);display:flex;flex-direction:column;min-width:0}
+.tools,footer{padding:0 26px;min-height:74px}
+.tools h2{font-size:19px;letter-spacing:-.025em}
+.switch{gap:0;border:1px solid #b5c9dc;background:white}
+.switch button{padding:8px 15px;font-weight:520;display:flex;align-items:center;gap:9px;font-size:14px}
+.switch svg,.icon{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.5}
+button[aria-pressed=true]{background:var(--ink);color:white}
+button[aria-pressed=false]:hover,.item:hover{background:#edf5ff}
+#stage{position:relative;flex:1;min-height:445px}
+#stage>div{position:absolute;inset:0 15px}
+#stage svg{width:100%;height:100%;display:block}
+#stage [data-layer=canvas-bg]{fill:none}
+#stage:before{position:absolute;inset:0;content:"";background:linear-gradient(30deg,transparent 49%,#dce6f0 49.7%,transparent 51%),linear-gradient(150deg,transparent 49%,#dce6f0 49.7%,transparent 51%);background-size:56px 32.33px;mask-image:radial-gradient(ellipse,#000 22%,transparent 79%);opacity:.68}
+#stage.flat:before{background:radial-gradient(#b7cbdd 1px,transparent 1px) center/20px 20px}
+#stage [data-part-id],#stage [data-connector-label],#stage .hit{cursor:pointer}
+#stage [data-part-id]:hover{filter:brightness(.94)}
+#stage [data-part-id].current{filter:drop-shadow(0 5px 4px #074f972f)}
+#stage .current [data-face=top],#stage .current>rect:first-child{stroke:#005fb2;stroke-width:2.4}
+.dim{opacity:.27}
+#stage [data-connector-label].dim {opacity:1}
+#stage [data-connector-label].dim text{fill:#667d95}
+#stage [data-part-id],#stage [data-connector],#stage [data-connector-label]{transition:opacity .16s ease}
+@media(prefers-reduced-motion:reduce){#stage *{transition:none!important}}
+#list{max-height:41svh;overflow:auto}
+#inspect .item small{max-width:60%;text-align:right}
+#inspect .route button{font-size:13px}
+#inspect .route{gap:2px 4px}
+#inspect p{overflow-wrap:anywhere}
+@media(min-width:901px){main{position:sticky;top:0;height:calc(100svh - 62px);min-height:590px}}
+
+#stage .hot{stroke-width:3.6}
+#stage svg[data-projection=top] > path:not([data-connector]):not(.hit){display:none}
+#stage .hit{stroke:transparent;stroke-width:20;fill:none;pointer-events:stroke}
+footer{font-size:14px;color:#465f79;min-height:62px;gap:18px}
+footer button,.link{color:#075cab;font-weight:550;white-space:nowrap}
+footer button:hover,.link:hover{text-decoration:underline}
+aside{border-left:1px solid var(--line);background:#fff;min-width:0}
+section{padding:22px 22px 20px}
+section+section{border-top:1px solid var(--line)}
+aside h2{font-size:16px;letter-spacing:-.02em}
+aside p{font-size:14px;color:#506b83;margin:8px 0}
+input{width:100%;border:1px solid #bdcee0;padding:9px 12px;margin:15px 0 9px;background:white}
+input::placeholder{color:#587187}
+.item{display:flex;align-items:center;gap:11px;padding:10px 9px;width:100%;text-align:left;overflow-wrap:anywhere;line-height:1.35}
+.item[aria-current=true]{background:#e3f0ff;color:#074d94;font-weight:600}
+.item small{margin-left:auto;color:#58718b;font-size:12px;font-weight:450}
+.item .box{width:10px;height:10px;border:1px solid #5487c3;background:#cae0fa;flex-shrink:0;transform:rotate(30deg) skewX(-30deg) scaleY(.85)}
+.item .external{background:#f8b5ca;border-color:#ae194d}
+.item .entry{background:#1774cc;border-color:#054897}
+.item .storage{background:#7dd6ca;border-color:#147c73}
+.muted{color:#56708c;font-size:13px}
+#inspect h2{font-size:19px;overflow-wrap:anywhere}
+#inspect .item{font-size:14px;gap:7px;padding-left:0;color:#155994}
+#inspect .item:hover{text-decoration:underline;background:none}
+#inspect .item small{margin:0 0 0 auto}
+#inspect .item[aria-current=true]{font-weight:650;background:#eef6ff}
+#inspect .route{display:flex;flex-wrap:wrap;gap:3px 4px;align-items:center;margin-top:10px}
+#inspect .route button{color:var(--blue);font-size:13px}
+.route button:hover{text-decoration:underline}
+#inspect .path-title{margin-top:18px;font-weight:600}
+#info{overflow-wrap:anywhere}
+#clear{padding:8px 0}
+#notice{color:#924100;background:#fff5df;padding:10px 20px;font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:900px){
+.shell{grid-template-columns:1fr}
+aside{display:flex;flex-direction:column-reverse;border-left:none;border-top:1px solid var(--line)}
+section{border-top:1px solid var(--line)}
+#stage{min-height:0;height:min(70vw,64svh);flex:none}
+#version{display:none}
+#stage>div{inset:0 5px}
+header,.tools,footer{padding:0 16px}
+#inspect{min-height:125px}
+}
+@media(max-width:570px){
+header h1 span{display:none}
+header{gap:9px;min-height:54px;padding:0 12px}
+header h1{margin-right:auto;font-size:16px}
+.downloads{gap:12px;font-size:13px}
+.downloads button:last-child{padding:6px 9px}
+#logo{width:22px}
+.tools{min-height:62px;padding:0 12px}
+.tools h2{font-size:16px}
+.switch button{font-size:13px;padding:9px 11px}
+.switch svg{display:none}
+footer{font-size:13px;min-height:60px;padding:8px 14px}
+section{padding:16px}
+.item{min-height:44px}
+#stage{overflow:auto;height:74vw}
+#stage.zoom>div{width:174%;height:auto;aspect-ratio:1.4}
+}
+@media(min-width:571px){#zoom{display:none}}
+</style>
+<header>
+<svg id="logo" viewBox="0 0 28 28" fill="none" stroke-width="2" stroke="#70c3ff" aria-hidden="true"><path d="m2 8 12-6 12 6-12 6ZM2 14l12 6 12-6M2 20l12 6 12-6"/></svg>
+<h1 id="name"></h1>
+<code id="version"></code>
+<div class="downloads"><button id="svg">SVG ↓</button><button id="edit">Project ↓</button></div>
+</header>
+<div id="notice" hidden></div>
+<div class="shell">
+<main>
+<div class="tools"><h2>Dependencies</h2>
+<div class="switch" role="group" aria-label="Projection">
+<button data-view="top" aria-pressed="false"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2h14v14H2zM2 9h14M9 2v14"/></svg>Flat</button>
+<button data-view="iso" aria-pressed="true"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m1.5 5 7.5-4 7.5 4v8L9 17l-7.5-4zM2 5l7 4 7-4M9 9v8"/></svg>Isometric</button>
+</div></div>
+<div id="stage"><div id="top" hidden></div><div id="iso"></div></div>
+<footer><span id="info" aria-live="polite"></span><button id="zoom">Zoom in</button><button id="clear">Reset</button></footer>
+</main>
+<aside>
+<section><div class="row"><h2>Components</h2><span class="muted mono" id="count"></span></div>
+<input type="search" placeholder="Find a component" aria-label="Find a component" id="search" autocomplete="off">
+<div id="list"></div><p hidden id="empty">No matching components.</p></section>
+<section id="inspect" aria-live="polite"></section>
+</aside></div>
+<script type="application/json" id="payload">__SNAPSHOT__</script>
+<script>
+'use strict';
+const {graph:g, svgs, project} = JSON.parse(document.getElementById('payload').textContent);
+const $ = id => document.getElementById(id);
+const byId = new Map(g.nodes.map(n=>[n.id,n]));
+const unpack = s => Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const create = (tag,text,cls='') => {
+  const el=document.createElement(tag); el.className=cls; el.textContent=text; return el;
+};
+const button = (text,action,cls='item') => {
+  const b=create('button',text,cls); b.onclick=action; return b;
+};
+let view='iso', current=null, edge=-1;
+const nodeViews=[], routes=[];
+const names = id => byId.get(id).name;
+const relation = e => names(e.source)+' '+e.kind+' '+names(e.target)+(e.label?' · '+e.label:'');
+$('name').textContent=g.application;
+$('name').append(create('span','Architecture'));
+document.title=g.application+' / Architecture';
+$('version').textContent='Quarkus '+g.version+'  ·  /q/arch';
+$('count').textContent=g.nodes.length;
+if(g.warnings.length) {
+  $('notice').hidden=false;
+  $('notice').textContent=g.warnings.length+' layout diagnostics. Review graph.json before sharing.';
+}
+for(const projection of ['iso','top']){
+  const raw=new TextDecoder().decode(unpack(svgs[projection]));
+  const root=new DOMParser().parseFromString(raw,'image/svg+xml').documentElement;
+  const svg=document.importNode(root,true);
+  $(projection).append(svg);
+  svg.setAttribute('aria-label',projection==='iso'?'Isometric dependencies':'Flat dependencies');
+  for(const part of svg.querySelectorAll('[data-part-id]')){
+    const id=part.dataset.partId;
+    part.onclick=()=>select(id);
+    nodeViews.push({part,id});
+  }
+  const heads=svg.querySelectorAll('[data-layer="connector-overlay"] > polygon');
+  for(const path of svg.querySelectorAll('path[data-connector]')){
+    const i=Number(path.dataset.connector),e=g.edges[i];
+    const label=svg.querySelector('[data-connector-label="'+i+'"]');
+    const hit=document.createElementNS(svg.namespaceURI,'path');
+    hit.setAttribute('d',path.getAttribute('d'));
+    hit.setAttribute('class','hit');
+    const title=document.createElementNS(svg.namespaceURI,'title');
+    title.textContent=relation(e);hit.append(title);path.after(hit);
+    const parts=[hit,path,label,heads[i]].filter(Boolean);
+    for(const p of parts) p.onclick=()=>select(e.source,i);
+    routes.push({parts,path,i,e});
+  }
+}
+const buttons=new Map();
+
+for(const n of g.nodes){
+  const b=button(n.name,()=>select(n.id));
+  const mark=create('span','','box');
+  const face=$('iso').querySelector('[data-part-id="'+n.id+'"] [data-face="top"]');
+  if(face) {
+    mark.style.background=face.getAttribute('fill');
+    mark.style.borderColor=face.getAttribute('stroke');
+  }
+  b.prepend(mark);
+  const kind=new Map([['rest-endpoint','REST'],['bean','CDI'],['database','Database']]).get(n.kind)||n.kind;
+  b.append(create('small',kind));
+  buttons.set(n.id,b);$('list').append(b);
+}
+function pathTo(id){
+  const queue=g.nodes.filter(n=>n.layer==='entry').map(n=>[n.id]);
+  const seen=new Set();
+  for(const path of queue){
+    const last=path.at(-1);
+    if(last===id) return path;
+    if(seen.has(last))continue;
+    seen.add(last);
+    for(const e of g.edges) if(e.source===last&&!seen.has(e.target))queue.push([...path,e.target]);
+  }
+  return [];
+}
+function inspect(){
+  const panel=$('inspect');panel.replaceChildren();
+  const n=byId.get(current);
+  if(!n){
+    panel.append(create('h2','Inspect a dependency'),create('p','Select a component or arrow. Switch views to follow the same dependency.'));
+    const db=g.nodes.find(n=>n.kind==='database');
+    if(db)panel.append(button('What depends on '+db.name+'?  →',()=>select(db.id)));
+    return;
+  }
+  const chosen=g.edges[edge];
+  panel.append(create('h2',n.name),create('p',n.kind+'  /  '+n.layer+(n.service?'  /  Dev Service':''),'muted'));
+  for(const [i,e] of g.edges.entries()){
+    if(e.source!==current && e.target!==current)continue;
+    const incoming=e.target===current;
+    const other=incoming?e.source:e.target;
+    const row=button((incoming?'←  ':'→  ')+names(other),()=>select(current,edge===i?-1:i));
+    row.setAttribute('aria-current',i===edge);
+    row.setAttribute('aria-label',relation(e));
+    row.append(create('small',e.kind+(e.label?' · '+e.label:'')));
+    panel.append(row);
+  }
+  const path=pathTo(chosen?chosen.source:current);
+  if(path.length && chosen && !path.includes(chosen.target)) path.push(chosen.target);
+  if(path.length>1) {
+    panel.append(create('p','Dependency path','path-title'));
+    const route=create('div','','route');
+    path.forEach((id,index)=>{
+      if(index)route.append('→');
+      route.append(button(names(id),()=>select(id),'link'));
+    });
+    panel.append(route);
+  }
+}
+function select(id=null,index=-1){
+  current=id; edge=index;
+  const connected=new Set([id]);
+  const focus=g.edges[index];
+  const chain=id?pathTo(focus?focus.source:id):[];
+  const related = new Set(chain.slice(1).map((to,i)=>chain[i]+':'+to));
+  for(const key of chain)connected.add(key);
+  for(const {parts,path,i,e} of routes){
+    const show=focus?i===index:e.source===id||e.target===id;
+    if(show){connected.add(e.source);connected.add(e.target)}
+    const along=related.has(e.source+':'+e.target);
+    for(const p of parts) p.classList.toggle('dim',!!id&&!show&&!along);
+    path.classList.toggle('hot',show);
+  }
+  for(const {part,id:key} of nodeViews){
+    part.classList.toggle('dim',!!id&&!connected.has(key));
+    part.classList.toggle('current',key===id);
+  }
+  for(const [key,b] of buttons)b.setAttribute('aria-current',key===id);
+  const count=g.edges.filter(e=>e.source===id||e.target===id).length;
+  $('info').textContent=focus?relation(focus):id?names(id)+' · '+count+(count===1?' direct link':' direct links'):
+    g.nodes.length+' components  ·  '+g.edges.length+' directed edges  ·  Build-time snapshot';
+  inspect();
+}
+for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{
+  view=b.dataset.view;
+  $('stage').classList.toggle('flat',view==='top');
+  for(const item of document.querySelectorAll('[data-view]')){
+    const active=item===b; $(item.dataset.view).hidden=!active;
+    item.setAttribute('aria-pressed',active);
+  }
+};
+$('search').oninput=()=>{
+  let shown=0;
+  for(const [id,b] of buttons){
+    b.hidden=!names(id).toLowerCase().includes($('search').value.trim().toLowerCase());
+    if(!b.hidden)shown++;
+  }
+  $('count').textContent=shown===g.nodes.length?shown:shown+' / '+g.nodes.length;
+  $('empty').hidden=shown!==0;
+};
+$('search').onkeydown=e=>{if(e.key==='Enter') [...buttons.values()].find(b=>!b.hidden)?.click()};
+$('zoom').onclick=()=>{
+  const zoomed=$('stage').classList.toggle('zoom');
+  $('zoom').textContent=zoomed?'Fit':'Zoom in';
+};
+$('clear').onclick=()=>{
+  $('search').value='';$('search').oninput();
+  if($('stage').classList.contains('zoom'))$('zoom').click();
+  select();
+};
+document.onkeydown=e=>{if(e.key==='Escape')$('clear').click()};
+function download(data,filename){
+  const a=create('a','');
+  a.href=URL.createObjectURL(new Blob([unpack(data)]));a.download=filename;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+}
+$('edit').onclick=()=>download(project,'architecture.isotopo.json');
+$('svg').onclick=()=>download(svgs[view],view+'.svg');
+select();
+</script>
+</html>
