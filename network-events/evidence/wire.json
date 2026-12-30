@@ -1,0 +1,67 @@
+[
+  {
+    "state": "original",
+    "cable": {
+      "id": "C17",
+      "a": "access_a:A08",
+      "b": "build02:eth0",
+      "medium": "Cat6A"
+    },
+    "verification": {
+      "status": "baseline"
+    },
+    "trace": [
+      {
+        "cable": "C17",
+        "from": "access_a:A08",
+        "to": "build02:eth0"
+      }
+    ]
+  },
+  {
+    "state": "rejected",
+    "cable": {
+      "id": "C17",
+      "a": "access_b:B07",
+      "b": "build02:eth0",
+      "medium": "Cat6A"
+    },
+    "verification": {
+      "status": "reject",
+      "reason": "network: expected only C17: access_a:A08 \u2192 access_b:B08; check both ends, cable metadata, equipment and rack positions"
+    },
+    "trace": [
+      {
+        "cable": "C17",
+        "from": "access_b:B07",
+        "to": "build02:eth0"
+      }
+    ]
+  },
+  {
+    "state": "approved",
+    "cable": {
+      "id": "C17",
+      "a": "access_b:B08",
+      "b": "build02:eth0",
+      "medium": "Cat6A"
+    },
+    "verification": {
+      "move": {
+        "cable": "C17",
+        "from": "access_a:A08",
+        "to": "access_b:B08"
+      },
+      "preserved_cables": 11,
+      "preserved_devices": 9,
+      "status": "pass"
+    },
+    "trace": [
+      {
+        "cable": "C17",
+        "from": "access_b:B08",
+        "to": "build02:eth0"
+      }
+    ]
+  }
+]

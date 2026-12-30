@@ -1,0 +1,29 @@
+[
+  {
+    "state": "healthy",
+    "path": "Fiber",
+    "replies": [
+      "Fiber / 200 OK",
+      "Fiber / 200 OK",
+      "Fiber / 200 OK"
+    ]
+  },
+  {
+    "state": "outage",
+    "path": "LTE",
+    "replies": [
+      "LTE / 200 OK",
+      "LTE / 200 OK",
+      "LTE / 200 OK"
+    ]
+  },
+  {
+    "state": "recovery",
+    "path": "Fiber",
+    "replies": [
+      "Fiber / 200 OK",
+      "Fiber / 200 OK",
+      "Fiber / 200 OK"
+    ]
+  }
+]

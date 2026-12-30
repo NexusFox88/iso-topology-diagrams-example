@@ -1,0 +1,47 @@
+{
+  "nodes": [
+    {
+      "id": "service_2cc5c37a0be489",
+      "kind": "service",
+      "resource": "fulfilment-service",
+      "name": "Fulfilment Service",
+      "version": "1.0.0"
+    },
+    {
+      "id": "event_abdaddab364fac",
+      "kind": "event",
+      "resource": "payment-captured",
+      "name": "Payment Captured",
+      "version": "1.0.0"
+    },
+    {
+      "id": "service_13d3efdc3a7750",
+      "kind": "service",
+      "resource": "payment-service",
+      "name": "Payment Service",
+      "version": "1.0.0"
+    },
+    {
+      "id": "event_711c810f306057",
+      "kind": "event",
+      "resource": "payment-captured",
+      "name": "Payment Captured",
+      "version": "2.0.0"
+    }
+  ],
+  "edges": [
+    {
+      "from": "event_abdaddab364fac",
+      "to": "service_2cc5c37a0be489",
+      "kind": "receives"
+    },
+    {
+      "from": "service_13d3efdc3a7750",
+      "to": "event_711c810f306057",
+      "kind": "sends"
+    }
+  ],
+  "omitted": [
+    "Missing or unsupported event shipment-dispatched@latest in fulfilment-service"
+  ]
+}

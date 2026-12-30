@@ -1,0 +1,85 @@
+{
+  "nodes": [
+    {
+      "id": "service_3e73565b572b4e",
+      "label": "Fraud check"
+    },
+    {
+      "id": "event_f33dbed725a9d9",
+      "label": "Fraud cleared"
+    },
+    {
+      "id": "event_266d4ddbcb2b22",
+      "label": "Order created"
+    },
+    {
+      "id": "service_cb14bbb6871c5a",
+      "label": "Inventory"
+    },
+    {
+      "id": "service_19dd3cdab2ff0b",
+      "label": "Notify"
+    },
+    {
+      "id": "service_b813a158566904",
+      "label": "Orders"
+    },
+    {
+      "id": "service_6329d68881c5b2",
+      "label": "Payment"
+    }
+  ],
+  "edges": [
+    {
+      "from": "service_3e73565b572b4e",
+      "to": "event_f33dbed725a9d9",
+      "kind": "sends",
+      "color": "#48308C",
+      "flow": true,
+      "width": 4.4
+    },
+    {
+      "from": "event_266d4ddbcb2b22",
+      "to": "service_3e73565b572b4e",
+      "kind": "receives",
+      "color": "#48308C",
+      "flow": true,
+      "width": 4.4
+    },
+    {
+      "from": "event_266d4ddbcb2b22",
+      "to": "service_cb14bbb6871c5a",
+      "kind": "receives",
+      "color": "#504C4C",
+      "flow": false,
+      "width": 3
+    },
+    {
+      "from": "event_266d4ddbcb2b22",
+      "to": "service_19dd3cdab2ff0b",
+      "kind": "receives",
+      "color": "#504C4C",
+      "flow": false,
+      "width": 3
+    },
+    {
+      "from": "service_b813a158566904",
+      "to": "event_266d4ddbcb2b22",
+      "kind": "sends",
+      "color": "#48308C",
+      "flow": true,
+      "width": 4.4
+    },
+    {
+      "from": "event_f33dbed725a9d9",
+      "to": "service_6329d68881c5b2",
+      "kind": "receives",
+      "color": "#48308C",
+      "flow": true,
+      "width": 4.4
+    }
+  ],
+  "background": "#FFFAEE",
+  "iso": [],
+  "top": []
+}

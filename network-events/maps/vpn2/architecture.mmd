@@ -1,0 +1,25 @@
+architecture-beta
+    service branch(server)[Office]
+    service cgw(server)[VPN edge]
+    service a(server)[VPN A prefix 24]
+    service b(server)[VPN B prefix 16]
+    service tgw(internet)[Transit GW]
+    service vpc(cloud)[App VPC]
+    service app(server)[EC2]
+    service logs(cloud)[Audit VPC]
+    %% link 1 active
+    branch:T --> B:cgw
+    %% link 2
+    cgw:T --> B:a
+    %% link 3
+    a:R --> L:tgw
+    %% link 4
+    cgw:R --> L:b
+    %% link 5
+    b:T --> B:tgw
+    %% link 6
+    tgw:R --> L:vpc
+    %% link 7
+    vpc:T --> B:app
+    %% link 8
+    tgw:T --> B:logs

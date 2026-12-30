@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>iso-topology / Network &amp; event studies</title>
+<style>
+*{box-sizing:border-box}body{--bg:#f0f4f9;--fg:#101d34;--secondary:#485877;--accent:#2351c6;--line:color-mix(in srgb,var(--fg) 18%,transparent);margin:0;background:var(--bg);color:var(--fg);font:16px "Helvetica Neue",Arial,sans-serif;transition:background .24s,color .24s}body[data-mode=wan]{--fg:#f3f6ff;--secondary:#adbbd5;--accent:#89ffcc}body[data-mode=vpn]{--fg:#211934;--secondary:#5a5467;--accent:#6330bf}body[data-mode=catalog],body[data-mode=upstream]{--fg:#231e28;--secondary:#5e5465;--accent:#6442aa}
+button,select,a{font:inherit;color:inherit;cursor:pointer;font-weight:500;text-decoration:none}button,select{border:0;background:none;margin:0;padding:0}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button:hover,select:hover,a:hover{color:var(--accent)}
+main{width:100%;max-width:2200px;min-height:670px;height:100svh;margin:auto;display:grid;grid-template-rows:auto 1fr auto;padding:0 3.55vw}
+header,.mark,.export,.nav,.transport,footer,.caption,.actions,.projection,.status,.facts,.scale{display:flex;align-items:center}
+header,footer{height:clamp(64px,8.5vh,94px);justify-content:space-between;border-bottom:1px solid var(--line);gap:15px}
+.mark{font-size:22px;font-weight:700;letter-spacing:-1.1px;gap:10px;white-space:nowrap}.mark svg{width:30px;height:31px}
+.nav{gap:22px}.nav button{font-size:15px;color:var(--secondary);height:38px;white-space:nowrap}.nav button[aria-current=true]{font-weight:650;color:var(--fg)}.nav button[aria-current=true]:before{content:'◆';font-size:9px;margin-right:7px;vertical-align:2px;color:var(--accent)}
+.export{gap:22px;font-size:14px}.export a{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+#mobileMenu{display:none} option{color:#111;background:white}
+article{display:grid;grid-template-columns:26% minmax(0,1fr);gap:1.8vw;align-items:stretch;min-height:0}
+aside{align-self:center;padding:18px 0 25px 0;position:relative;z-index:2}
+.mono,.caption,small{font:500 12px "SF Mono",Menlo,Consolas,monospace;letter-spacing:.04em}
+.kicker{text-transform:uppercase;letter-spacing:.1em;color:var(--accent);display:flex;align-items:center;gap:10px;font-size:12px}
+.kicker:before{content:'';width:23px;height:2px;background:currentColor}
+h1{font-size:clamp(36px,3.66vw,76px);font-weight:600;letter-spacing:-.035em;line-height:1.00;margin:26px 0 22px;white-space:pre-line}
+#desc{font-size:clamp(16px,1.22vw,22px);line-height:1.53;color:var(--secondary);max-width:34ch;min-height:4.6em;letter-spacing:-.012em;margin:0 0 3.2vh}
+.facts{border-top:1px solid var(--line);gap:0;max-width:410px;padding:13px 0;justify-content:space-between;font-size:14px}.facts span{color:var(--secondary)}.facts b{text-align:right;font:550 14px Menlo,monospace}.facts:last-child{border-bottom:1px solid var(--line)}
+#stage{position:relative;min-width:0;display:grid;grid-template-rows:62px minmax(0,1fr) 51px;isolation:isolate}
+#plot{position:relative;display:grid;align-items:center;justify-items:center;min-height:0;overflow:hidden}
+#plot:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.82;mask-image:radial-gradient(ellipse at center,black 26%,transparent 76%);background-size:23px 23px;background-image:radial-gradient(circle at center,var(--line) .85px,transparent 1px)}
+body[data-mode=wan] #plot:before,body[data-mode=vpn] #plot:before{background-image:repeating-linear-gradient(30deg,var(--line) 0px,transparent 1px,transparent 34px),repeating-linear-gradient(-30deg,var(--line) 0px,transparent 1px,transparent 34px);background-size:auto;opacity:.52}
+body[data-mode=catalog] #plot:before,body[data-mode=upstream] #plot:before{background-size:8px 8px;opacity:.47}
+#scene{height:100%;width:100%;position:absolute;display:grid;place-items:center}
+#scene>svg{position:absolute;width:100%;height:100%;overflow:visible}
+#scene [data-layer=canvas-bg]{fill:transparent}
+#scene [data-part-id]{cursor:crosshair;transition:opacity .25s}
+#scene [data-part-id].dim{opacity:.24}
+#scene [data-part-id]:hover{filter:brightness(1.08)}
+body.pause #scene .flow,body.pause #scene .breath{animation-play-state:paused}
+.actions,.caption{justify-content:space-between;gap:12px}
+.actions{justify-content:flex-end}
+.projection{gap:0;border:1px solid var(--line)}.projection button{padding:9px 15px;font-size:14px}
+.projection button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+#zoom{height:36px;width:36px;font-size:22px}
+.caption{color:var(--secondary);font-size:12px;letter-spacing:.015em}.caption span:last-child{text-align:right}
+footer{border-top:1px solid var(--line);border-bottom:0;height:clamp(82px,11vh,118px);position:relative}
+.transport{gap:20px}.transport button{font-size:23px;min-width:32px;min-height:38px}
+#play{background:var(--fg);color:var(--bg);width:42px;height:42px;display:grid;place-items:center}
+#steps{display:flex;gap:2.5vw;align-items:center}#steps button{display:flex;align-items:center;gap:11px;color:var(--secondary);font-size:16px}
+#steps i{box-sizing:border-box;display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid currentColor}
+#steps button[aria-current=true]{color:var(--fg);font-weight:600}
+#steps [aria-current=true] i{background:var(--accent);border-color:var(--accent);outline:1px solid var(--accent);outline-offset:3px}
+.status{gap:10px;min-width:130px;justify-content:flex-end;color:var(--secondary)}
+progress{appearance:none;width:84px;height:3px}progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress-value{background:var(--fg)}progress::-moz-progress-bar{background:var(--fg)}
+#stage.expanded{position:fixed;inset:0;z-index:20;background:var(--bg);padding:0 3vw;overflow:auto}
+body[data-mode=wire] #stage{grid-template-rows:49px minmax(0,1fr) 42px}
+@media(max-width:1180px){.nav{gap:12px}.nav button{font-size:14px}.export{gap:12px}#steps{gap:2vw}.facts b{font-size:12px}.facts span{font-size:13px}.caption{font-size:11px}}
+@media(max-width:1010px){.nav{display:none}#mobileMenu{display:block;font-size:15px;max-width:35vw}.mark{font-size:18px}article{grid-template-columns:31% 1fr}.status{min-width:auto}progress{width:54px}.mono{font-size:11px}#steps button{font-size:14px}.transport{gap:12px}}
+@media(max-width:760px){main{height:auto;min-height:100svh;padding:0 18px;grid-template-rows:auto auto auto}header{gap:9px;height:56px}.mark{font-size:17px;gap:4px}.mark svg{width:22px}.export{font-size:13px}.export a:not(#project){display:none}#mobileMenu{font-size:14px}article{display:flex;flex-direction:column;gap:0}aside{width:100%;padding:25px 0 0}.kicker{font-size:10px}h1{font-size:36px;line-height:1.1;margin:12px 0;white-space:normal}#desc{font-size:15px;max-width:44ch;min-height:0;margin:0 0 14px}.facts{max-width:none;padding:7px 0}#stage,body[data-mode=wire] #stage{height:clamp(310px,47svh,580px);grid-template-rows:50px 1fr 36px}.actions{gap:14px}.projection button{font-size:13px;padding:7px 12px}.caption{font-size:10px}footer{height:auto;padding:14px 0;display:grid;grid-template-columns:1fr auto;gap:18px}#steps{grid-row:1;grid-column:1/3;justify-content:space-between;padding:0 5px}#steps button{font-size:12px;gap:7px}#steps i{width:8px;height:8px}.transport{gap:15px}#play{width:37px;height:37px}.status{font-size:12px}#stage.expanded{height:100svh!important}#stage.expanded #plot{overflow:auto;display:block}#stage.expanded #scene{width:920px;height:740px}#stage.expanded .caption{display:none}}
+#mmd[hidden]{display:none}
+#scene>img{position:absolute;width:100%;height:100%;object-fit:contain}
+body[data-mode=wan] #scene:has(img){background:#fff;border:14px solid white}
+@media(max-width:760px){#stage.expanded,body[data-mode=wire] #stage.expanded{height:100svh}#stage.expanded #plot{overflow:auto}#stage.expanded #scene{width:182%;left:0}#stage.expanded .actions{position:sticky;left:0;z-index:3}#stage.expanded #scene>svg{overflow:hidden}.projection button{padding:8px 10px}.mark{letter-spacing:-.7px}.caption{font-size:10px}}
+@media(max-width:370px){.mark{font-size:0}#steps{font-size:12px}}
+</style></head>
+<body><main>
+<header><div class="mark"><svg viewBox="0 0 36 34" aria-hidden="true"><path fill="currentColor" d="M2 8 14 1l12 7-12 7zM2 10l11 6.5v13L2 23zM15 16.5l11-6.5v10l-6 3v4l-5 2.5z"/><path fill="var(--accent)" d="m21 25 7-4 7 4-7 4zm0 1.6 6 3.5v4l-6-3.5zm8 3.5 6-3.5v4l-6 3.5z"/></svg>iso-topology</div>
+<nav class="nav" id="menu"></nav><select id="mobileMenu" aria-label="Choose a diagram"></select><div class="export"><a id="mmd">.mmd ↓</a><a id="svg">SVG ↓</a><a id="project">Project ↓</a></div></header>
+<article><aside><div class="mono kicker" id="kick"></div><h1 id="title"></h1><p id="desc" aria-live="polite"></p><div id="numbers"></div></aside>
+<div id="stage"><div class="actions"><div class="projection"><button id="mermaid">Mermaid</button><button id="top">Flat</button><button id="iso">Isometric</button></div><button id="zoom" aria-label="Expand diagram" title="Expand or close">⛶</button></div>
+<div id="plot"><div id="scene"></div></div>
+<div class="caption"><span id="source"></span><span id="count"></span></div></div></article>
+<footer><div class="transport"><button id="play" aria-label="Pause"></button><button id="prev" aria-label="Previous step">←</button><button id="next" aria-label="Next step">→</button></div><div id="steps"></div><div class="mono status"><span id="position"></span><progress id="clock" max="1" value="0"></progress></div></footer>
+</main>
+<script>
+const stock=__MAPS__;
+const cases=[
+ ['wire','Patch panel','01 / Physical network','Cable C17','Port inventory · Cat6A',[
+ ['Original','Build 02 has one network interface. Its cable starts on Access A, jack A08.','Switch','Access A','Jack','A08','Check','Baseline'],
+ ['Wrong jack','The work order specifies B08. The cable landed one jack away, on B07.','Switch','Access B','Jack','B07','Check','Rejected'],
+ ['Approved','Jack B08 matches the work order. All 11 other cables keep their original endpoints.','Switch','Access B','Jack','B08','Check','Verified']]],
+ ['wan','Dual WAN','02 / Local HTTP test','Fiber to LTE','Loopback · HTTP probes',[
+ ['Primary','The edge tries the fiber path first. All three requests reach the origin.','Route','Fiber','Standby','LTE','HTTP 200','3 / 3'],
+ ['Fiber down','The primary listener is offline. The edge retries over the backup path and reaches the same origin.','Route','LTE','Fiber','Refused','HTTP 200','3 / 3'],
+ ['Recovery','The primary listener is back. The next three requests use fiber again.','Route','Fiber','LTE','Standby','HTTP 200','3 / 3']]],
+ ['vpn','Hybrid cloud','03 / Route selection','Hybrid VPN','AWS model · local route lookup',[
+ ['Both up','Office traffic to the app takes the more specific route through tunnel A. The audit network uses B.','Target','10.42.8.21','Best match','10.42.8.0/24','Tunnel','A'],
+ ['A withdrawn','Remove the /24 and the same address now matches tunnel B’s /16.','Target','10.42.8.21','Best match','10.42.0.0/16','Tunnel','B'],
+ ['Both down','Neither route is available. The drawing keeps the physical links visible, but the forwarding path stops at the edge.','Target','10.42.8.21','Best match','None','Tunnel','Unreachable']]],
+ ['catalog','Order events','04 / EventCatalog','Payment gate','EventCatalog SDK · local catalog',[
+ ['Direct','Payment, inventory and notifications all subscribe to the same order event.','Payment','v1.0.0','Receives','OrderCreated','Subscribers','3'],
+ ['Fraud check','Payment now waits for fraud clearance. Inventory and notifications still receive the original event.','Payment','v2.0.0','Receives','FraudCleared','New service','FraudService']]],
+ ['upstream','Federation','05 / EventCatalog','Version split','EventCatalog · federation example',[
+ ['Pinned contract','The adapter resolves the unpinned event to v2. Fulfilment requests v1. shipment-dispatched is unresolved.','Publisher','Captured v2','Subscriber','Captured v1','Unresolved','1 reference']]]
+];
+const $=x=>document.getElementById(x), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let c=0,step=0,view='iso',active=!reduced,focus='',start=performance.now(),spent=0,urls=[];
+const interval=4900;
+function btn(t,f){const b=document.createElement('button');b.textContent=t;b.onclick=f;return b}
+cases.forEach(([key,name],n)=>{$('menu').append(btn(name,()=>go(n,0)));$('mobileMenu').add(new Option(name,n))});
+$('mobileMenu').onchange=()=>go(+$('mobileMenu').value,0);
+function playing(v){
+ if(v!==active){if(!v)spent=performance.now()-start;else start=performance.now()-spent}
+ active=v;document.body.classList.toggle('pause',!v);
+ $('play').innerHTML=v?'❚❚':'▶';$('play').setAttribute('aria-label',v?'Pause':'Play')
+}
+function progress(now){
+ if(active&&now-start>interval){advance(1)}
+ $('clock').value=Math.min(1,(active?Math.max(now-start,0):spent)/interval);
+ requestAnimationFrame(progress)
+}
+function advance(dir){
+ let n=step+dir,a=c;
+ if(n>=cases[c][5].length){a=(c+1)%cases.length;n=0}
+ if(n<0){a=(c+cases.length-1)%cases.length;n=cases[a][5].length-1}
+ go(a,n)
+}
+function go(a,n,v=view){
+ if(c!==a)focus='';
+ c=a;step=n;view=v;start=performance.now();spent=0;
+ const [key,name,kicker,heading,source,items]=cases[c],row=items[step],obj=stock[key+step],g=obj.map;
+ $('mermaid').hidden=$('mmd').hidden=!obj.mermaid;
+ if(!obj.mermaid&&view==='mermaid')view='iso';
+ const isM=view==='mermaid';
+ if(isM)focus='';
+ document.body.dataset.mode=key;document.body.style.setProperty('--bg',g.background);
+ $('kick').textContent=kicker;$('title').textContent=heading;$('desc').textContent=row[1];
+ $('numbers').replaceChildren();
+ for(let j=2;j<row.length;j+=2){let el=document.createElement('div');el.className='facts';let l=document.createElement('span'),r=document.createElement('b');l.textContent=row[j];r.textContent=row[j+1];el.append(l,r);$('numbers').append(el)}
+ $('count').textContent=g.nodes.length+' nodes / '+g.edges.length+' '+(key==='wire'?'cables':'links');
+ $('source').textContent=source;$('position').textContent='0'+(n+1)+' / 0'+items.length;
+ [...$('menu').children].forEach((b,i)=>b.setAttribute('aria-current',i===a));$('mobileMenu').value=c;
+ $('steps').replaceChildren();items.forEach((r,i)=>{const b=btn(r[0],()=>{playing(false);go(c,i)});b.prepend(document.createElement('i'));b.setAttribute('aria-current',i===step);$('steps').append(b)});
+ for(const x of ['iso','top','mermaid'])$(x).setAttribute('aria-pressed',view===x);
+ const scene=$('scene');
+ urls.forEach(u=>URL.revokeObjectURL(u));urls=[];
+ if(isM){
+   const img=new Image();img.src=URL.createObjectURL(new Blob([obj.mermaid],{type:'image/svg+xml'}));urls.push(img.src);img.alt=name+' · Mermaid flowchart';scene.replaceChildren(img);
+ }else scene.innerHTML=obj[view];
+ if(!reduced)scene.animate([{opacity:.4},{opacity:1}],{duration:230});
+ for(const [el,str,type,end] of [['mmd',obj.mmd,'text/plain','.mmd'],['project',obj.project,'application/json','.isotopo.json'],['svg',obj[view],'image/svg+xml',isM?'-mermaid.svg':'-'+view+'.motion.svg']]){
+    if(!str)continue;const u=URL.createObjectURL(new Blob([str],{type}));urls.push(u);$(el).download=key+'-'+(step+1)+end;$(el).href=u
+ }
+ if(!g.nodes.some(p=>p.id===focus))focus='';
+ function mark(){
+  const near=new Set([focus]);g.edges.forEach(e=>{if(e.from===focus||e.to===focus){near.add(e.from);near.add(e.to)}});
+  for(const part of scene.querySelectorAll('[data-part-id]'))part.classList.toggle('dim',!!focus&&!near.has(part.dataset.partId));
+  $('source').textContent=focus?'Focus / '+g.nodes.find(p=>p.id===focus).label:isM?'Mermaid 13 · flowchart':source;
+ }
+ scene.onclick=e=>{const id=e.target.closest('[data-part-id]')?.dataset.partId;focus=id&&id!==focus?id:'';if(focus)playing(false);mark()};mark();
+}
+$('play').onclick=()=>playing(!active);$('prev').onclick=()=>{playing(false);advance(-1)};$('next').onclick=()=>{playing(false);advance(1)};
+for(let v of ['iso','top','mermaid'])$(v).onclick=()=>go(c,step,v);
+$('zoom').onclick=()=>{const exp=$('stage').classList.toggle('expanded');$('zoom').textContent=exp?'×':'⛶';if(exp)playing(false)};
+document.onkeydown=e=>{if(e.target.matches('select'))return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click();if(e.key==='Escape'){if($('stage').classList.contains('expanded'))$('zoom').click();focus='';go(c,step)}};
+const params=new URLSearchParams(location.search);
+let i=Math.max(0,cases.findIndex(k=>k[0]===params.get('case')));go(i,Math.min(cases[i][5].length-1,Math.max(0,parseInt(params.get('step'))||0)),['top','mermaid'].includes(params.get('view'))?params.get('view'):'iso');playing(active&&!params.has('pause'));requestAnimationFrame(progress)
+</script></body></html>

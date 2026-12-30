@@ -1,0 +1,86 @@
+{
+  "nodes": [
+    {
+      "id": "service_3e73565b572b4e",
+      "kind": "service",
+      "resource": "FraudService",
+      "name": "Fraud check",
+      "version": "1.0.0"
+    },
+    {
+      "id": "event_f33dbed725a9d9",
+      "kind": "event",
+      "resource": "FraudCleared",
+      "name": "Fraud cleared",
+      "version": "1.0.0"
+    },
+    {
+      "id": "event_266d4ddbcb2b22",
+      "kind": "event",
+      "resource": "OrderCreated",
+      "name": "Order created",
+      "version": "1.0.0"
+    },
+    {
+      "id": "service_cb14bbb6871c5a",
+      "kind": "service",
+      "resource": "InventoryService",
+      "name": "Inventory",
+      "version": "1.0.0"
+    },
+    {
+      "id": "service_19dd3cdab2ff0b",
+      "kind": "service",
+      "resource": "NotifyService",
+      "name": "Notify",
+      "version": "1.0.0"
+    },
+    {
+      "id": "service_b813a158566904",
+      "kind": "service",
+      "resource": "OrderService",
+      "name": "Orders",
+      "version": "1.0.0"
+    },
+    {
+      "id": "service_6329d68881c5b2",
+      "kind": "service",
+      "resource": "PaymentService",
+      "name": "Payment",
+      "version": "2.0.0"
+    }
+  ],
+  "edges": [
+    {
+      "from": "service_3e73565b572b4e",
+      "to": "event_f33dbed725a9d9",
+      "kind": "sends"
+    },
+    {
+      "from": "event_266d4ddbcb2b22",
+      "to": "service_3e73565b572b4e",
+      "kind": "receives"
+    },
+    {
+      "from": "event_266d4ddbcb2b22",
+      "to": "service_cb14bbb6871c5a",
+      "kind": "receives"
+    },
+    {
+      "from": "event_266d4ddbcb2b22",
+      "to": "service_19dd3cdab2ff0b",
+      "kind": "receives"
+    },
+    {
+      "from": "service_b813a158566904",
+      "to": "event_266d4ddbcb2b22",
+      "kind": "sends"
+    },
+    {
+      "from": "event_f33dbed725a9d9",
+      "to": "service_6329d68881c5b2",
+      "kind": "receives"
+    }
+  ],
+  "omitted": []
+}

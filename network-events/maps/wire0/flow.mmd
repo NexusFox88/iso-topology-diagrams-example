@@ -1,0 +1,34 @@
+flowchart LR
+    gateway["Gateway"]
+    access_a["Access A"]
+    access_b["Access B"]
+    patch_a["Panel A"]
+    patch_b["Panel B"]
+    build01["Build 01"]
+    build02["Build 02"]
+    nas["NAS"]
+    backup["Backup"]
+    gateway ---|"C01"| access_a
+    linkStyle 0 stroke:#456BAE,stroke-width:3px
+    gateway ---|"C02"| access_b
+    linkStyle 1 stroke:#456BAE,stroke-width:3px
+    access_a ---|"C03"| patch_a
+    linkStyle 2 stroke:#456BAE,stroke-width:3px
+    access_b ---|"C04"| patch_b
+    linkStyle 3 stroke:#456BAE,stroke-width:3px
+    patch_a ---|"C05"| build01
+    linkStyle 4 stroke:#456BAE,stroke-width:3px
+    patch_b ---|"C06"| build01
+    linkStyle 5 stroke:#456BAE,stroke-width:3px
+    access_a ---|"C07"| patch_a
+    linkStyle 6 stroke:#728AA9,stroke-width:3px
+    access_b ---|"C08"| patch_b
+    linkStyle 7 stroke:#728AA9,stroke-width:3px
+    patch_a ---|"C09"| nas
+    linkStyle 8 stroke:#728AA9,stroke-width:3px
+    patch_b ---|"C10"| nas
+    linkStyle 9 stroke:#728AA9,stroke-width:3px
+    access_b ---|"C11"| backup
+    linkStyle 10 stroke:#456BAE,stroke-width:3px
+    access_a ---|"C17 · A08"| build02
+    linkStyle 11 stroke:#EA5623,stroke-width:6.2px

@@ -1,0 +1,6 @@
+flowchart LR
+    service_3e73565b572b4e["Fraud check v1.0.0"]
+    event_f33dbed725a9d9["Fraud cleared v1.0.0"]
+    service_6329d68881c5b2["Payment v2.0.0"]
+    service_3e73565b572b4e --> event_f33dbed725a9d9
+    event_f33dbed725a9d9 --> service_6329d68881c5b2

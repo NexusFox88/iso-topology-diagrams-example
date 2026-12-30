@@ -1,0 +1,25 @@
+flowchart LR
+    branch["Office"]
+    cgw["VPN edge"]
+    a["VPN A · /24"]
+    b["VPN B · /16"]
+    tgw["Transit GW"]
+    vpc["App VPC"]
+    app["EC2"]
+    logs["Audit VPC"]
+    branch --> cgw
+    linkStyle 0 stroke:#3B4C64,stroke-width:3px
+    cgw --> a
+    linkStyle 1 stroke:#7231CC,stroke-width:3px
+    a --> tgw
+    linkStyle 2 stroke:#7231CC,stroke-width:3px
+    cgw -.-> b
+    linkStyle 3 stroke:#A599BD,stroke-width:3px
+    b -.-> tgw
+    linkStyle 4 stroke:#A599BD,stroke-width:3px
+    tgw --> vpc
+    linkStyle 5 stroke:#7639C4,stroke-width:3px
+    vpc --> app
+    linkStyle 6 stroke:#C45E11,stroke-width:3px
+    tgw -.-> logs
+    linkStyle 7 stroke:#1A8387,stroke-width:3px

@@ -1,0 +1,93 @@
+{
+  "nodes": [
+    {
+      "id": "branch",
+      "label": "Office"
+    },
+    {
+      "id": "cgw",
+      "label": "VPN edge"
+    },
+    {
+      "id": "a",
+      "label": "VPN A · /24"
+    },
+    {
+      "id": "b",
+      "label": "VPN B · /16"
+    },
+    {
+      "id": "tgw",
+      "label": "Transit GW"
+    },
+    {
+      "id": "vpc",
+      "label": "App VPC"
+    },
+    {
+      "id": "app",
+      "label": "EC2"
+    },
+    {
+      "id": "logs",
+      "label": "Audit VPC"
+    }
+  ],
+  "edges": [
+    {
+      "from": "branch",
+      "to": "cgw",
+      "color": "#3B4C64",
+      "flow": true
+    },
+    {
+      "from": "cgw",
+      "to": "a",
+      "color": "#B97686",
+      "dash": true,
+      "flow": false
+    },
+    {
+      "from": "a",
+      "to": "tgw",
+      "color": "#B97686",
+      "dash": true,
+      "flow": false
+    },
+    {
+      "from": "cgw",
+      "to": "b",
+      "color": "#B97686",
+      "dash": true,
+      "flow": false
+    },
+    {
+      "from": "b",
+      "to": "tgw",
+      "color": "#B97686",
+      "dash": true,
+      "flow": false
+    },
+    {
+      "from": "tgw",
+      "to": "vpc",
+      "color": "#AD9FBD",
+      "flow": false
+    },
+    {
+      "from": "vpc",
+      "to": "app",
+      "color": "#AD9FBD",
+      "flow": false
+    },
+    {
+      "from": "tgw",
+      "to": "logs",
+      "color": "#1A8387",
+      "dash": true
+    }
+  ],
+  "background": "#FCFAFF",
+  "iso": [],
+  "top": []
+}

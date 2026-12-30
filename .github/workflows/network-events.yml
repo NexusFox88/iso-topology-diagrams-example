@@ -1,0 +1,45 @@
+name: Replay network and EventCatalog examples
+on:
+  push:
+    branches: [main]
+    paths: ['network-events/**', '.github/workflows/network-events.yml']
+  pull_request:
+    paths: ['network-events/**', '.github/workflows/network-events.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: network-events
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install example tools
+        run: |
+          npm ci --ignore-scripts
+          npm install --prefix "$RUNNER_TEMP/cli" --no-save @nexusfox88/iso-topology@0.31.0
+          echo "$RUNNER_TEMP/cli/node_modules/.bin" >> "$GITHUB_PATH"
+          python3 -m pip install -r requirements.txt
+      - name: Verify committed projects, SDK exports and jack identity
+        run: |
+          python3 tests/ports.py
+          python3 tests/check.py
+      - name: Replay local probes and both network projections
+        run: |
+          python3 labs.py
+          python3 render.py all
+          python3 mermaid.py
+          python3 package_demo.py
+          python3 tests/check.py
+          git diff --exit-code -- evidence inputs

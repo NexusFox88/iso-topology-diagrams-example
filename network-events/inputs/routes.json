@@ -1,0 +1,9 @@
+{
+  "targets":["10.42.8.21","10.42.19.42"],
+  "routes":[{"prefix":"10.42.8.0/24","tunnel":"A"},{"prefix":"10.42.0.0/16","tunnel":"B"}],
+  "steps":[
+    {"state":"preferred","up":["A","B"],"expect":{"10.42.8.21":"A","10.42.19.42":"B"}},
+    {"state":"withdrawn","up":["B"],"expect":{"10.42.8.21":"B","10.42.19.42":"B"}},
+    {"state":"isolated","up":[],"expect":{"10.42.8.21":null,"10.42.19.42":null}}
+  ]
+}

@@ -8,6 +8,8 @@ maintained by the iso-topology team.
 
 [Explore 20 editable diagrams](atlas/) · [Follow Kafka messages across two views](shop/) · [Test a one-pixel move, a cross-zone write and a SQL bypass](field-tests/)
 
+[Check a cable move and replay a WAN outage](network-events/) · [Export an EventCatalog payment flow to Mermaid, SVG or PNG](network-events/EVENTCATALOG.md)
+
 [Inspect a running Quarkus app](quarkus-arch/) · Follow ParcelStore’s H2 dependency in two views, change a CDI injection and compare the next build.
 
 ## Try an edit

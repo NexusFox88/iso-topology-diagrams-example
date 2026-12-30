@@ -1,0 +1,19 @@
+flowchart LR
+    client["Client"]
+    edge["Edge"]
+    fiber["Fiber"]
+    lte["LTE"]
+    pop["PoP"]
+    origin["Origin"]
+    client --> edge
+    linkStyle 0 stroke:#ACBFFF,stroke-width:3px
+    edge --> fiber
+    linkStyle 1 stroke:#64F4C6,stroke-width:3px
+    fiber --> pop
+    linkStyle 2 stroke:#64F4C6,stroke-width:3px
+    edge -.-> lte
+    linkStyle 3 stroke:#657794,stroke-width:3px
+    lte -.-> pop
+    linkStyle 4 stroke:#657794,stroke-width:3px
+    pop --> origin
+    linkStyle 5 stroke:#ACBFFF,stroke-width:3px

@@ -1,0 +1,34 @@
+architecture-beta
+    service gateway(internet)[Gateway]
+    service access_a(server)[Access A]
+    service access_b(server)[Access B]
+    service patch_a(server)[Panel A]
+    service patch_b(server)[Panel B]
+    service build01(server)[Build 01]
+    service build02(server)[Build 02]
+    service nas(database)[NAS]
+    service backup(database)[Backup]
+    %% link 1 C01
+    gateway:R -- L:access_a
+    %% link 2 C02
+    gateway:B -- T:access_b
+    %% link 3 C03
+    access_a:R -- L:patch_a
+    %% link 4 C04
+    access_b:B -- T:patch_b
+    %% link 5 C05
+    patch_a:B -- T:build01
+    %% link 6 C06
+    patch_b:R -- L:build01
+    %% link 7 C07
+    access_a:R -- L:patch_a
+    %% link 8 C08
+    access_b:B -- T:patch_b
+    %% link 9 C09
+    patch_a:R -- T:nas
+    %% link 10 C10
+    patch_b:B -- L:nas
+    %% link 11 C11
+    access_b:L -- R:backup
+    %% link 12 C17 · A08 active
+    access_a:B -- T:build02

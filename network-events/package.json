@@ -1,0 +1,13 @@
+{
+  "name": "field-atlas",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "dependencies": {
+    "@eventcatalog/sdk": "2.35.0",
+    "semver": "7.7.3"
+  },
+  "devDependencies": {
+    "mermaid": "13.0.0"
+  }
+}

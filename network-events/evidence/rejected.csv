@@ -1,0 +1,13 @@
+Cable,Medium,Rack A,U A,Device A,Port A,Rack B,U B,Device B,Port B,Domain
+C01,DAC,A,41,gateway,lan1,A,37,access_a,uplink,
+C02,OS2,A,41,gateway,lan2,B,37,access_b,uplink,
+C03,Cat6A,A,37,access_a,A01,A,33,patch_a,F01,
+C04,Cat6A,B,37,access_b,B01,B,33,patch_b,F01,
+C05,Cat6A,A,33,patch_a,R01,A,25,build01,eth0,
+C06,Cat6A,B,33,patch_b,R01,A,25,build01,eth1,
+C07,Cat6A,A,37,access_a,A02,A,33,patch_a,F02,
+C08,Cat6A,B,37,access_b,B02,B,33,patch_b,F02,
+C09,Cat6A,A,33,patch_a,R02,A,9,nas,eth0,
+C10,Cat6A,B,33,patch_b,R02,A,9,nas,eth1,
+C11,Cat6A,B,37,access_b,B03,B,9,backup,eth0,
+C17,Cat6A,B,37,access_b,B07,B,25,build02,eth0,

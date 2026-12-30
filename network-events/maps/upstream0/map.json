@@ -1,0 +1,41 @@
+{
+  "nodes": [
+    {
+      "id": "service_2cc5c37a0be489",
+      "label": "Fulfilment Service"
+    },
+    {
+      "id": "event_abdaddab364fac",
+      "label": "Captured v1"
+    },
+    {
+      "id": "service_13d3efdc3a7750",
+      "label": "Payment Service"
+    },
+    {
+      "id": "event_711c810f306057",
+      "label": "Captured v2"
+    }
+  ],
+  "edges": [
+    {
+      "from": "event_abdaddab364fac",
+      "to": "service_2cc5c37a0be489",
+      "kind": "receives",
+      "color": "#48308C",
+      "flow": true,
+      "width": 4.4
+    },
+    {
+      "from": "service_13d3efdc3a7750",
+      "to": "event_711c810f306057",
+      "kind": "sends",
+      "color": "#48308C",
+      "flow": true,
+      "width": 4.4
+    }
+  ],
+  "background": "#FFFAEE",
+  "iso": [],
+  "top": []
+}

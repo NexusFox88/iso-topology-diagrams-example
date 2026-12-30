@@ -1,0 +1,10 @@
+flowchart LR
+    service_cb14bbb6871c5a["Inventory v1.0.0"]
+    event_266d4ddbcb2b22["Order created v1.0.0"]
+    service_19dd3cdab2ff0b["Notify v1.0.0"]
+    service_b813a158566904["Orders v1.0.0"]
+    service_6329d68881c5b2["Payment v1.0.0"]
+    event_266d4ddbcb2b22 --> service_cb14bbb6871c5a
+    event_266d4ddbcb2b22 --> service_19dd3cdab2ff0b
+    service_b813a158566904 --> event_266d4ddbcb2b22
+    event_266d4ddbcb2b22 --> service_6329d68881c5b2

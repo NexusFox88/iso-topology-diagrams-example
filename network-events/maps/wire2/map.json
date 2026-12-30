@@ -1,0 +1,144 @@
+{
+  "nodes": [
+    {
+      "id": "gateway",
+      "label": "Gateway"
+    },
+    {
+      "id": "access_a",
+      "label": "Access A"
+    },
+    {
+      "id": "access_b",
+      "label": "Access B"
+    },
+    {
+      "id": "patch_a",
+      "label": "Panel A"
+    },
+    {
+      "id": "patch_b",
+      "label": "Panel B"
+    },
+    {
+      "id": "build01",
+      "label": "Build 01"
+    },
+    {
+      "id": "build02",
+      "label": "Build 02"
+    },
+    {
+      "id": "nas",
+      "label": "NAS"
+    },
+    {
+      "id": "backup",
+      "label": "Backup"
+    }
+  ],
+  "edges": [
+    {
+      "from": "gateway",
+      "to": "access_a",
+      "color": "#456BAE",
+      "key": "C01"
+    },
+    {
+      "from": "gateway",
+      "to": "access_b",
+      "color": "#456BAE",
+      "key": "C02"
+    },
+    {
+      "from": "access_a",
+      "to": "patch_a",
+      "color": "#456BAE",
+      "key": "C03",
+      "ports": [
+        "right-28",
+        "left-28"
+      ]
+    },
+    {
+      "from": "access_b",
+      "to": "patch_b",
+      "color": "#456BAE",
+      "key": "C04",
+      "ports": [
+        "front-28",
+        "back-28"
+      ]
+    },
+    {
+      "from": "patch_a",
+      "to": "build01",
+      "color": "#456BAE",
+      "key": "C05"
+    },
+    {
+      "from": "patch_b",
+      "to": "build01",
+      "color": "#456BAE",
+      "key": "C06"
+    },
+    {
+      "from": "access_a",
+      "to": "patch_a",
+      "color": "#728AA9",
+      "key": "C07",
+      "ports": [
+        "right-73",
+        "left-73"
+      ]
+    },
+    {
+      "from": "access_b",
+      "to": "patch_b",
+      "color": "#728AA9",
+      "key": "C08",
+      "ports": [
+        "front-73",
+        "back-73"
+      ]
+    },
+    {
+      "from": "patch_a",
+      "to": "nas",
+      "color": "#728AA9",
+      "key": "C09",
+      "ports": [
+        "right",
+        "back"
+      ]
+    },
+    {
+      "from": "patch_b",
+      "to": "nas",
+      "color": "#728AA9",
+      "key": "C10",
+      "ports": [
+        "front",
+        "left"
+      ]
+    },
+    {
+      "from": "access_b",
+      "to": "backup",
+      "color": "#456BAE",
+      "key": "C11"
+    },
+    {
+      "from": "access_b",
+      "to": "build02",
+      "color": "#00845F",
+      "label": "C17 · B08",
+      "width": 6.2,
+      "flow": true,
+      "key": "C17"
+    }
+  ],
+  "background": "#F0F4F9",
+  "iso": [],
+  "top": []
+}

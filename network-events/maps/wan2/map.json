@@ -1,0 +1,73 @@
+{
+  "nodes": [
+    {
+      "id": "client",
+      "label": "Client"
+    },
+    {
+      "id": "edge",
+      "label": "Edge"
+    },
+    {
+      "id": "fiber",
+      "label": "Fiber"
+    },
+    {
+      "id": "lte",
+      "label": "LTE"
+    },
+    {
+      "id": "pop",
+      "label": "PoP"
+    },
+    {
+      "id": "origin",
+      "label": "Origin"
+    }
+  ],
+  "edges": [
+    {
+      "from": "client",
+      "to": "edge",
+      "color": "#ACBFFF",
+      "flow": true
+    },
+    {
+      "from": "edge",
+      "to": "fiber",
+      "color": "#64F4C6",
+      "flow": true,
+      "dash": false
+    },
+    {
+      "from": "fiber",
+      "to": "pop",
+      "color": "#64F4C6",
+      "flow": true,
+      "dash": false
+    },
+    {
+      "from": "edge",
+      "to": "lte",
+      "color": "#657794",
+      "flow": false,
+      "dash": true
+    },
+    {
+      "from": "lte",
+      "to": "pop",
+      "color": "#657794",
+      "flow": false,
+      "dash": true
+    },
+    {
+      "from": "pop",
+      "to": "origin",
+      "color": "#ACBFFF",
+      "flow": true
+    }
+  ],
+  "background": "#090F20",
+  "iso": [],
+  "top": []
+}

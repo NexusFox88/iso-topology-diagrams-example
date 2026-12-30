@@ -1,0 +1,19 @@
+architecture-beta
+    service client(server)[Client]
+    service edge(server)[Edge]
+    service fiber(internet)[Fiber down]
+    service lte(internet)[LTE active]
+    service pop(server)[PoP]
+    service origin(server)[Origin]
+    %% link 1 active
+    client:R --> L:edge
+    %% link 2
+    edge:T --> B:fiber
+    %% link 3
+    fiber:R --> L:pop
+    %% link 4 active
+    edge:R --> L:lte
+    %% link 5 active
+    lte:T --> B:pop
+    %% link 6 active
+    pop:R --> L:origin
