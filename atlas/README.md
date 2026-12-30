@@ -8,7 +8,7 @@ npx --yes --package=@nexusfox88/iso-topology@0.31.0 isotopo studio diagram.isoto
 
 Start with [a cross-zone write](#private-confluence), [a tool loop](#langgraph-tool-loop) or [a read replica](#read-replica). The [field tests](../field-tests/) include a rejected queue edit and a SQL check that a route bypasses.
 
-These are worked examples maintained by the iso-topology team. Each drawing illustrates a model. Check the running deployment separately. Original contributions are covered by the Apache 2.0 license. Fonts, logos and vendor icons retain their own terms. Original contributions are covered by the Apache 2.0 license. Fonts, logos and vendor icons retain their own terms. See [project sources](sources.csv) and [artwork credits by diagram](ARTWORK.md) before reusing a figure.
+The iso-topology team maintains these examples. Check the running deployment separately. For attribution and reuse, see the [project sources](sources.csv) and [artwork credits](ARTWORK.md).
 
 ## AWS
 
