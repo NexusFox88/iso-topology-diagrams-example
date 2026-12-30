@@ -6,7 +6,7 @@ maintained by the iso-topology team.
 
 ![Service architecture](docs/architecture.svg)
 
-[Explore 20 editable diagrams](atlas/) · [Test a one-pixel move, a cross-zone write and a SQL bypass](field-tests/)
+[Explore 20 editable diagrams](atlas/) · [Follow Kafka messages across two views](shop/) · [Test a one-pixel move, a cross-zone write and a SQL bypass](field-tests/)
 
 ## Try an edit
 
