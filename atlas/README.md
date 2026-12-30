@@ -8,12 +8,11 @@ npx --yes --package=@nexusfox88/iso-topology@0.31.0 isotopo studio diagram.isoto
 
 Start with [a cross-zone write](#private-confluence), [a tool loop](#langgraph-tool-loop) or [a read replica](#read-replica). The [field tests](../field-tests/) include a rejected queue edit and a SQL check that a route bypasses.
 
-These are worked examples maintained by the iso-topology team. The labels describe the models shown. They do not establish the state of a running deployment. Project sources are listed in [sources.csv](sources.csv). Original contributions are covered by the repository license. Embedded fonts, logos and vendor icons retain their own terms. Use complete diagrams in context and check those terms before republishing. This collection does not grant separate rights to brand assets.
-
+These are worked examples maintained by the iso-topology team. Each drawing illustrates a model. Check the running deployment separately. Original contributions are covered by the Apache 2.0 license. Fonts, logos and vendor icons retain their own terms. Original contributions are covered by the Apache 2.0 license. Fonts, logos and vendor icons retain their own terms. See [project sources](sources.csv) and [artwork credits by diagram](ARTWORK.md) before reusing a figure.
 
 ## AWS
 
-## AWS ingress
+### AWS ingress
 
 Follow each public proxy to the internal load balancer. Where do the branches meet?
 
@@ -21,7 +20,7 @@ Follow each public proxy to the internal load balancer. Where do the branches me
 
 [Project](field-notes-aws-ingress/diagram.isotopo.json) · [Full SVG](field-notes-aws-ingress/diagram.svg) · [PNG](field-notes-aws-ingress/diagram.png)
 
-## Private Confluence
+### Private Confluence
 
 Both application instances use the same primary. Follow the write from B before looking at the standby.
 
@@ -29,7 +28,7 @@ Both application instances use the same primary. Follow the write from B before 
 
 [Project](field-notes-aws-confluence/diagram.isotopo.json) · [Full SVG](field-notes-aws-confluence/diagram.svg) · [PNG](field-notes-aws-confluence/diagram.png)
 
-## ECS and SQS
+### ECS and SQS
 
 Trace the enqueue and the worker separately. Which service still speaks to the database?
 
@@ -37,7 +36,7 @@ Trace the enqueue and the worker separately. Which service still speaks to the d
 
 [Project](aws-agent-after/diagram.isotopo.json) · [Full SVG](aws-agent-after/diagram.svg) · [PNG](aws-agent-after/diagram.png)
 
-## EKS placement
+### EKS placement
 
 Compare replica placement across three zones. This is a placement diagram with no traffic arrows.
 
@@ -45,7 +44,7 @@ Compare replica placement across three zones. This is a placement diagram with n
 
 [Project](eks-03-distributed/diagram.isotopo.json) · [Full SVG](eks-03-distributed/diagram.svg) · [PNG](eks-03-distributed/diagram.png)
 
-## EKS target groups
+### EKS target groups
 
 Trace the twelve registered targets. Registration alone does not establish application health.
 
@@ -53,7 +52,7 @@ Trace the twelve registered targets. Registration alone does not establish appli
 
 [Project](eks-targets/diagram.isotopo.json) · [Full SVG](eks-targets/diagram.svg) · [PNG](eks-targets/diagram.png)
 
-## Cross-account logging
+### Cross-account logging
 
 Follow both log streams to the audit account. The archive is outside either application boundary.
 
@@ -65,7 +64,7 @@ Follow both log streams to the audit account. The archive is outside either appl
 
 ## Agent workflows
 
-## SQL agent
+### SQL agent
 
 Trace the last input to Run SQL. Try the two change proposals in the lab before accepting the new label.
 
@@ -73,7 +72,7 @@ Trace the last input to Run SQL. Try the two change proposals in the lab before 
 
 [Project](field-notes-langchain-sql-agent/diagram.isotopo.json) · [Full SVG](field-notes-langchain-sql-agent/diagram.svg) · [PNG](field-notes-langchain-sql-agent/diagram.png)
 
-## Supervisor and specialists
+### Supervisor and specialists
 
 Follow a return request. Only the orders specialist has a direct line to the order database.
 
@@ -81,7 +80,7 @@ Follow a return request. Only the orders specialist has a direct line to the ord
 
 [Project](field-notes-langchain-multi-agent/diagram.isotopo.json) · [Full SVG](field-notes-langchain-multi-agent/diagram.svg) · [PNG](field-notes-langchain-multi-agent/diagram.png)
 
-## LangChain application
+### LangChain application
 
 Follow the retrieval branch to Documents. Contrast that with a direct model call and a tool call.
 
@@ -89,7 +88,7 @@ Follow the retrieval branch to Documents. Contrast that with a direct model call
 
 [Project](runtime/diagram.isotopo.json) · [Full SVG](runtime/diagram.svg) · [PNG](runtime/diagram.png)
 
-## LangGraph tool loop
+### LangGraph tool loop
 
 Start at Request. After the tool result is saved the route can return to Model or finish at Answer.
 
@@ -101,7 +100,7 @@ Start at Request. After the tool result is saved the route can return to Model o
 
 ## Infrastructure and data
 
-## Azure Front Door
+### Azure Front Door
 
 Separate name resolution, identity and the two origins when tracing a browser request.
 
@@ -109,7 +108,7 @@ Separate name resolution, identity and the two origins when tracing a browser re
 
 [Project](field-notes-azure-front-door/diagram.isotopo.json) · [Full SVG](field-notes-azure-front-door/diagram.svg) · [PNG](field-notes-azure-front-door/diagram.png)
 
-## Azure read paths
+### Azure read paths
 
 Compare the SQL and search paths. Which component handles a cached read?
 
@@ -117,7 +116,7 @@ Compare the SQL and search paths. Which component handles a cached read?
 
 [Project](field-notes-azure-reads/diagram.isotopo.json) · [Full SVG](field-notes-azure-reads/diagram.svg) · [PNG](field-notes-azure-reads/diagram.png)
 
-## From sensors to BigQuery
+### From sensors to BigQuery
 
 Find where two device protocols converge before processing and storage.
 
@@ -125,7 +124,7 @@ Find where two device protocols converge before processing and storage.
 
 [Project](field-notes-gcp-sensors/diagram.isotopo.json) · [Full SVG](field-notes-gcp-sensors/diagram.svg) · [PNG](field-notes-gcp-sensors/diagram.png)
 
-## Private name resolution
+### Private name resolution
 
 Trace the VPN leg separately from the DNS lookup for the private API.
 
@@ -133,7 +132,7 @@ Trace the VPN leg separately from the DNS lookup for the private API.
 
 [Project](field-notes-hybrid-tunnel/diagram.isotopo.json) · [Full SVG](field-notes-hybrid-tunnel/diagram.svg) · [PNG](field-notes-hybrid-tunnel/diagram.png)
 
-## Google Cloud event pipeline
+### Google Cloud event pipeline
 
 Find the archive branch and the message processing path into BigQuery.
 
@@ -141,7 +140,7 @@ Find the archive branch and the message processing path into BigQuery.
 
 [Project](cloud-gcp-pipeline/diagram.isotopo.json) · [Full SVG](cloud-gcp-pipeline/diagram.svg) · [PNG](cloud-gcp-pipeline/diagram.png)
 
-## GKE request path
+### GKE request path
 
 Follow a request across the load balancer and locate storage outside the VPC group.
 
@@ -149,7 +148,7 @@ Follow a request across the load balancer and locate storage outside the VPC gro
 
 [Project](cloud-gcp-container/diagram.isotopo.json) · [Full SVG](cloud-gcp-container/diagram.svg) · [PNG](cloud-gcp-container/diagram.png)
 
-## Kubernetes Service selector
+### Kubernetes Service selector
 
 Compare the Service port with the target workload. The line represents selection, not proof of live endpoints.
 
@@ -157,7 +156,7 @@ Compare the Service port with the target workload. The line represents selection
 
 [Project](kubernetes-service/diagram.isotopo.json) · [Full SVG](kubernetes-service/diagram.svg) · [PNG](kubernetes-service/diagram.png)
 
-## Office cabling
+### Office cabling
 
 Find Build 02 and its uplink before taking an access switch offline.
 
@@ -165,7 +164,7 @@ Find Build 02 and its uplink before taking an access switch offline.
 
 [Project](office-network-office-network/diagram.isotopo.json) · [Full SVG](office-network-office-network/diagram.svg) · [PNG](office-network-office-network/diagram.png)
 
-## Read replica
+### Read replica
 
 Find the writer for Orders and the reader for Reports. Trace the replication edge separately.
 
@@ -173,7 +172,7 @@ Find the writer for Orders and the reader for Reports. Trace the replication edg
 
 [Project](read-routing-replica/diagram.isotopo.json) · [Full SVG](read-routing-replica/diagram.svg) · [PNG](read-routing-replica/diagram.png)
 
-## Home lab
+### Home lab
 
 Locate the recorder and the hub across the two VLANs before changing camera access.
 
