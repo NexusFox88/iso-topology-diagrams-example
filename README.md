@@ -6,6 +6,8 @@ maintained by the iso-topology team.
 
 ![Service architecture](docs/architecture.svg)
 
+[Explore 20 editable diagrams](atlas/) · [Test a one-pixel move, a cross-zone write and a SQL bypass](field-tests/)
+
 ## Try an edit
 
 Drag a component and compare the plan and isometric views in your browser. Save the project to keep both in sync.
