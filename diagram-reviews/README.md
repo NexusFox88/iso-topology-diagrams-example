@@ -8,7 +8,7 @@ npm install -g @nexusfox88/iso-topology@0.32.0
 bash diagram-reviews/verify.sh reports
 ```
 
-Open `netbox/after/index.html`. The deliberate B08 mismatch should fail. Follow the corrected cable to B07, then open `rackula/integrations/rackula/handoff/index.html` to check the two cabinets against the approved inventory. Run just `trace`, `relations`, `mermaid` or `n8n` to try a single report. Each ships editable inputs. Use a new output directory on reruns.
+Open `netbox/after/index.html`. The check rejects B07. Follow C17 from A08 to the requested B08 on Leaf B. The other end stays on Build / eth1. Open `rackula/integrations/rackula/handoff/index.html` to check the two cabinets against the approved inventory. Run just `trace`, `relations`, `mermaid` or `n8n` to try a single report. Each ships editable inputs. Use a new output directory on reruns.
 
 ```sh
 # Node 24 and Chrome. Set CHROME_PATH if needed.

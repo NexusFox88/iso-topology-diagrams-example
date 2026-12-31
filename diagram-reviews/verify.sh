@@ -70,7 +70,24 @@ if [[ -d netbox ]];then
    node import.mjs --file work/base.json before
    if node import.mjs --file work/wrong.json --previous before --ticket example/c17.json wrong; then exit 1; fi
    node import.mjs --file work/requested.json --previous before --ticket example/c17.json after
-   test -s after/cables.drawio)
+   REVIEW_GUIDE="$here/README.md" node <<'NODE'
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const ticket = require('./after/ticket.json')
+assert.equal(ticket.label, 'C17')
+assert.equal(ticket.onSite, 'unverified')
+assert.deepEqual(ticket.before.map(p => p.name), ['A08', 'eth1'])
+assert.deepEqual(ticket.after.map(p => [p.device, p.interface, p.name]), [[3, 38, 'B08'], [4, 41, 'eth1']])
+assert.deepEqual(require('./after/changes.json').map(x => [x.kind, x.after.id]), [['physical', 17]])
+const xml = fs.readFileSync('after/cables.drawio', 'utf8')
+assert.match(xml, /id="c17-d3-i38"[^>]+B08/)
+assert.match(xml, /id="c17-d4-i41"[^>]+eth1/)
+assert.match(fs.readFileSync('work/wrong.json', 'utf8'), /"B07"/)
+const guide = fs.readFileSync(process.env.REVIEW_GUIDE, 'utf8')
+assert.match(guide, /rejects B07/)
+assert.match(guide, /A08 to the requested B08/)
+NODE
+  )
 fi
 if [[ -d rackula ]];then
   args=()

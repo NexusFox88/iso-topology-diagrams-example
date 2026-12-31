@@ -14,6 +14,8 @@ maintained by the iso-topology team.
 
 [Inspect a running Quarkus app](quarkus-arch/) · Follow ParcelStore’s H2 dependency in two views, change a CDI injection and compare the next build.
 
+[Check C17 against its work order](diagram-reviews/) · [Compare two versions of OrderCreated or replay a retry](field-reviews/) · Both examples download a pinned release and verify its checksum.
+
 ## Try an edit
 
 Drag a component and compare the plan and isometric views in your browser. Save the project to keep both in sync.
