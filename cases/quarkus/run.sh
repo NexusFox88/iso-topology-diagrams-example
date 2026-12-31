@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Run from anywhere with JDK 21+, Chrome, Python with Playwright, and Maven 3.9.
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+work=$(mktemp -d)
+echo "Output: $work"
+cd "$work"
+name=iso-topology-quarkus-0.1.0
+curl -fsSL --retry 3 "https://github.com/NexusFox88/iso-topology/releases/download/reviews-v0.1.0/$name.tar.gz" -o "$name.tar.gz"
+grep -F "  $name.tar.gz" "$here/../../diagram-reviews/SHA256SUMS" | shasum -a 256 -c -
+tar xzf "$name.tar.gz"
+cd "$name"
+opts=(-B -ntp "-Dmaven.repo.local=$work/m2" -Dquarkus.analytics.disabled=true)
+bash install.sh "${opts[@]}"
+cd example
+if curl -s -o /dev/null http://localhost:18349/; then echo 'Port 18349 is busy.' >&2; exit 1; fi
+mvn "${opts[@]}" -Ddebug=false -Dquarkus.console.enabled=false -Dquarkus.http.port=18349 \
+  -Pcomponent-map io.quarkus:quarkus-maven-plugin:4.0.2:dev > "$work/dev.log" 2>&1 &
+pid=$!
+trap 'kill "$pid" 2>/dev/null || true' EXIT
+for _ in {1..360}; do
+  if ! kill -0 "$pid"; then tail -80 "$work/dev.log"; exit 1; fi
+  if curl -fs --max-time 10 http://localhost:18349/parcels/QK-104 | grep -q 'DESK-QK104'; then
+    python3 "$here/check.py"
+    if grep -F 'Timed out trying to set fork join ClassLoader' "$work/dev.log"; then exit 1; fi
+    exit 0
+  fi
+  sleep 1
+done
+tail -80 "$work/dev.log"
+exit 1

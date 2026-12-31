@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "arrows": [
+    {
+      "id": "submit",
+      "source": "ingress",
+      "target": "commit",
+      "strokes": 2,
+      "maxAnchorErrorPx": 0,
+      "status": "matched"
+    },
+    {
+      "id": "journal",
+      "source": "commit",
+      "target": "audit",
+      "strokes": 6,
+      "maxAnchorErrorPx": 0,
+      "status": "matched"
+    },
+    {
+      "id": "notify",
+      "source": "commit",
+      "target": "receipt",
+      "strokes": 2,
+      "maxAnchorErrorPx": 0,
+      "status": "matched"
+    }
+  ],
+  "events": [
+    {
+      "id": "submit",
+      "durationMs": 1150,
+      "color": "#086499",
+      "direction": "forward",
+      "startMs": 0,
+      "endMs": 1150,
+      "status": "ready"
+    },
+    {
+      "id": "journal",
+      "after": "submit",
+      "durationMs": 1500,
+      "color": "#6447cf",
+      "direction": "forward",
+      "startMs": 1150,
+      "endMs": 2650,
+      "status": "ready"
+    },
+    {
+      "id": "notify",
+      "after": "submit",
+      "durationMs": 1150,
+      "color": "#cf421f",
+      "direction": "forward",
+      "startMs": 1150,
+      "endMs": 2300,
+      "status": "ready"
+    }
+  ],
+  "period": 3650
+}

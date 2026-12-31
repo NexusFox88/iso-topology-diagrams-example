@@ -1,0 +1,50 @@
+name: Reproduce diagram cases
+on:
+  push:
+    branches: [main]
+    paths: ['cases/**', '.github/workflows/reproduce.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quarkus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install playwright==1.52.0
+      - run: bash cases/quarkus/run.sh
+  reports:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [drizzle, jaeger]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/cli" --no-save @nexusfox88/iso-topology@0.32.0
+          echo "$RUNNER_TEMP/cli/node_modules/.bin" >> "$GITHUB_PATH"
+      - run: bash cases/run.sh "${{ matrix.source }}"
+        id: build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.source }}-report
+          path: ${{ steps.build.outputs.report }}
+          if-no-files-found: error
+          retention-days: 7
