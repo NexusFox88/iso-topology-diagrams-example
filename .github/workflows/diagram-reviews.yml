@@ -33,3 +33,41 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/cli" --no-save @nexusfox88/iso-topology@0.32.0
           echo "$RUNNER_TEMP/cli/node_modules/.bin" >> "$GITHUB_PATH"
       - run: bash diagram-reviews/verify.sh "${{ matrix.kit }}"
+  schema:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    container: node:22.19.0-bookworm
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Replay the headless database job and compare the two static exports
+        shell: bash
+        run: |
+          set -euo pipefail
+          unset DISPLAY WAYLAND_DISPLAY
+          file=iso-topology-relations-0.1.0.tar.gz
+          curl --proto '=https' -fsSL --retry 4 -o "$file" "https://github.com/NexusFox88/iso-topology/releases/download/reviews-v0.1.0/$file"
+          awk -v name="$file" '$2 == name' diagram-reviews/SHA256SUMS | sha256sum -c -
+          tar xzf "$file"
+          mv relations/integrations adapters
+          npm install --prefix /tmp/iso-tools --no-audit --no-fund @nexusfox88/iso-topology@0.32.0
+          export PATH="/tmp/iso-tools/node_modules/.bin:$PATH"
+          python3 adapters/relations/examples/example.py work
+          node adapters/relations/cli.mjs catalog work/base.json before
+          node adapters/relations/cli.mjs catalog work/next.json after --previous before
+          node adapters/relations/cli.mjs drizzle work/base.json work/next.json changes
+          python3 -B adapters/relations/test_catalog.py
+          for format in erd graphml; do
+            python3 adapters/relations/inspect_export.py "adapters/relations/examples/payment.$format" "$format.json"
+          done
+          python3 diagram-reviews/check-schema.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: payment-schema
+          path: |
+            before/
+            after/
+            changes/
+          retention-days: 3
+          if-no-files-found: error

@@ -18,3 +18,7 @@ bash diagram-reviews/verify.sh quarkus
 ```
 
 The Quarkus run packages the app with and without the extension. See its archive README to start Dev UI or remove version 0.1.0 from your Maven cache. These examples run locally. Installing dependencies requires access to the corresponding registries.
+
+### Which drawing is stale?
+
+Download `payment-schema` from an [installation run](https://github.com/NexusFox88/iso-topology-diagrams-example/actions/workflows/diagram-reviews.yml). Open `changes/index.html`. Both DBeaver format samples show `payments` pointing to `tenants`. The new SQLite snapshot points to `archived`. Only the ERD file records the field pairs. The job uses the same container and commands as the GitLab example, with no desktop session. It uses hand-written XML samples, so it checks the format and the SQLite migration independently of the desktop application.
