@@ -48,6 +48,8 @@ with sync_playwright() as p:
         expect(root.locator("#list")).to_contain_text(bean)
     root.locator("#iso").click()
     expect(root.locator("#iso")).to_have_attribute("aria-pressed", "true")
+    # Let the Dev UI finish its initial resource requests before changing Java sources.
+    page.wait_for_load_state("networkidle", timeout=15000)
     before = model()
     subprocess.run(["git", "apply", "check-digit.patch"], check=True)
     try:
@@ -58,6 +60,9 @@ with sync_playwright() as p:
         assert before["selection"] and after["selection"] == before["selection"]
         assert set(before["objects"]) < set(after["objects"])
         assert all(after["pos"][k] == v for k, v in before["pos"].items())
+        expect(root.locator("#start option:checked")).to_have_text("H2")
+        expect(root.locator("#start")).to_contain_text("CheckDigit")
+        page.wait_for_load_state("networkidle", timeout=15000)
         page.screenshot(path="after.png")
     finally:
         subprocess.run(["git", "apply", "-R", "check-digit.patch"], check=True)
