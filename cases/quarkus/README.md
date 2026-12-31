@@ -30,6 +30,6 @@ Wait for each reload before moving on. Repeat the request if it arrives before t
 
 With Python, Playwright and Chrome installed, run `bash cases/quarkus/run.sh` from the repository root. The script downloads the release, verifies its checksum and installs the extension in a fresh Maven repository. It compiles the example and resolves development dependencies before it starts waiting for the parcel endpoint on port 18349. On a slow connection this preparation can take several minutes.
 
-The [browser check](check.py) edits the Java source and rolls it back. It checks the response, graph, H2 selection and node positions. The launcher fails on class loader timeouts as well. To keep background catalog lookups out of this test, the launcher disables Dev UI extension management for this run only.
+The [browser check](check.py) edits the Java source and rolls it back. It checks the response, graph, H2 selection and node positions. During a reload it retries a temporary HTTP 503 within the same 15 attempts, with a 25-second budget. The expected parcel code must still appear. Other HTTP errors and class loader timeouts fail the check. To keep background catalog lookups out of this test, the launcher disables Dev UI extension management for this run only.
 
 The manual commands above keep extension management available. To run the app without the component map, restart it without the Maven profile.

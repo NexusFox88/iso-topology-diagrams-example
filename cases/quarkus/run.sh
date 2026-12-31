@@ -30,7 +30,7 @@ echo "Waiting for the parcel endpoint on port 18349..."
 for _ in {1..360}; do
   if ! kill -0 "$pid"; then tail -80 "$work/dev.log"; exit 1; fi
   if curl -fs --max-time 10 http://localhost:18349/parcels/QK-104 | grep -q 'DESK-QK104'; then
-    python3 "$here/check.py" || { tail -60 "$work/dev.log"; exit 1; }
+    python3 -B "$here/check.py" || { tail -60 "$work/dev.log"; exit 1; }
     if grep -qF 'Timed out trying to set fork join ClassLoader' "$work/dev.log"; then
       tail -60 "$work/dev.log"
       exit 1
