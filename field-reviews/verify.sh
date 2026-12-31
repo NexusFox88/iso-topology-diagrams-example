@@ -55,6 +55,21 @@ if [[ $kit == all || $kit == reports ]];then
    node cli.mjs langfuse examples/observations.json tree
    node cli.mjs adk examples/tools.json restock
    node cli.mjs signoz examples/payment.json checkout
+   if [[ -n "${ADK_PYTHON:-}" ]]; then
+     cp "$(dirname "$manifest")/adk.py" ./adk.py
+     OTEL_SDK_DISABLED=true "$ADK_PYTHON" adk.py
+     node cli.mjs adk adk.json dispatch
+     node <<'NODE'
+const assert = require('node:assert/strict')
+const {events, inactive} = require('./dispatch/evidence.json')
+assert.deepEqual(events.map(e => [e.to, e.status]), [
+  ['supply / inventory / search', 'ok'],
+  ['supply / archive / search', 'failed'],
+  ['supply / archive / search', 'ok']
+])
+assert.deepEqual(inactive, ['functions / local / sort'])
+NODE
+   fi
    for f in network quote tree restock checkout;do test -s "$f/index.html";test -s "$f/evidence.json";done)
   (cd dependencies/integrations/dependencies
    npm ci --prefix "$PWD" --ignore-scripts --no-audit --no-fund

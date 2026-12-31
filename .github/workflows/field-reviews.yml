@@ -44,6 +44,12 @@ jobs:
           exe="$(find "$RUNNER_TEMP/renderer" -name resvg -type f -print -quit)"
           test -x "$exe"
           dirname "$exe" >> "$GITHUB_PATH"
+      - if: matrix.kit == 'reports'
+        name: Prepare an isolated ADK runner for the two local MCP fixtures
+        run: |
+          python -m venv "$RUNNER_TEMP/adk"
+          "$RUNNER_TEMP/adk/bin/python" -m pip install google-adk==1.25.0 google-genai==1.75.0 mcp==1.27.1
+          echo "ADK_PYTHON=$RUNNER_TEMP/adk/bin/python" >> "$GITHUB_ENV"
       - run: bash field-reviews/verify.sh "${{ matrix.kit }}"
         env:
           CATALOG_EXPORT: ${{ runner.temp }}/catalog-public-example
