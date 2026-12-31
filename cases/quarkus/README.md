@@ -26,4 +26,10 @@ curl http://localhost:8080/parcels/QK-104
 
 Wait for each reload before moving on. Repeat the request if it arrives before the scan. The code ends in `-5` only while CheckDigit is present. The graph gains one component and one relationship. H2 stays selected. Existing nodes keep their positions.
 
-For an automated run from a checkout of this repository, use `bash cases/quarkus/run.sh` with Python, Playwright and Chrome installed. It uses a temporary Maven cache and port 18349. The [browser check](check.py) fails if the endpoint, graph, selection or coordinates disagree. The launcher also checks the server log for class loader timeouts. To disable the extension in a manual run, restart without the Maven profile.
+## Run the browser check
+
+With Python, Playwright and Chrome installed, run `bash cases/quarkus/run.sh` from the repository root. The script downloads the release, verifies its checksum and installs the extension in a fresh Maven repository. It compiles the example and resolves development dependencies before it starts waiting for the parcel endpoint on port 18349. On a slow connection this preparation can take several minutes.
+
+The [browser check](check.py) edits the Java source and rolls it back. It checks the response, graph, H2 selection and node positions. The launcher fails on class loader timeouts as well. To keep background catalog lookups out of this test, the launcher disables Dev UI extension management for this run only.
+
+The manual commands above keep extension management available. To run the app without the component map, restart it without the Maven profile.
