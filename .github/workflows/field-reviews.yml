@@ -1,0 +1,56 @@
+name: Install field examples
+on:
+  push:
+    branches: [main]
+    paths: ['field-reviews/**', '.github/workflows/field-reviews.yml']
+  pull_request:
+    paths: ['field-reviews/**', '.github/workflows/field-reviews.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '32 4 7 * *'
+permissions:
+  contents: read
+jobs:
+  consume:
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        kit: [reports, browser, energy]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install the published CLI and browser dependencies
+        run: |
+          npm install --prefix "$RUNNER_TEMP/cli" --no-save --ignore-scripts @nexusfox88/iso-topology@0.32.0
+          echo "$RUNNER_TEMP/cli/node_modules/.bin" >> "$GITHUB_PATH"
+          python3 -m pip install PyYAML==6.0.2 playwright==1.56.0
+      - if: matrix.kit != 'energy'
+        name: Install the pinned resvg renderer
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o resvg.tgz https://github.com/linebender/resvg/releases/download/v0.47.0/resvg-linux-x86_64.tar.gz
+          echo '5c84dcbcd032fe7e8d96e616fd6807a2f9df6561d2e6582b37e91e63c6cb4fe7  resvg.tgz' | sha256sum -c -
+          mkdir renderer
+          tar xzf resvg.tgz -C renderer
+          exe="$(find "$RUNNER_TEMP/renderer" -name resvg -type f -print -quit)"
+          test -x "$exe"
+          dirname "$exe" >> "$GITHUB_PATH"
+      - run: bash field-reviews/verify.sh "${{ matrix.kit }}"
+        env:
+          CATALOG_EXPORT: ${{ runner.temp }}/catalog-public-example
+      - if: matrix.kit == 'reports'
+        uses: actions/upload-artifact@v4
+        with:
+          name: event-versions
+          path: ${{ runner.temp }}/catalog-public-example/
+          if-no-files-found: error
+          retention-days: 3
