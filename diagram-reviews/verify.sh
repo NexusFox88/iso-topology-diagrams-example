@@ -17,7 +17,8 @@ while read -r hash name;do
   if [[ -n ${ARCHIVES:-} ]];then cp "$ARCHIVES/$name" .
   else curl --proto '=https' -fsSL --retry 4 -o "$name" "$base/$name";fi
   echo "$hash  $name" | shasum -a 256 -c -
-  tar xzf "$name"
+  # Omit macOS extended-attribute sidecars on non-Apple hosts.
+  tar -xzf "$name" --exclude='._*' --exclude='*/._*'
 done < "$here/SHA256SUMS"
 if [[ -d iso-topology-quarkus-0.1.0 ]];then
   (cd iso-topology-quarkus-0.1.0
