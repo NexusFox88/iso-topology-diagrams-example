@@ -1,0 +1,35 @@
+name: Install diagram review tools
+on:
+  push:
+    branches: [main]
+    paths: ['diagram-reviews/**', '.github/workflows/diagram-reviews.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '14 3 7 * *'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 13
+    strategy:
+      fail-fast: false
+      matrix:
+        kit: [quarkus, excalidraw, reports]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        if: matrix.kit == 'quarkus'
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - if: matrix.kit == 'reports'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/cli" --no-save @nexusfox88/iso-topology@0.32.0
+          echo "$RUNNER_TEMP/cli/node_modules/.bin" >> "$GITHUB_PATH"
+      - run: bash diagram-reviews/verify.sh "${{ matrix.kit }}"
