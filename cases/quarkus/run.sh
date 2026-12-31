@@ -14,7 +14,10 @@ opts=(-B -ntp "-Dmaven.repo.local=$work/m2" -Dquarkus.analytics.disabled=true)
 bash install.sh "${opts[@]}"
 cd example
 if curl -s -o /dev/null http://localhost:18349/; then echo 'Port 18349 is busy.' >&2; exit 1; fi
+# Skip background extension catalog resolution while the Dev UI reloads Java sources.
+# This smoke test does not install or remove extensions through the UI.
 mvn "${opts[@]}" -Ddebug=false -Dquarkus.console.enabled=false -Dquarkus.http.port=18349 \
+  -Dquarkus.dev-ui.allow-extension-management=false \
   -Pcomponent-map io.quarkus:quarkus-maven-plugin:4.0.2:dev > "$work/dev.log" 2>&1 &
 pid=$!
 trap 'kill "$pid" 2>/dev/null || true' EXIT
