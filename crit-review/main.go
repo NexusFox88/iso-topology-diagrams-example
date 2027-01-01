@@ -73,11 +73,12 @@ func load(path string) (document, string, error) {
 }
 
 type note struct {
-	Edge *int   `json:"edge"`
-	Body string `json:"body"`
+	Action string `json:"action,omitempty"`
+	Edge   *int   `json:"edge"`
+	Body   string `json:"body"`
 }
 
-func serve(host, path string, d document, save func(context.Context, int, string) (string, error)) http.Handler {
+func serve(host, path string, d document, read func(context.Context) (discussion, error), save func(context.Context, int, string) (string, error)) http.Handler {
 	data, _ := json.Marshal(d)
 	nonce := rand.Text()
 	html := strings.ReplaceAll(page, "__NONCE__", nonce)
@@ -104,7 +105,23 @@ func serve(host, path string, d document, save func(context.Context, int, string
 		var n note
 		dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, 16384))
 		dec.DisallowUnknownFields()
-		if dec.Decode(&n) != nil || dec.Decode(new(any)) != io.EOF || n.Edge == nil || *n.Edge < 0 || *n.Edge >= len(d.Links) || strings.TrimSpace(n.Body) == "" || len(n.Body) > 8192 {
+		if dec.Decode(&n) != nil || dec.Decode(new(any)) != io.EOF {
+			http.Error(w, "Invalid request", 400)
+			return
+		}
+		if n.Action == "comments" && n.Edge == nil && n.Body == "" {
+			ctx, cancel := context.WithTimeout(r.Context(), 12*time.Second)
+			defer cancel()
+			notes, err := read(ctx)
+			if err != nil {
+				http.Error(w, err.Error(), 409)
+				return
+			}
+			w.Header().Set("Content-Type", "application/json")
+			json.NewEncoder(w).Encode(notes)
+			return
+		}
+		if n.Action != "" || n.Edge == nil || *n.Edge < 0 || *n.Edge >= len(d.Links) || strings.TrimSpace(n.Body) == "" || len(n.Body) > 8192 {
 			http.Error(w, "Select a connection and write a short comment.", 400)
 			return
 		}
@@ -147,7 +164,9 @@ func run() error {
 	defer ln.Close()
 	route := "/" + rand.Text() + "/"
 	host := ln.Addr().String()
-	h := serve(host, route, d, func(ctx context.Context, i int, body string) (string, error) {
+	h := serve(host, route, d, func(ctx context.Context) (discussion, error) {
+		return s.comments(ctx, d, src)
+	}, func(ctx context.Context, i int, body string) (string, error) {
 		return s.save(ctx, d, src, i, body)
 	})
 	fmt.Printf("Open http://%s%s\nReviewing %s in Crit. Press Ctrl+C to stop.\n", host, route, path)

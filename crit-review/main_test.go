@@ -20,7 +20,11 @@ func TestEndpoint(t *testing.T) {
 	const origin = "http://" + host
 	const valid = `{"edge":0,"body":"  ship it " }`
 	calls := 0
-	h := serve(host, route, d, func(_ context.Context, i int, b string) (string, error) {
+	reads := 0
+	h := serve(host, route, d, func(context.Context) (discussion, error) {
+		reads++
+		return discussion{}, nil
+	}, func(_ context.Context, i int, b string) (string, error) {
 		calls++
 		if i != 0 || b != "ship it" {
 			t.Fatal(i, b)
@@ -42,6 +46,9 @@ func TestEndpoint(t *testing.T) {
 		{"POST", origin + route, origin, `{"body":"abc"}`, 400},
 		{"POST", origin + route, origin, valid + valid, 400},
 		{"POST", origin + route, origin, strings.Replace(valid, "ship it", strings.Repeat("a", 17000), 1), 400},
+		{"POST", origin + route, "", `{"action":"comments"}`, 403},
+		{"POST", origin + route, origin, `{"action":"comments","edge":0,"body":"x"}`, 400},
+		{"POST", origin + route, origin, `{"action":"comments"}`, 200},
 		{"POST", origin + route, origin, valid, 200},
 	} {
 		r := httptest.NewRequest(x.method, x.url, strings.NewReader(x.body))
@@ -55,6 +62,9 @@ func TestEndpoint(t *testing.T) {
 		if x.status == 200 && x.method == http.MethodGet && (strings.Contains(w.Body.String(), d.File) || strings.Contains(w.Body.String(), "__DOCUMENT__") || !strings.Contains(w.Header().Get("Content-Security-Policy"), "frame-ancestors 'none'")) {
 			t.Fatal("unsafe or incomplete page")
 		}
+	}
+	if reads != 1 {
+		t.Fatal(reads)
 	}
 	if calls != 1 {
 		t.Fatal(calls)

@@ -51,8 +51,12 @@ def wait_ready(proc, port):
 
 
 def post(url, edge, body):
+    return request(url, {"edge": edge, "body": body})
+
+
+def request(url, payload):
     headers = {"Origin": "http://" + urlsplit(url).netloc, "Content-Type": "application/json"}
-    data = json.dumps({"edge": edge, "body": body}).encode()
+    data = json.dumps(payload).encode()
     try:
         with urlopen(Request(url, data=data, headers=headers), timeout=18) as r:
             return r.status, r.read().decode()
@@ -85,6 +89,9 @@ def exercise(crit, viewer, root, content, edge, start, end):
             url = line.split()[1]
             with urlopen(url, timeout=10) as r:
                 assert b"Connection review" in r.read()
+            fetch = {"action": "comments"}
+            status, data = request(url, fetch)
+            assert status == 200 and json.loads(data) == {"comments": [], "unmapped": 0}, data
             body = "Confirm port · 复核端口"
             with ThreadPoolExecutor(max_workers=2) as pool:
                 answers = list(pool.map(lambda _: post(url, edge, body), range(2)))
@@ -96,6 +103,8 @@ def exercise(crit, viewer, root, content, edge, start, end):
             source.write_bytes(b"\n" + content)
             status, error = post(url, edge, "Stale")
             assert status == 409 and "YAML changed" in error, error
+            status, error = request(url, fetch)
+            assert status == 409 and "YAML changed" in error and body not in error
             source.write_bytes(content)
             entry, = json.loads(cli("comments", "--session", session["id"], "--json"))
             quote = "\n".join(content.decode().splitlines()[start-1:end])
@@ -104,10 +113,26 @@ def exercise(crit, viewer, root, content, edge, start, end):
             assert msg.endswith(entry["id"]) and entry["body"] == body
             assert entry["quote"] == quote
             assert entry["anchor"].replace("\r\n", "\n").rstrip("\r") == quote
+            # A comment written outside the viewer may cover only a label.
+            line = start + 7 if edge == 8 else end
+            cli("comment", f"{FILE}:{line}", "Check this label")
+            ambiguous = b"label: C18" in content
+            if ambiguous:
+                cli("comment", f"{FILE}:{start}", "Repeated port")
+            status, data = request(url, fetch)
+            assert status == 200 and "Repeated port" not in data, data
+            result = json.loads(data)
+            assert result["unmapped"] == int(ambiguous), result
+            assert len(result["comments"]) == 2, result
+            assert {(n["edge"], n["start"], n["end"], n["body"]) for n in result["comments"]} == {
+                (edge, start, end, body), (edge, line, line, "Check this label")
+            }, result
             cli("stop", FILE)
             server.wait(timeout=8)
             status, error = post(url, edge, "No session")
             assert status == 409 and "session changed" in error, error
+            status, error = request(url, fetch)
+            assert status == 409 and "session changed" in error and body not in error
             assert content == source.read_bytes()
 
 

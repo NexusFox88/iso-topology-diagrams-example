@@ -76,6 +76,31 @@ form{margin-top:18px}
 #sheet{padding:2px}
 }
 @media(max-width:360px){button{padding:0 6px}#fit{min-width:48px}}
+
+footer{gap:8px;flex-wrap:wrap;min-height:56px}
+#feed{display:flex;align-items:center;gap:12px}
+#feed button,#feedback button{min-height:34px;font-size:13px}
+#refresh{background:transparent;border:none;color:var(--sub);padding:0 4px}
+#unmapped,#sync{font-size:13px;overflow-wrap:anywhere}
+#unmapped:empty,#sync:empty{display:none}
+#sync{color:var(--pick)}
+#feedback:not(:empty){margin:18px 0;max-height:218px;overflow:auto}
+#feedback button[aria-current=true]{font-weight:700;background:var(--paper)}
+#feedback article{padding:12px 0;border-top:1px solid var(--line)}
+#feedback article:last-child{padding-bottom:0}
+#feedback p{margin:5px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+#feedback button{gap:6px;border:0;padding:0 4px;color:var(--pick);font:13px var(--mono)}
+#feedback button:hover{text-decoration:underline;text-underline-offset:3px}
+#feedback small{margin-left:9px}
+#code pre.mark{background:color-mix(in srgb,var(--pick) 14%,transparent);margin-right:0}
+#code pre.mark span{color:var(--pick);font-weight:700}
+aside.has-feedback{padding-top:18px}
+.has-feedback dl{margin:12px 0 16px}
+.has-feedback form{margin-top:16px}
+.has-feedback textarea{min-height:76px;height:80px}
+.has-feedback #code{max-height:clamp(100px,calc(100dvh - 680px),220px);line-height:20px;padding-bottom:20px}
+#next:disabled{display:none}
+@media(max-width:850px){footer{padding:5px 12px 9px;min-height:44px}#feed{width:100%;gap:6px;justify-content:space-between}#feed button{padding-inline:6px}#unmapped,#sync{font-size:12px}}
 </style>
 <header>
 <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 17h2a4 4 0 0 0 4-4v-2a4 4 0 0 1 4-4h2"/><circle cx="4" cy="17" r="3"/><circle cx="20" cy="7" r="3" stroke="var(--pick)"/></svg>
@@ -95,13 +120,19 @@ form{margin-top:18px}
 </div>
 </nav>
 <div class="drawing" tabindex="0" aria-label="Scrollable diagram"><div id="sheet"></div></div>
-<footer>Choose a line to review its YAML.<small>Rendered by iso-topology</small></footer>
+<footer>
+<div id="feed"><span id="total" role="status">Reading Crit…</span>
+<button id="next" disabled>Next comment →</button>
+<button id="refresh" aria-label="Refresh Crit comments">Refresh</button></div>
+<span id="unmapped"></span><span id="sync" role="alert"></span>
+</footer>
 </section>
 <aside>
 <div class="row"><label for="pick">Connection</label><small id="count"></small></div>
 <select id="pick"></select>
 <dl><dt>From</dt><dd id="from"></dd><dt>To</dt><dd id="to"></dd></dl>
 <details><summary><b>YAML</b> <span id="line"></span></summary><div id="code"></div></details>
+<div id="feedback" aria-label="Comments on this connection"></div>
 <form>
 <label for="body">Comment</label>
 <textarea id="body" rows="3" maxlength="2000" placeholder="What should change on this connection?" required></textarea>
@@ -120,17 +151,97 @@ document.title=data.file+" · Connection review";
 const states=data.links.map((link,i)=>{
   const name=link.label || link.from.split(".")[0]+" → "+link.to.split(".")[0];
   picker.add(new Option(name+"   ·   L"+link.startLine, i));
-  return {draft:"",message:"",failed:false};
+  return {draft:"",message:"",failed:false,caption:picker.options[i].text};
 });
 let current=Math.max(0,data.links.findIndex(l=>l.label)), busy=false, zoom=1;
+let notes=[], generation=0, focused=null;
+function mark(note){
+  const entries=notes.filter(n=>n.edge===current);
+  el("feedback").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-current",entries[i]===note));
+  const rows=Array.from(el("code").children);
+  const base=data.links[current].startLine;
+  rows.forEach((r,i)=>r.classList.toggle("mark",!!note&&i+base>=note.start&&i+base<=note.end));
+  if(!note||!document.querySelector("details").open)return;
+  const row=rows[note.start-base], code=el("code");
+  code.scrollTop+=row.getBoundingClientRect().top-code.getBoundingClientRect().top-20;
+}
+function showComments(){
+  const panel=el("feedback");
+  const entries=notes.filter(n=>n.edge===current);
+  document.querySelector("aside").classList.toggle("has-feedback",entries.length>0);
+  panel.replaceChildren();
+  panel.scrollTop=0;
+  for(const n of entries){
+    const card=document.createElement("article"),jump=document.createElement("button");
+    jump.textContent="L"+n.start+(n.start!==n.end?"–"+n.end:"");
+    jump.setAttribute("aria-label","Show YAML at "+jump.textContent);
+    const state=document.createElement("small"), body=document.createElement("p");
+    state.textContent=n.resolved?"Resolved in Crit":"Crit comment";
+    body.textContent=n.body;
+    jump.onclick=()=>{
+      focused=n;
+      document.querySelector("details").open=true;
+      mark(n);
+      el("code").scrollIntoView({block:"nearest"});
+    };
+    card.append(jump,state,body);
+    panel.append(card);
+  }
+  mark(focused);
+  const target=panel.querySelector("button[aria-current=true]");
+  panel.scrollTop=target?target.getBoundingClientRect().top-panel.getBoundingClientRect().top+panel.scrollTop-12:0;
+}
+function setFeed(result){
+  notes=result.comments;
+  el("total").textContent=notes.length?notes.length+" Crit comment"+(notes.length===1?"":"s"):"No connection comments";
+  el("unmapped").textContent=result.unmapped?result.unmapped+" other line comment"+(result.unmapped===1?"":"s")+" in Crit":"";
+  states.forEach((s,i)=>{
+    const count=notes.filter(n=>n.edge===i).length;
+    picker.options[i].text=s.caption+(count?"  ·  "+count+" comment"+(count===1?"":"s"):"");
+  });
+  for(const path of sheet.querySelectorAll("[data-connector]"))path.setAttribute("aria-label",picker.options[Number(path.dataset.connector)].text);
+  focused=notes.find(n=>focused&&n.edge===current&&n.start===focused.start&&n.end===focused.end&&n.body===focused.body)
+    ||notes.find(n=>n.edge===current)||null;
+  showComments();
+  update();
+}
+async function refresh(){
+  const id=++generation;
+  el("refresh").disabled=true;
+  el("sync").textContent="";
+  try{
+    const r=await fetch(location.href,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"comments"})});
+    if(!r.ok)throw new Error(await r.text());
+    const result=await r.json();
+    if(id===generation)setFeed(result);
+  }catch(err){
+    if(id!==generation)return;
+    setFeed({comments:[],unmapped:0});
+    el("total").textContent="Comments unavailable";
+    el("sync").textContent=err.message;
+  }finally{
+    if(id===generation)el("refresh").disabled=busy;
+  }
+}
+el("refresh").onclick=refresh;
+el("next").onclick=()=>{
+  const i=(notes.indexOf(focused)+1)%notes.length;
+  const n=notes[i];
+  select(n.edge,n);
+  document.querySelector("details").open=true;
+  mark(n);
+  el("feedback").children[notes.filter(x=>x.edge===current).indexOf(n)].scrollIntoView({block:"nearest"});
+};
+document.querySelector("details").ontoggle=()=>mark(focused);
 function update(){
   const state=states[current];
+  el("next").disabled=!notes.length||(notes.length===1&&focused===notes[0]);
   el("save").disabled=busy||!field.value.trim();
   el("save").textContent=busy?"Saving…":"Add comment to Crit";
   el("status").textContent=state.message;
   el("status").dataset.error=state.failed;
 }
-function select(i){
+function select(i,note){
   current=i;
   picker.value=i;
   const link=data.links[i];
@@ -154,6 +265,8 @@ function select(i){
     path.style.vectorEffect=active?"non-scaling-stroke":"";
   });
   field.value=states[i].draft;
+  focused=note||notes.find(n=>n.edge===i)||null;
+  showComments();
   update();
 }
 function scale(next){
@@ -195,7 +308,7 @@ function show(mode){
   sheet.replaceChildren(svg);
   for(const id of ["top","iso"]) el(id).setAttribute("aria-pressed",id===mode);
   scale(1);
-  select(current);
+  select(current,focused);
 }
 picker.onchange=()=>select(Number(picker.value));
 el("plus").onclick=()=>scale(zoom+.5);
@@ -211,6 +324,8 @@ document.querySelector("form").onsubmit=async e=>{
   e.preventDefault();
   if(busy||!field.value.trim())return;
   busy=true;
+  generation++;
+  el("refresh").disabled=true;
   const edge=current, state=states[edge], body=state.draft;
   state.message="";
   update();
@@ -228,9 +343,11 @@ document.querySelector("form").onsubmit=async e=>{
   }finally{
     busy=false;
     update();
+    refresh();
   }
 };
 document.querySelector("details").open=matchMedia("(min-width:851px) and (min-height:720px)").matches;
 show("iso");
+refresh();
 </script>
 </html>
