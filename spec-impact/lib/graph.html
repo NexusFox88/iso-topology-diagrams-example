@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'"
+  />
+  <title>Spec dependencies</title>
+  <style>
+    :root {
+      --ink: #282532;
+      --shade: #726779;
+      --line: #dbd6dc;
+      --accent: #a11a43;
+      --paper: #fff;
+      --back: #f8f7f5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #f6f1ec;
+        --shade: #c5bdcb;
+        --line: #504c56;
+        --accent: #ff95b1;
+        --paper: #1e1c22;
+        --back: #29272f;
+      }
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      overflow-wrap: anywhere;
+      max-width: 1096px;
+      margin: auto;
+      padding: 5vw 4vw;
+      font: 16px/1.5 system-ui;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    small,
+    footer,
+    p {
+      color: var(--shade);
+    }
+    h1 {
+      font:
+        600 clamp(21px, 3.2vw, 36px) / 1.3 ui-monospace,
+        monospace;
+      letter-spacing: -0.04em;
+      overflow-wrap: anywhere;
+      margin: 12px 0 0;
+    }
+    h2 {
+      font-size: 17px;
+      margin: 22px 0 2px;
+    }
+    form {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+    button,
+    input {
+      background: var(--paper);
+      color: inherit;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 9px 14px;
+      font: inherit;
+    }
+    input {
+      flex: auto;
+      min-width: 130px;
+      width: 30%;
+    }
+    button {
+      cursor: pointer;
+    }
+    button:hover,
+    :focus-visible {
+      outline: 2px solid var(--accent);
+    }
+    #pan {
+      overflow: auto;
+      max-height: 56vh;
+      scroll-padding: 80px 12px 12px min(45vw, 28em);
+      border: 1px solid var(--line);
+      background: var(--back);
+    }
+    #grid {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      gap: 14%;
+      padding: 1em;
+      align-items: center;
+    }
+    #grid section {
+      width: 43%;
+      display: grid;
+      gap: 1em;
+      z-index: 1;
+    }
+    #grid button {
+      font:
+        500 0.93em/1.4 ui-monospace,
+        monospace;
+      overflow-wrap: anywhere;
+      text-align: left;
+      width: 100%;
+      padding: 0.75em;
+    }
+    #grid small {
+      display: block;
+      margin-top: 0.2em;
+      font: 400 0.88em/1.5 system-ui;
+      color: inherit;
+    }
+    #grid button[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--paper);
+      border-color: var(--accent);
+    }
+    svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    path {
+      fill: none;
+      stroke: var(--shade);
+      stroke-width: 1.6;
+    }
+    #grid .dim {
+      opacity: 0.64;
+    }
+    #grid .hit {
+      stroke: var(--accent);
+      stroke-width: 2.4;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      margin-top: 24px;
+    }
+    @media (max-width: 600px) {
+      #grid {
+        padding: 0.5em;
+      }
+      #grid button {
+        font-size: 0.83em;
+        padding: 0.5em;
+      }
+      #grid section {
+        gap: 0.6em;
+      }
+      form button {
+        padding: 7px 10px;
+      }
+      input {
+        width: 100%;
+      }
+    }
+    [hidden] {
+      display: none !important;
+    }
+    #matrix {
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: 100%;
+      background: var(--paper);
+      font:
+        0.87em/1.45 ui-monospace,
+        monospace;
+    }
+    #matrix th {
+      padding: 0;
+      position: sticky;
+      background: var(--back);
+      font-weight: 500;
+    }
+    #matrix th:first-child {
+      left: 0;
+      z-index: 2;
+      text-align: left;
+      min-width: min(42vw, 26em);
+      width: min(42vw, 26em);
+      max-width: min(42vw, 26em);
+      overflow-wrap: anywhere;
+    }
+    #matrix thead th {
+      top: 0;
+      z-index: 3;
+    }
+    #matrix thead th:first-child {
+      z-index: 4;
+      padding-left: 1em;
+    }
+    #matrix td,
+    #matrix th {
+      border-bottom: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+    }
+    #matrix td {
+      color: var(--accent);
+      text-align: center;
+    }
+    #matrix td.chosen,
+    #matrix button[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--paper);
+    }
+    #matrix td.muted {
+      opacity: 0.38;
+    }
+    #matrix button {
+      color: inherit;
+      background: transparent;
+      width: 100%;
+      min-height: 44px;
+      border: 0;
+      border-radius: 0;
+      padding: 0.6em 0.95em;
+      text-align: inherit;
+      overflow-wrap: anywhere;
+      outline-offset: -3px;
+    }
+    #matrix thead button {
+      white-space: nowrap;
+      min-width: 44px;
+    }
+    #matrix tbody tr:hover td:not(.chosen) {
+      background: var(--back);
+    }
+    #stats {
+      margin-bottom: 4px;
+    }
+    #meaning {
+      font-size: 0.89em;
+      margin-top: 4px;
+    }
+    #info {
+      font-size: 0.95em;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+    #clear {
+      font-size: 0.9em;
+    }
+  </style>
+  <small>RSpec Tracer　/　Last recorded run</small>
+  <h1></h1>
+  <p id="stats"></p>
+  <p id="meaning">
+    A link can come from a file loaded by an earlier example. Check the code to
+    confirm a direct call.
+  </p>
+  <form>
+    <input
+      type="search"
+      aria-label="Filter"
+      placeholder="Filter by file or line"
+    /><button type="button" id="minus" aria-label="Zoom out">−</button
+    ><button type="button" id="plus" aria-label="Zoom in">+</button
+    ><button type="button" id="reset">Reset</button>
+  </form>
+  <div id="pan" tabindex="0" aria-label="Scrollable graph">
+    <table hidden id="matrix" aria-label="Recorded dependencies"></table>
+    <div id="grid">
+      <svg aria-hidden="true"></svg>
+      <section id="left" aria-label="Examples"></section>
+      <section id="right" aria-label="Files"></section>
+    </div>
+  </div>
+  <p id="info" aria-live="polite">
+    Select an example to see its recorded files, or a file to follow it back to
+    examples.
+  </p>
+  <button id="clear" hidden>Clear selection</button>
+  <footer>
+    <h2>Suite-wide triggers</h2>
+    <p>Changes to these files can rerun the entire suite.</p>
+    <ul></ul>
+  </footer>
+  <script type="application/json">
+    TRACE_DATA
+  </script>
+  <script>
+    const data = JSON.parse(
+      document.querySelector('script[type="application/json"]').textContent,
+    );
+    const q = (s) => document.querySelector(s),
+      grid = q("#grid"),
+      pan = q("#pan"),
+      search = q("input");
+    q("h1").textContent = data.spec;
+    const num = (v, k) => v + " " + k + (v === 1 ? "" : "s");
+    q("#stats").textContent =
+      [
+        num(data.examples.length, "example"),
+        num(Object.keys(data.files).length, "project file"),
+        num(
+          data.examples.reduce((a, e) => a + e.files.length, 0),
+          "recorded link",
+        ),
+      ].join(" · ") +
+      (data.omitted
+        ? " · " + data.omitted + " unresolved or external links hidden"
+        : "");
+    for (const [name, reason] of Object.entries(data.triggers)) {
+      const li = document.createElement("li");
+      li.textContent = name + " · " + reason;
+      q("ul").append(li);
+    }
+    if (!q("ul").children.length) q("footer").hidden = true;
+    let selected = null,
+      scale = 1,
+      links = [];
+    const dense =
+      data.examples.reduce((n, item) => n + item.files.length, 0) > 48;
+    const matrix = q("#matrix");
+    let active = null;
+    function table(term) {
+      const matching = data.examples
+        .map((e, i) => ({ ...e, i, paths: new Set(e.files) }))
+        .filter(
+          (e) =>
+            String(e.line).includes(term) ||
+            e.files.some((f) => f.toLowerCase().includes(term)),
+        );
+      const visible = new Set(
+        matching.flatMap((e) =>
+          String(e.line).includes(term)
+            ? e.files
+            : e.files.filter((f) => f.toLowerCase().includes(term)),
+        ),
+      );
+      const names = [...visible].sort();
+      const summary = q("#info");
+      matrix.replaceChildren();
+      active = null;
+      pan.scrollTo(0, 0);
+      if (matching.length * Math.max(1, names.length) > 50000) {
+        summary.textContent =
+          "Too many cells to display at once. Filter by a more specific file or line.";
+        q("#clear").disabled = true;
+        return;
+      }
+      q("#clear").disabled = false;
+      function cell(row, kind, txt, scope) {
+        const el = document.createElement(kind);
+        if (scope) el.scope = scope;
+        el.textContent = txt;
+        row.append(el);
+        return el;
+      }
+      function action(parent, label, detail, key, desc) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = label;
+        b.title = detail;
+        b.setAttribute("aria-label", detail);
+        b.setAttribute("aria-pressed", "false");
+        b.onclick = () => {
+          active = active === key ? null : key;
+          focus();
+          if (active) summary.textContent = desc;
+        };
+        b.dataset.key = key;
+        parent.append(b);
+      }
+      function focus() {
+        for (const b of matrix.querySelectorAll("button"))
+          b.setAttribute("aria-pressed", String(b.dataset.key === active));
+        for (const el of matrix.querySelectorAll("td")) {
+          const match =
+            active &&
+            (el.dataset.col === active || el.parentNode.dataset.row === active);
+          el.classList.toggle("chosen", !!match);
+          el.classList.toggle("muted", !!active && !match);
+        }
+        summary.textContent = matching.length
+          ? num(names.length, "file") +
+            " × " +
+            num(matching.length, "example") +
+            " · Select a path or line number. Dots mark recorded links."
+          : "No matches. Try another path or line number.";
+      }
+      const row = matrix.createTHead().insertRow();
+      cell(row, "th", "File / spec line", "col");
+      for (const e of matching) {
+        const label = "Example " + (e.i + 1) + " at line " + e.line;
+        action(
+          cell(row, "th", "", "col"),
+          "L" + e.line,
+          label,
+          "c" + e.i,
+          label +
+            " · " +
+            num(names.filter((f) => e.paths.has(f)).length, "visible file"),
+        );
+      }
+      const body = matrix.createTBody();
+      for (const [i, f] of names.entries()) {
+        const r = body.insertRow();
+        r.dataset.row = "r" + i;
+        const meta = data.files[f];
+        const count = matching.filter((e) => e.paths.has(f)).length;
+        const label = f + (meta.stale ? " · changed or missing" : "");
+        action(
+          cell(r, "th", "", "row"),
+          label,
+          label,
+          "r" + i,
+          label +
+            " · " +
+            num(count, "visible example") +
+            " · " +
+            num(meta.count, "example") +
+            " in suite",
+        );
+        for (const e of matching) {
+          const td = cell(r, "td", e.paths.has(f) ? "●" : "");
+          td.dataset.col = "c" + e.i;
+          td.setAttribute(
+            "aria-label",
+            e.paths.has(f) ? "Recorded" : "Not recorded",
+          );
+        }
+      }
+      if (!matching.length) matrix.replaceChildren();
+      focus();
+      matrix.onkeydown = (ev) => {
+        if (ev.key === "Escape") {
+          active = null;
+          focus();
+        }
+      };
+      q("#clear").onclick = () => {
+        active = null;
+        focus();
+      };
+    }
+    grid.hidden = dense;
+    matrix.hidden = !dense;
+    q("#clear").hidden = !dense;
+    function draw() {
+      if (dense) return;
+      const svg = q("svg");
+      svg.replaceChildren();
+      for (const [a, b] of links) {
+        const path = document.createElementNS(svg.namespaceURI, "path");
+        const x = a.offsetLeft + a.offsetWidth,
+          y = a.offsetTop + a.offsetHeight / 2,
+          x2 = b.offsetLeft,
+          y2 = b.offsetTop + b.offsetHeight / 2,
+          m = (x + x2) / 2;
+        path.setAttribute("d", `M${x},${y} C${m},${y} ${m},${y2} ${x2},${y2}`);
+        if (selected)
+          path.classList.add(a === selected || b === selected ? "hit" : "dim");
+        svg.append(path);
+      }
+    }
+    function choose(node) {
+      selected = node === selected ? null : node;
+      const rel = new Set([selected]);
+      if (selected)
+        for (const [a, b] of links)
+          if (a === selected || b === selected) {
+            rel.add(a);
+            rel.add(b);
+          }
+      for (const b of grid.querySelectorAll("button")) {
+        b.classList.toggle("dim", !!selected && !rel.has(b));
+        b.setAttribute("aria-pressed", String(selected === b));
+      }
+      q("#info").textContent = selected
+        ? selected.firstChild.textContent +
+          " · " +
+          num(rel.size - 1, "visible link")
+        : "Select either end of a link to follow it. Press Escape to clear.";
+      draw();
+    }
+    function add(selector, label, detail) {
+      const b = document.createElement("button"),
+        s = document.createElement("small");
+      s.textContent = detail;
+      const name = document.createElement("span");
+      for (const [i, part] of label.split("/").entries()) {
+        if (i) name.append("/", document.createElement("wbr"));
+        name.append(part);
+      }
+      b.append(name, s);
+      b.onclick = () => choose(b);
+      q(selector).append(b);
+      return b;
+    }
+    function list() {
+      const term = search.value.trim().toLowerCase();
+      if (dense) return table(term);
+      links = [];
+      q("#left").replaceChildren();
+      q("#right").replaceChildren();
+      const files = new Map();
+      data.examples.forEach((e, i) => {
+        const match = String(e.line).includes(term);
+        const paths = e.files.filter(
+          (f) => match || f.toLowerCase().includes(term),
+        );
+        if (!match && !paths.length) return;
+        const a = add(
+          "#left",
+          "Example " + (i + 1),
+          "Line " + e.line + (e.files.length ? "" : " · No recorded files"),
+        );
+        for (const f of paths) {
+          const meta = data.files[f];
+          if (!files.has(f))
+            files.set(
+              f,
+              add(
+                "#right",
+                f,
+                num(meta.count, "example") +
+                  " in suite" +
+                  (meta.stale ? " · File changed or missing" : ""),
+              ),
+            );
+          links.push([a, files.get(f)]);
+        }
+      });
+      choose(null);
+      if (!q("#left").children.length)
+        q("#info").textContent = "No matches. Try another path or line number.";
+    }
+    function zoom(d) {
+      scale = Math.max(1, Math.min(3, d === 0 ? 1 : scale + d));
+      grid.style.width = scale * 100 + "%";
+      grid.style.fontSize = scale + "em";
+      matrix.style.fontSize = scale * 0.87 + "em";
+      q("#minus").disabled = scale <= 1;
+      q("#plus").disabled = scale >= 3;
+      draw();
+    }
+    q("form").onsubmit = (e) => e.preventDefault();
+    q("#plus").onclick = () => zoom(0.25);
+    q("#minus").onclick = () => zoom(-0.25);
+    q("#reset").onclick = () => {
+      search.value = "";
+      zoom(0);
+      list();
+      pan.scrollTo(0, 0);
+    };
+    search.oninput = list;
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (dense) q("#clear").click();
+        else choose(null);
+      }
+    });
+    let drag;
+    pan.onpointerdown = (e) => {
+      if (
+        e.target.closest("button") ||
+        e.pointerType !== "mouse" ||
+        e.button !== 0
+      )
+        return;
+      pan.setPointerCapture(e.pointerId);
+      drag = [e.clientX + pan.scrollLeft, e.clientY + pan.scrollTop];
+    };
+    pan.onpointermove = (e) => {
+      if (drag) pan.scrollTo(drag[0] - e.clientX, drag[1] - e.clientY);
+    };
+    pan.onlostpointercapture = () => (drag = null);
+    new ResizeObserver(draw).observe(grid);
+    list();
+    zoom(0);
+  </script>
+</html>

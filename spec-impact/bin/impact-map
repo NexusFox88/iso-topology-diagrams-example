@@ -1,0 +1,15 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require 'json'
+require_relative '../lib/impact'
+
+begin
+  raise 'Usage: impact-map < blast-radius.json > impact.isotopo.json' unless ARGV.empty?
+  raw = $stdin.read(2_000_001)
+  raise 'Choose fewer inputs (2 MB limit)' if raw.bytesize > 2_000_000
+  puts JSON.pretty_generate(Impact.new(JSON.parse(raw)).project)
+rescue StandardError => e
+  warn "impact-map: #{e.instance_of?(RuntimeError) ? e.message : 'Expected blast-radius JSON'}"
+  exit 1
+end

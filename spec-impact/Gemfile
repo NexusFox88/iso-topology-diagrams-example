@@ -1,0 +1,4 @@
+source 'https://rubygems.org'
+gem 'rspec-tracer', '= 2.0.0.rc.1'
+gem 'rspec', '~> 3.13'
+gem 'sqlite3', '~> 2.0'

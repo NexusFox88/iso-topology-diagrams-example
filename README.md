@@ -22,6 +22,8 @@ maintained by the iso-topology team.
 
 [Review a cable in Crit](crit-review/) · Select a connection in either view and comment on its exact YAML lines.
 
+[Why did this spec run again?](spec-impact/) · Compare RSpec Tracer predictions with the actual tests run after three independent edits.
+
 ## Try an edit
 
 Drag a component and compare the plan and isometric views in your browser. Save the project to keep both in sync.

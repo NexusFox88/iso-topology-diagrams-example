@@ -1,0 +1,5 @@
+/.bundle/
+/reports/
+/demo/rspec_tracer_cache/
+/demo/rspec_tracer_report/
+/demo/rspec_tracer_coverage/

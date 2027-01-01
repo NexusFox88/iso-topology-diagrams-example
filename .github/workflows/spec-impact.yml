@@ -1,0 +1,49 @@
+name: RSpec change impact
+on:
+  push:
+    branches: [main]
+    paths: ['spec-impact/**', '.github/workflows/spec-impact.yml']
+  pull_request:
+    paths: ['spec-impact/**', '.github/workflows/spec-impact.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: spec-impact
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b
+        with:
+          ruby-version: '4.0'
+          bundler: '4.0.16'
+          working-directory: spec-impact
+      - name: Read JSON and SQLite snapshots
+        run: |
+          echo "BUNDLE_PATH=$RUNNER_TEMP/gems" >> "$GITHUB_ENV"
+          echo "BUNDLE_FROZEN=true" >> "$GITHUB_ENV"
+          BUNDLE_PATH="$RUNNER_TEMP/gems" BUNDLE_FROZEN=true bundle install
+          BUNDLE_PATH="$RUNNER_TEMP/gems" BUNDLE_FROZEN=true bundle exec ruby check.rb
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+        with:
+          go-version: '1.26'
+          cache: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: NexusFox88/iso-topology
+          ref: aa63a484f1c4af1cad6fcf74e9eb7a641416c83e
+          path: renderer
+          persist-credentials: false
+      - name: Compare real reruns and published examples
+        run: |
+          (cd ../renderer && go build -o "$RUNNER_TEMP/isotopo" ./cmd/isotopo)
+          PATH="$RUNNER_TEMP:$PATH" bundle exec ruby replay.rb reports
+          for file in impact.isotopo.json refund.html impact.svg; do
+            cmp "reports/$file" "expected/$file"
+          done

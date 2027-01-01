@@ -1,0 +1,3 @@
+RSpecTracer.configure do
+  storage_backend ENV.fetch('TRACE_STORE','json').to_sym
+end
