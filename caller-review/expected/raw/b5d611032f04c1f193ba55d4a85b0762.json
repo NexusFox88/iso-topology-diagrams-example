@@ -1,0 +1,68 @@
+{
+  "confidence_summary": {
+    "certain": 1,
+    "likely": 0,
+    "max_confidence": 0.98,
+    "min_confidence": 0.98,
+    "overall_label": "certain",
+    "unresolved": 0
+  },
+  "data": {
+    "callers": [
+      {
+        "confidence": 0.98,
+        "confidence_label": "certain",
+        "edge_kind": "CALLS",
+        "reason": "local definition: Retry",
+        "sites": [
+          {
+            "column": 3,
+            "line": 11,
+            "tier": 2
+          }
+        ],
+        "symbol": {
+          "complexity": 2,
+          "end_line": 13,
+          "exported": true,
+          "file": "app/retry.go",
+          "kind": "Function",
+          "language": "go",
+          "name": "Run",
+          "qualified_name": "app::Worker::Run",
+          "receiver": "Worker",
+          "start_line": 9,
+          "uid": "46bbed6b181c1d504a48af21e094c856"
+        },
+        "tier": "local definition"
+      }
+    ],
+    "found": true,
+    "target": {
+      "complexity": 2,
+      "end_line": 20,
+      "exported": true,
+      "file": "app/retry.go",
+      "kind": "Function",
+      "language": "go",
+      "name": "Retry",
+      "qualified_name": "app::Retry",
+      "start_line": 15,
+      "uid": "b5d611032f04c1f193ba55d4a85b0762"
+    }
+  },
+  "metadata": {
+    "estimated_tokens": 267,
+    "index_version": 1,
+    "repo_name": "module",
+    "resolution_coverage": 0.9091,
+    "timestamp": "2027-01-01T04:31:31Z",
+    "token_budget": 4000,
+    "tool": "get_callers"
+  },
+  "returned": 1,
+  "summary": "1 callers of app::Retry",
+  "tool": "get_callers",
+  "total": 1,
+  "truncated": false
+}

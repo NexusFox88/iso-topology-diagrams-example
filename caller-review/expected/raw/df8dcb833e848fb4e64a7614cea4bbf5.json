@@ -1,0 +1,70 @@
+{
+  "confidence_summary": {
+    "certain": 1,
+    "likely": 0,
+    "max_confidence": 0.95,
+    "min_confidence": 0.95,
+    "overall_label": "certain",
+    "unresolved": 0
+  },
+  "data": {
+    "callers": [
+      {
+        "confidence": 0.95,
+        "confidence_label": "certain",
+        "edge_kind": "CALLS",
+        "reason": "qualified import: app::Start",
+        "sites": [
+          {
+            "column": 2,
+            "line": 11,
+            "tier": 3
+          }
+        ],
+        "symbol": {
+          "complexity": 2,
+          "decorators": [
+            "go:test"
+          ],
+          "end_line": 15,
+          "exported": true,
+          "file": "app/retry_test.go",
+          "kind": "Function",
+          "language": "go",
+          "name": "TestStop",
+          "qualified_name": "app_test::TestStop",
+          "start_line": 8,
+          "uid": "48abc68c93066484865e810582af32da"
+        },
+        "tier": "qualified import"
+      }
+    ],
+    "found": true,
+    "target": {
+      "complexity": 1,
+      "end_line": 22,
+      "exported": true,
+      "file": "app/retry.go",
+      "kind": "Function",
+      "language": "go",
+      "name": "Start",
+      "qualified_name": "app::Start",
+      "start_line": 22,
+      "uid": "df8dcb833e848fb4e64a7614cea4bbf5"
+    }
+  },
+  "metadata": {
+    "estimated_tokens": 273,
+    "index_version": 1,
+    "repo_name": "module",
+    "resolution_coverage": 0.9091,
+    "timestamp": "2027-01-01T04:31:31Z",
+    "token_budget": 4000,
+    "tool": "get_callers"
+  },
+  "returned": 1,
+  "summary": "1 callers of app::Start",
+  "tool": "get_callers",
+  "total": 1,
+  "truncated": false
+}

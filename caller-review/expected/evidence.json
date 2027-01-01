@@ -1,0 +1,245 @@
+{
+  "depth": 2,
+  "edges": [
+    {
+      "callee": "46bbed6b181c1d504a48af21e094c856",
+      "caller": "2acf6c2bc61fe09967510b9690830576",
+      "confidence": 0.9,
+      "confidence_label": "certain",
+      "edge_kind": "CALLS",
+      "reason": "receiver type inferred: Worker.Run",
+      "sites": [
+        {
+          "column": 29,
+          "line": 5,
+          "tier": 4
+        }
+      ],
+      "tier": "receiver type"
+    },
+    {
+      "callee": "46bbed6b181c1d504a48af21e094c856",
+      "caller": "b5d611032f04c1f193ba55d4a85b0762",
+      "confidence": 0.9,
+      "confidence_label": "certain",
+      "edge_kind": "CALLS",
+      "reason": "receiver type inferred: Worker.Run",
+      "sites": [
+        {
+          "column": 3,
+          "line": 18,
+          "tier": 4
+        }
+      ],
+      "tier": "receiver type"
+    },
+    {
+      "callee": "46bbed6b181c1d504a48af21e094c856",
+      "caller": "df8dcb833e848fb4e64a7614cea4bbf5",
+      "confidence": 0.6,
+      "confidence_label": "likely",
+      "edge_kind": "LIKELY_CALLS",
+      "reason": "interface implementer dispatch: Worker.Run",
+      "sites": [
+        {
+          "column": 24,
+          "line": 22,
+          "tier": 7
+        }
+      ],
+      "tier": "type narrowed"
+    },
+    {
+      "callee": "2acf6c2bc61fe09967510b9690830576",
+      "caller": "67bfe27e893a32c785f2e9364104047c",
+      "confidence": 0.98,
+      "confidence_label": "certain",
+      "edge_kind": "CALLS",
+      "reason": "local definition: Start",
+      "sites": [
+        {
+          "column": 29,
+          "line": 6,
+          "tier": 2
+        }
+      ],
+      "tier": "local definition"
+    },
+    {
+      "callee": "b5d611032f04c1f193ba55d4a85b0762",
+      "caller": "46bbed6b181c1d504a48af21e094c856",
+      "confidence": 0.98,
+      "confidence_label": "certain",
+      "edge_kind": "CALLS",
+      "reason": "local definition: Retry",
+      "sites": [
+        {
+          "column": 3,
+          "line": 11,
+          "tier": 2
+        }
+      ],
+      "tier": "local definition"
+    },
+    {
+      "callee": "df8dcb833e848fb4e64a7614cea4bbf5",
+      "caller": "48abc68c93066484865e810582af32da",
+      "confidence": 0.95,
+      "confidence_label": "certain",
+      "edge_kind": "CALLS",
+      "reason": "qualified import: app::Start",
+      "sites": [
+        {
+          "column": 2,
+          "line": 11,
+          "tier": 3
+        }
+      ],
+      "tier": "qualified import"
+    }
+  ],
+  "levels": {
+    "2acf6c2bc61fe09967510b9690830576": 1,
+    "46bbed6b181c1d504a48af21e094c856": 0,
+    "48abc68c93066484865e810582af32da": 2,
+    "67bfe27e893a32c785f2e9364104047c": 2,
+    "b5d611032f04c1f193ba55d4a85b0762": 1,
+    "df8dcb833e848fb4e64a7614cea4bbf5": 1
+  },
+  "nodes": {
+    "2acf6c2bc61fe09967510b9690830576": {
+      "complexity": 1,
+      "end_line": 5,
+      "exported": true,
+      "file": "api/launch.go",
+      "kind": "Function",
+      "language": "go",
+      "name": "Start",
+      "qualified_name": "api::Start",
+      "start_line": 5,
+      "uid": "2acf6c2bc61fe09967510b9690830576"
+    },
+    "46bbed6b181c1d504a48af21e094c856": {
+      "complexity": 2,
+      "end_line": 13,
+      "exported": true,
+      "file": "app/retry.go",
+      "kind": "Function",
+      "language": "go",
+      "name": "Run",
+      "qualified_name": "app::Worker::Run",
+      "receiver": "Worker",
+      "start_line": 9,
+      "uid": "46bbed6b181c1d504a48af21e094c856"
+    },
+    "48abc68c93066484865e810582af32da": {
+      "complexity": 2,
+      "decorators": [
+        "go:test"
+      ],
+      "end_line": 15,
+      "exported": true,
+      "file": "app/retry_test.go",
+      "kind": "Function",
+      "language": "go",
+      "name": "TestStop",
+      "qualified_name": "app_test::TestStop",
+      "start_line": 8,
+      "uid": "48abc68c93066484865e810582af32da"
+    },
+    "67bfe27e893a32c785f2e9364104047c": {
+      "complexity": 1,
+      "end_line": 6,
+      "exported": true,
+      "file": "api/launch.go",
+      "kind": "Function",
+      "language": "go",
+      "name": "Handle",
+      "qualified_name": "api::Handle",
+      "start_line": 6,
+      "uid": "67bfe27e893a32c785f2e9364104047c"
+    },
+    "b5d611032f04c1f193ba55d4a85b0762": {
+      "complexity": 2,
+      "end_line": 20,
+      "exported": true,
+      "file": "app/retry.go",
+      "kind": "Function",
+      "language": "go",
+      "name": "Retry",
+      "qualified_name": "app::Retry",
+      "start_line": 15,
+      "uid": "b5d611032f04c1f193ba55d4a85b0762"
+    },
+    "df8dcb833e848fb4e64a7614cea4bbf5": {
+      "complexity": 1,
+      "end_line": 22,
+      "exported": true,
+      "file": "app/retry.go",
+      "kind": "Function",
+      "language": "go",
+      "name": "Start",
+      "qualified_name": "app::Start",
+      "start_line": 22,
+      "uid": "df8dcb833e848fb4e64a7614cea4bbf5"
+    }
+  },
+  "queries": {
+    "2acf6c2bc61fe09967510b9690830576": {
+      "args": {
+        "file": "api/launch.go",
+        "include_likely": true,
+        "limit": 10,
+        "symbol": "api::Start"
+      },
+      "returned": 1,
+      "total": 1,
+      "truncated": false,
+      "unresolved": null
+    },
+    "46bbed6b181c1d504a48af21e094c856": {
+      "args": {
+        "include_likely": true,
+        "limit": 10,
+        "symbol": "app::Worker::Run"
+      },
+      "returned": 3,
+      "total": 3,
+      "truncated": false,
+      "unresolved": null
+    },
+    "b5d611032f04c1f193ba55d4a85b0762": {
+      "args": {
+        "file": "app/retry.go",
+        "include_likely": true,
+        "limit": 10,
+        "symbol": "app::Retry"
+      },
+      "returned": 1,
+      "total": 1,
+      "truncated": false,
+      "unresolved": null
+    },
+    "df8dcb833e848fb4e64a7614cea4bbf5": {
+      "args": {
+        "file": "app/retry.go",
+        "include_likely": true,
+        "limit": 10,
+        "symbol": "app::Start"
+      },
+      "returned": 1,
+      "total": 1,
+      "truncated": false,
+      "unresolved": null
+    }
+  },
+  "root": "46bbed6b181c1d504a48af21e094c856",
+  "sources": {
+    "api/launch.go": "83e1b6083d1109c5e51382d859512b7dd801a85a04a3874b75b5a1e9b032ea77",
+    "app/retry.go": "edff9014aeb0d9add986599d26fa2c2faf99468ab23a0109753d5da0f69207c3",
+    "app/retry_test.go": "a7e5216a52f4185205c15679607bb4079b56bcd824cf8b2ad419f53b778db025",
+    "cycle/batch.go": "bf22e8a5644b67ace18fc1fb9c4062847e006ed2c3634ce27c4a6140205406ee",
+    "go.mod": "28bcc5580a28cf1fee82a295013042b2807d86b5ed450ae0f178ec1da8dfefce"
+  },
+  "strict": false
+}

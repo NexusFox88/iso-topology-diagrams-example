@@ -18,6 +18,8 @@ maintained by the iso-topology team.
 
 [Check C17 against its work order](diagram-reviews/) · [Compare two versions of OrderCreated or replay a retry](field-reviews/) · Both examples download a pinned release and verify its checksum.
 
+[Which Start calls Worker.Run?](caller-review/) · Read two hops of GoGraphCtx evidence, including an inferred interface call and a retry cycle.
+
 ## Try an edit
 
 Drag a component and compare the plan and isometric views in your browser. Save the project to keep both in sync.
