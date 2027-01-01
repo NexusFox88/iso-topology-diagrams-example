@@ -20,6 +20,8 @@ maintained by the iso-topology team.
 
 [Which Start calls Worker.Run?](caller-review/) · Read two hops of GoGraphCtx evidence, including an inferred interface call and a retry cycle.
 
+[Review a cable in Crit](crit-review/) · Select a connection in either view and comment on its exact YAML lines.
+
 ## Try an edit
 
 Drag a component and compare the plan and isometric views in your browser. Save the project to keep both in sync.

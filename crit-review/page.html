@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connection review</title>
+<style>
+:root{color-scheme:light dark;--paper:#fff;--ink:#1b232b;--sub:#53616b;--line:#d9dedf;--base:#f4f5f2;--pick:#be4606;--ok:#096856;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{--paper:#181b20;--ink:#f5f6fa;--sub:#b2bdc6;--line:#383e46;--base:#101216;--pick:#ffa265;--ok:#83e3c7}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+header,nav,.group,.row,footer,summary{display:flex;align-items:center;gap:12px}
+header{padding:0 24px;height:62px;border-bottom:1px solid var(--line)}
+header svg{flex:none}
+h1{font-size:16px;letter-spacing:-.02em}
+#file{font:14px var(--mono);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-left:1px solid var(--line);padding-left:16px}
+small,footer{font-size:13px;color:var(--sub)}
+header small{margin-left:auto;white-space:nowrap}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(342px,29vw,420px)}
+section{background:var(--base);display:grid;grid-template-rows:auto 1fr auto;height:calc(100dvh - 62px);min-height:490px;position:sticky;top:0}
+nav,footer{justify-content:space-between;padding:16px 22px}
+.group{gap:0;border:1px solid var(--line);background:var(--paper);border-radius:4px;overflow:hidden}
+button,select,textarea{color:inherit;font:inherit;background:var(--paper);border:1px solid var(--line);border-radius:4px}
+button,summary,select{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;font-size:14px;font-weight:550;padding:0 13px}
+.group button{border:0;border-radius:0}
+button:hover:not(:disabled),summary:hover{background:var(--base)}
+button:focus-visible,summary:focus-visible,select:focus-visible,textarea:focus-visible,.drawing:focus-visible{outline:2px solid var(--pick);outline-offset:-2px}
+button[aria-pressed=true],#save{background:var(--ink);color:var(--paper)}
+button[aria-pressed=true]:hover:not(:disabled),#save:hover:not(:disabled){background:var(--ink);opacity:.89}
+button:disabled{cursor:default;color:var(--sub)}
+#save:disabled{background:var(--base);color:var(--sub)}
+#fit{min-width:60px;padding:0 5px;font:13px var(--mono)}
+#plus,#minus{font-size:19px;font-weight:400}
+.drawing{min-height:0;overflow:auto;overscroll-behavior:contain}
+#sheet{display:grid;place-items:center;min-height:100%;padding:12px}
+#sheet svg{display:block;width:100%;height:100%;min-height:0}
+#sheet [data-connector],#sheet [data-connector-label]{cursor:pointer}
+#sheet [data-connector]:focus-visible{outline:2px dashed #f07822;outline-offset:5px}
+aside{padding:25px 24px;border-left:1px solid var(--line);min-width:0}
+label,h2{display:block;margin:0 0 9px;font-weight:620;line-height:1.4;font-size:16px;letter-spacing:-.02em}
+.row{justify-content:space-between;margin-bottom:10px}
+.row label{margin:0}
+select{width:100%;padding:8px 10px;height:43px;text-overflow:ellipsis}
+dl{margin:18px 0 22px;display:grid;grid-template-columns:auto 1fr;gap:9px 14px;align-items:baseline}
+dt{color:var(--sub);font-size:13px}
+dd{margin:0;font:14px/1.5 var(--mono);overflow-wrap:anywhere}
+details{border:1px solid var(--line);border-radius:4px;overflow:hidden}
+summary{padding:10px 12px;font:13px var(--mono);justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+"}
+details[open] summary:after{content:"−"}
+#code{background:var(--base);font:13px/1.52 var(--mono);overflow:auto;padding:10px 0;max-height:clamp(120px,calc(100dvh - 560px),310px)}
+#line{color:var(--sub)}
+pre{display:grid;grid-template-columns:5ch 1fr;margin:0 12px 0 0;gap:10px;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+pre span{color:var(--sub);text-align:right;user-select:none}
+form{margin-top:25px}
+textarea{resize:vertical;display:block;width:100%;padding:11px 12px;min-height:108px;margin:0 0 12px}
+#save{width:100%;min-height:43px}
+#status{margin-top:10px;font-size:14px;color:var(--ok);overflow-wrap:anywhere}
+#status[data-error=true]{color:var(--pick)}
+@media(max-width:850px){
+header{padding:0 14px;height:50px;gap:8px}
+h1,header small,footer small{display:none}
+#file{border:0;padding:0}
+main{display:block}
+section{height:clamp(285px,calc(56vw + 102px),530px);min-height:0;position:static}
+nav,footer{padding:10px 12px}
+nav{gap:5px}
+button{padding:0 10px;min-height:40px}
+.group svg{display:none}
+aside{padding:18px 16px;border-left:0;border-top:1px solid var(--line)}
+textarea,select{font-size:16px}
+dl{margin:12px 0}
+form{margin-top:18px}
+#sheet{padding:2px}
+}
+@media(max-width:360px){button{padding:0 6px}#fit{min-width:48px}}
+</style>
+<header>
+<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 17h2a4 4 0 0 0 4-4v-2a4 4 0 0 1 4-4h2"/><circle cx="4" cy="17" r="3"/><circle cx="20" cy="7" r="3" stroke="var(--pick)"/></svg>
+<h1>Connection review</h1><span id="file"></span><small>Local Crit session</small>
+</header>
+<main>
+<section aria-label="Network diagram">
+<nav aria-label="Diagram controls">
+<div class="group">
+<button id="top"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><rect x="2" y="2" width="12" height="12"/><path d="M8 2v12m0-6h6"/></svg>Plan</button>
+<button id="iso"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M8 1l6 3.5v7L8 15l-6-3.5v-7ZM2 4.5 8 8l6-3.5M8 8v7"/></svg>Isometric</button>
+</div>
+<div class="group">
+<button id="minus" aria-label="Zoom out">−</button>
+<button id="fit" aria-label="Fit diagram"></button>
+<button id="plus" aria-label="Zoom in">+</button>
+</div>
+</nav>
+<div class="drawing" tabindex="0" aria-label="Scrollable diagram"><div id="sheet"></div></div>
+<footer>Choose a line to review its YAML.<small>Rendered by iso-topology</small></footer>
+</section>
+<aside>
+<div class="row"><label for="pick">Connection</label><small id="count"></small></div>
+<select id="pick"></select>
+<dl><dt>From</dt><dd id="from"></dd><dt>To</dt><dd id="to"></dd></dl>
+<details><summary><b>YAML</b> <span id="line"></span></summary><div id="code"></div></details>
+<form>
+<label for="body">Comment</label>
+<textarea id="body" rows="3" maxlength="2000" placeholder="What should change on this connection?" required></textarea>
+<button id="save">Add comment to Crit</button>
+<div id="status" role="status" aria-live="polite"></div>
+</form>
+</aside>
+</main>
+<script nonce="__NONCE__">
+"use strict";
+const data=__DOCUMENT__;
+const el=id=>document.getElementById(id);
+const picker=el("pick"), sheet=el("sheet"), field=el("body"), area=sheet.parentElement;
+el("file").textContent=data.file;
+document.title=data.file+" · Connection review";
+const states=data.links.map((link,i)=>{
+  const name=link.label || link.from.split(".")[0]+" → "+link.to.split(".")[0];
+  picker.add(new Option(name+"   ·   L"+link.startLine, i));
+  return {draft:"",message:"",failed:false};
+});
+let current=Math.max(0,data.links.findIndex(l=>l.label)), busy=false, zoom=1;
+function update(){
+  const state=states[current];
+  el("save").disabled=busy||!field.value.trim();
+  el("save").textContent=busy?"Saving…":"Add comment to Crit";
+  el("status").textContent=state.message;
+  el("status").dataset.error=state.failed;
+}
+function select(i){
+  current=i;
+  picker.value=i;
+  const link=data.links[i];
+  el("count").textContent=(i+1)+" of "+states.length;
+  el("from").textContent=link.from;
+  el("to").textContent=link.to;
+  el("line").textContent="Lines "+link.startLine+"–"+link.endLine;
+  el("code").replaceChildren(...data.excerpts[i].split("\n").map((text,row)=>{
+    const pre=document.createElement("pre"), number=document.createElement("span");
+    number.textContent=link.startLine+row;
+    pre.append(number,text);
+    return pre;
+  }));
+  el("code").scrollTop=0;
+  sheet.querySelectorAll("[data-connector]").forEach(path=>{
+    const active=Number(path.dataset.connector)===i;
+    path.setAttribute("aria-pressed",active);
+    path.previousElementSibling.style.stroke=active?"rgba(240,118,30,.23)":"transparent";
+    path.style.stroke=active?"#ed590b":"";
+    path.style.strokeWidth=active?"3px":"";
+    path.style.vectorEffect=active?"non-scaling-stroke":"";
+  });
+  field.value=states[i].draft;
+  update();
+}
+function scale(next){
+  const x=(area.scrollLeft+area.clientWidth/2)/zoom, y=(area.scrollTop+area.clientHeight/2)/zoom;
+  zoom=Math.min(4,Math.max(1,next));
+  sheet.style.width=zoom*100+"%";
+  sheet.style.height=zoom*100+"%";
+  area.scrollTo(x*zoom-area.clientWidth/2,y*zoom-area.clientHeight/2);
+  el("fit").textContent=Math.round(zoom*100)+"%";
+  el("minus").disabled=zoom===1;
+  el("plus").disabled=zoom===4;
+}
+function show(mode){
+  const doc=new DOMParser().parseFromString(data[mode],"image/svg+xml");
+  const svg=document.importNode(doc.documentElement,true);
+  svg.removeAttribute("width");
+  svg.removeAttribute("height");
+  svg.setAttribute("role","group");
+  svg.setAttribute("aria-label","Connections");
+  for(const path of svg.querySelectorAll("[data-connector]")){
+    const i=Number(path.dataset.connector);
+    path.setAttribute("role","button");
+    path.setAttribute("aria-label",picker.options[i].text);
+    path.setAttribute("tabindex","0");
+    path.addEventListener("keydown",e=>{
+      if(e.key==="Enter"||e.key===" "){e.preventDefault();select(i)}
+    });
+    const hit=doc.createElementNS(svg.namespaceURI,"path");
+    hit.setAttribute("d",path.getAttribute("d"));
+    if(path.hasAttribute("transform")) hit.setAttribute("transform",path.getAttribute("transform"));
+    hit.style.cssText="fill:none;stroke:transparent;stroke-width:16px;vector-effect:non-scaling-stroke;pointer-events:stroke;cursor:pointer";
+    hit.addEventListener("click",()=>select(i));
+    path.addEventListener("click",()=>select(i));
+    path.before(hit);
+  }
+  for(const label of svg.querySelectorAll("[data-connector-label]")){
+    label.addEventListener("click",()=>select(Number(label.dataset.connectorLabel)));
+  }
+  sheet.replaceChildren(svg);
+  for(const id of ["top","iso"]) el(id).setAttribute("aria-pressed",id===mode);
+  scale(1);
+  select(current);
+}
+picker.onchange=()=>select(Number(picker.value));
+el("plus").onclick=()=>scale(zoom+.5);
+el("minus").onclick=()=>scale(zoom-.5);
+el("fit").onclick=()=>scale(1);
+el("iso").onclick=()=>show("iso");
+el("top").onclick=()=>show("top");
+field.oninput=()=>{
+  Object.assign(states[current],{draft:field.value,message:"",failed:false});
+  update();
+};
+document.querySelector("form").onsubmit=async e=>{
+  e.preventDefault();
+  if(busy||!field.value.trim())return;
+  busy=true;
+  const edge=current, state=states[edge], body=state.draft;
+  state.message="";
+  update();
+  try{
+    const response=await fetch(location.href,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({edge,body})});
+    state.message=await response.text();
+    state.failed=!response.ok;
+    if(response.ok&&state.draft===body){
+      state.draft="";
+      if(current===edge) field.value="";
+    }
+  }catch{
+    state.failed=true;
+    state.message="Lost contact with the viewer. Check Crit before retrying.";
+  }finally{
+    busy=false;
+    update();
+  }
+};
+document.querySelector("details").open=matchMedia("(min-width:851px) and (min-height:720px)").matches;
+show("iso");
+</script>
+</html>

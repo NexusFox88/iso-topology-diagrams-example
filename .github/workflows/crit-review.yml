@@ -1,0 +1,33 @@
+name: Crit connection review
+on:
+  push:
+    branches: [main]
+    paths: ['crit-review/**', '.github/workflows/crit-review.yml']
+  pull_request:
+    paths: ['crit-review/**', '.github/workflows/crit-review.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: crit-review
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+        with:
+          go-version: '1.26'
+          cache-dependency-path: crit-review/go.sum
+      - run: go vet ./... && go test -race ./...
+      - name: Install the viewer and check stock Crit v0.25.1
+        run: |
+          GOBIN="$RUNNER_TEMP" go install .
+          curl --retry 3 -fsSL https://github.com/tomasz-tomczyk/crit/releases/download/v0.25.1/crit-linux-amd64 -o "$RUNNER_TEMP/crit"
+          echo "6dd709c99ede6d832b0f554649aa6f6643530f4d3f36755f14a7ec2e75bc41b0  $RUNNER_TEMP/crit" | sha256sum --check
+          chmod +x "$RUNNER_TEMP/crit"
+          python3 verify.py "$RUNNER_TEMP/crit" "$RUNNER_TEMP/crit-review"
