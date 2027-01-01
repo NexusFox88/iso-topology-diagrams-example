@@ -1,0 +1,7 @@
+{
+  "name": "handoff-review",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test review.test.js" },
+  "dependencies": { "mas-office": "0.3.0" }
+}

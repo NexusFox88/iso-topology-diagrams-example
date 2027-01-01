@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src data:; script-src 'sha256-@@HASH@@'">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyOCAyOCI+PHBhdGggZD0iTTMgNkgxMFYxNEgyNE0zIDIySDEwVjE0IiBzdHJva2U9IiMxMjYyYmMiIHN0cm9rZS13aWR0aD0iMi41IiBmaWxsPSJub25lIi8+PHBhdGggZmlsbD0iIzE3MmU0YyIgZD0iTTAgMmg4djhIMHpNMCAxOGg4djhIMHpNMTkgMTBoOXY4aC05eiIvPjwvc3ZnPg==">
+<title>Handoff review · MAS Office</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:white;color:#172a42;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1360px;margin:auto;padding:0 clamp(18px,4vw,60px)}
+header,nav,footer,.tools,.legend,.legend span,.route,.bar,.events{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header,.bar,footer{justify-content:space-between}
+header{border-bottom:1px solid #cbd5df;padding:20px 0;gap:12px}
+nav{gap:10px;font-size:15px;letter-spacing:-.02em}
+nav svg{width:27px;height:27px}
+nav span,footer,.legend,.note,.bar span{color:#55657a}
+nav span{margin-left:4px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:transparent;padding:0;text-align:left}
+.tools{gap:10px}
+.tools button,#reset{font-size:14px;font-weight:550;padding:7px 12px;border:1px solid #b9c6d0;background:white}
+.tools button:last-child{color:white;background:#172e4c;border-color:#172e4c}
+.tools button:hover,#reset:hover{border-color:#185ba8;color:#155ba7;background:#e9f3ff}
+:focus-visible{outline:3px solid #156bce;outline-offset:2px}
+h1{margin:clamp(20px,3vw,43px) 0 8px;font-size:clamp(27px,3.6vw,46px);letter-spacing:-.023em;line-height:1.15;font-weight:650;text-wrap:balance}
+p{margin:0;overflow-wrap:anywhere}
+.note{max-width:80ch;font-size:16px}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,30%);gap:clamp(26px,4vw,64px);margin:28px 0 16px}
+section{min-width:0}
+.bar{border-block:1px solid #cad5df;height:56px;gap:5px}
+h2{font-size:16px;margin:0;letter-spacing:-.015em;font-weight:650}
+.bar span,.legend,footer{font-size:13px}
+#map{overflow:auto;padding:12px 0;max-height:68vh}
+#map svg{width:100%;height:auto;display:block;min-width:var(--min)}
+#map [data-part-id],#map [data-connector]{transition:opacity .15s}
+.dim{opacity:.26}
+.legend{border-top:1px solid #d6dfe8;padding-block:14px;border-bottom:1px solid #d6dfe8;gap:10px 22px}
+.legend span{gap:8px}
+.legend span:before{content:"";width:23px;border-top:3px solid #1262bc}
+.legend .missing:before{border-color:#6c7886}
+.legend .extra:before{border-top:3px dashed #bb4b11}
+.events{gap:7px;margin-top:18px}
+.events button.extra{color:#9c3a0e;background:#fff1e6}.events button{font:600 14px ui-monospace,monospace;background:#eff4f9;padding:10px 14px}
+.route{padding:15px 10px;width:100%;border-bottom:1px solid #dbe3ec;gap:3px 12px;align-items:baseline}
+.route b{font-size:15px;overflow-wrap:anywhere;line-height:1.45}
+.route small{width:100%;font-size:13px;color:#4d6074;overflow-wrap:anywhere}
+.route.extra small{color:#a53f0b}
+.route[aria-pressed=true],.events button[aria-pressed=true]{background:#e0edff;color:#134d91}
+.route.extra[aria-pressed=true],.events .extra[aria-pressed=true]{box-shadow:inset 0 0 0 1px #bd4c0f;background:#ffebdb;color:#943808}
+.route:hover,.events button:hover{background:#eef3f7;box-shadow:inset 0 0 0 1px #a9bacd}
+#detail{font-size:15px;min-height:44px;margin-top:12px}
+footer{padding:20px 0 40px;border-top:1px solid #cad5df;gap:8px}
+@media(max-width:890px){article{grid-template-columns:1fr;gap:14px;margin-top:22px}#detail{min-height:0}#map{padding-block:10px}.legend{padding-block:10px}.bar{height:49px}}
+@media(max-width:560px){header{padding:15px 0}.tools{width:100%}.tools button{flex:auto;text-align:center}nav{flex:1}nav span{margin-left:auto}.legend{gap:7px 14px}.legend span{gap:5px}.legend span:before{width:16px}.events{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.tools,#reset,.events,#detail{display:none}#map svg{min-width:0}#map{overflow:visible;max-height:none}.dim{opacity:1}.route{break-inside:avoid}h1{font-size:25px;margin-top:15px}article{grid-template-columns:2fr 1fr;margin:20px 0}header{padding:8px 0}.route{padding:9px 4px}}
+</style>
+<main>
+<header><nav><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 6H10V14H24M3 22H10V14" stroke="#1262bc" stroke-width="2.5" fill="none"/><path fill="#172e4c" d="M0 2h8v8H0zM0 18h8v8H0zM19 10h9v8h-9z"/></svg><strong>Handoff review</strong><span>MAS Office</span></nav>
+<div class="tools"><button id="svg">Save SVG ↓</button><button id="project">Editable project ↓</button></div></header>
+<h1>@@TITLE@@</h1><p class="note">@@CAPTION@@</p>
+<article>
+<section aria-label="Handoff map">
+<div class="bar"><h2>Route map</h2><button id="reset">Show all</button></div>
+<div id="map" tabindex="0" role="img" aria-label="Handoffs by direction. See From and To for the complete list.">@@SVG@@</div>
+<template id="narrow">@@VERTICAL@@</template>
+<div class="legend"><span>Planned and logged</span><span class="missing">Plan only</span><span class="extra">Log only</span></div>
+<div class="events" role="group" aria-label="Select a handoff by event sequence"><h2>Sequence</h2></div>
+<p id="detail" role="status"></p>
+</section>
+<section><div class="bar"><h2>From → To</h2><span>@@COUNT@@</span></div><div id="routes"></div></section>
+</article>
+<footer><span>@@ORIGIN@@ · Events #@@START@@–#@@END@@</span><span>Full map exported regardless of selection · iso-topology</span></footer>
+</main>
+<script>
+const model = @@MODEL@@;
+const map = document.querySelector("#map");
+const drawings = [map.querySelector("svg"),document.querySelector("#narrow").content.querySelector("svg")];
+const originals = drawings.map(s => new XMLSerializer().serializeToString(s));
+let layout, svg, active, step;
+const projects = @@PROJECT@@;
+// Extend the pointer target without changing the image that gets saved.
+// The route list exposes the same actions to keyboard and screen reader users.
+for (const drawing of drawings) {
+  for (const path of drawing.querySelectorAll("[data-connector]")) {
+    const line = document.createElementNS(drawing.namespaceURI, "path");
+    line.setAttribute("d", path.getAttribute("d"));
+    line.setAttribute("fill", "none");
+    line.setAttribute("stroke", "transparent");
+    line.setAttribute("stroke-width", "19");
+    line.setAttribute("cursor", "pointer");
+    line.onclick = () => select(Number(path.dataset.connector));
+    drawing.append(line);
+  }
+}
+function fit() {
+  const vertical = map.clientWidth < 560 && drawings[1].viewBox.baseVal.width < drawings[0].viewBox.baseVal.width;
+  if (layout === Number(vertical)) return;
+  layout = Number(vertical);
+  svg = drawings[layout];
+  map.replaceChildren(svg);
+  map.style.setProperty("--min", Math.round(svg.viewBox.baseVal.width * .51) + "px");
+  select(active, step);
+}
+const rows = document.querySelector("#routes"), list = document.querySelector(".events");
+const steps = model.routes.flatMap((r,i) => r.seq.map(seq => ({i,seq}))).sort((a,b) => a.seq-b.seq);
+const label = r => r.from + " → " + r.to;
+function explain(r) {
+  return r.seq.length ? (r.planned ? "Planned and logged" : "Log only") + " · " + r.seq.map(n => "#"+n).join(", ") : "Plan only · No handoff logged";
+}
+function select(index, seq) {
+  active = index; step = seq;
+  const route = model.routes[index];
+  for (const el of svg.querySelectorAll("[data-part-id]"))
+    el.classList.toggle("dim", !!route && ![route.from,route.to].includes(el.dataset.partId));
+  for (const path of svg.querySelectorAll("[data-connector]")) {
+    const hit = Number(path.dataset.connector) === index;
+    path.classList.toggle("dim", !!route && !hit);
+    if (hit) {
+      const box = path.getBoundingClientRect(), view = map.getBoundingClientRect();
+      map.scrollTop += box.top + box.height/2 - view.top - view.height/2;
+      map.scrollLeft += box.left + box.width/2 - view.left - view.width/2;
+    }
+  }
+  [...rows.children].forEach((el,i) => el.setAttribute("aria-pressed", i===index));
+  list.querySelectorAll("button").forEach((el,i) => el.setAttribute("aria-pressed",
+    seq ? steps[i].seq===seq : steps[i].i===index));
+  document.querySelector("#detail").textContent = !route ?
+    "Choose an arrow, route or event. Only handoff events count." :
+    seq ? "Event #"+seq+" · "+label(route)+" · "+(route.planned?"Planned":"Outside the explicit plan") :
+    label(route)+" · "+explain(route);
+}
+model.routes.forEach((r,i) => {
+  const el = document.createElement("button");
+  el.className = r.planned ? "route" : "route extra";
+  el.innerHTML = "<b></b><small></small>";
+  el.firstChild.textContent = label(r);
+  el.lastChild.textContent = explain(r);
+  el.onclick = () => select(i);
+  rows.append(el);
+});
+for (const {i,seq} of steps) {
+  const btn = document.createElement("button");
+  btn.textContent = "#"+seq;
+  btn.setAttribute("aria-label","Event "+seq+", "+label(model.routes[i]));
+  if (!model.routes[i].planned) btn.className = "extra";
+  btn.onclick = () => select(i,seq);
+  list.append(btn);
+}
+if (!steps.length) list.remove();
+const reset = () => { map.scrollTop=map.scrollLeft=0; select(); };
+document.querySelector("#reset").onclick = reset;
+document.addEventListener("keydown",e => { if (e.key==="Escape") reset(); });
+fit();
+window.addEventListener("resize", fit);
+function save(name, type, content) {
+  const link = document.createElement("a");
+  link.download = "handoffs."+name;
+  link.href = URL.createObjectURL(new Blob([content], {type}));
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+}
+document.querySelector("#svg").onclick = () => save("svg","image/svg+xml",originals[layout]);
+document.querySelector("#project").onclick = () => save("isotopo.json","application/json",projects[layout]);
+</script>
+</html>

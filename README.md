@@ -14,6 +14,8 @@ maintained by the iso-topology team.
 
 [Check a cable move and replay a WAN outage](network-events/) · [Export an EventCatalog payment flow to Mermaid, SVG or PNG](network-events/EVENTCATALOG.md)
 
+[Which handoffs were logged?](handoff-review/) · Compare an MAS Office team plan with its event log, then follow a return trip back to the sender.
+
 [Did we charge twice?](webhook-replay/) · Replay the same payment after a timeout and see when a second write is safe.
 
 [Inspect a running Quarkus app](quarkus-arch/) · Follow ParcelStore’s H2 dependency in two views, change a CDI injection and compare the next build.
