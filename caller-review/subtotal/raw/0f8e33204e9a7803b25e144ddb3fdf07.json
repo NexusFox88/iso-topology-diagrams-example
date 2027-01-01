@@ -1,0 +1,72 @@
+{
+  "confidence_summary": {
+    "certain": 1,
+    "likely": 0,
+    "max_confidence": 0.85,
+    "min_confidence": 0.85,
+    "overall_label": "certain",
+    "unresolved": 0
+  },
+  "data": {
+    "callers": [
+      {
+        "confidence": 0.85,
+        "confidence_label": "certain",
+        "edge_kind": "CALLS",
+        "reason": "same package: billing::Quote",
+        "sites": [
+          {
+            "column": 12,
+            "line": 15,
+            "tier": 6
+          }
+        ],
+        "symbol": {
+          "complexity": 2,
+          "decorators": [
+            "go:test"
+          ],
+          "end_line": 18,
+          "exported": true,
+          "file": "charge_test.go",
+          "kind": "Function",
+          "language": "go",
+          "name": "TestQuote",
+          "qualified_name": "billing::TestQuote",
+          "start_line": 13,
+          "uid": "40b4ea1e45cb4eec01a995be3a10bee0"
+        },
+        "tier": "same package"
+      }
+    ],
+    "found": true,
+    "target": {
+      "complexity": 1,
+      "docstring": "A quote excludes the invoice fee and can use another pricing policy.",
+      "end_line": 28,
+      "exported": true,
+      "file": "charge.go",
+      "kind": "Function",
+      "language": "go",
+      "name": "Quote",
+      "qualified_name": "billing::Quote",
+      "return_type": "int",
+      "start_line": 28,
+      "uid": "0f8e33204e9a7803b25e144ddb3fdf07"
+    }
+  },
+  "metadata": {
+    "estimated_tokens": 297,
+    "index_version": 1,
+    "repo_name": "module",
+    "resolution_coverage": 1,
+    "timestamp": "2027-01-01T09:48:12Z",
+    "token_budget": 4000,
+    "tool": "get_callers"
+  },
+  "returned": 1,
+  "summary": "1 callers of billing::Quote",
+  "tool": "get_callers",
+  "total": 1,
+  "truncated": false
+}

@@ -1,5 +1,6 @@
 """Rebuild real query output and check rendered geometry independently."""
 
+import base64
 import json
 import re
 import shutil
@@ -123,6 +124,86 @@ class CallerTest(unittest.TestCase):
         self.assertEqual((len(full["nodes"]), len(full["edges"]), len(raw)), (3, 3, 3))
         self.sheet(full, raw)
 
+    def test_recursive_subtotal(self):
+        name = "billing::Cart::Subtotal"
+        graph, raw = review.fresh(Path("billing"), name)
+        uid = graph["root"]
+        ids, calls = facts(raw)
+        self.assertEqual((len(ids), sum(calls.values()), len(raw)), (5, 5, 3))
+        self.assertEqual(calls[uid, uid, "CALLS"], 1)
+        self.assertEqual(sum(v for k, v in calls.items() if k[2] == "LIKELY_CALLS"), 1)
+        svg = self.sheet(graph, raw)
+        self.assertEqual(svg, Path("subtotal/review.svg").read_bytes())
+        self.assertIn(b"L14", svg)
+        root = ET.fromstring(svg)
+        box = root.find(f'.//*[@data-part-id="s_{uid}"]/{{*}}rect')
+        x, y, width, height = (float(box.get(k)) for k in ("x", "y", "width", "height"))
+        bottom = y + height
+        # The loop leaves and returns below the same symbol, with room for
+        # the call site and arrow. A zero-length path cannot pass this check.
+        turns = []
+        for path in root.iter():
+            if not path.get("marker-end"):
+                continue
+            xy = list(map(float, re.findall(r"-?\d+(?:\.\d+)?", path.get("d"))))
+            if xy[1] == xy[-1] == bottom and x < xy[0] < xy[-2] < x + width:
+                turns.append(xy)
+        self.assertEqual(len(turns), 1)
+        a, b, c, d, e, f, g, h = turns[0]
+        self.assertEqual((a, d, g), (c, f, e))
+        self.assertGreater(d - b, 44)
+        self.assertGreater(g - a, 100)
+
+        def shuffled(_, args):
+            uid = next(u for u, (q, _) in raw.items() if args == q)
+            env = json.loads((Path("subtotal/raw") / (uid + ".json")).read_text())
+            env["data"]["callers"].reverse()
+            return review.encode(env)
+
+        replay, saved = review.collect(Path("billing"), name, 2, 10, False, shuffled)
+        self.assertEqual(graph, replay)
+        self.assertEqual(self.sheet(replay, saved), svg)
+        strict, raw = review.fresh(Path("billing"), name, strict=True)
+        self.assertEqual(len(strict["edges"]), 3)
+        self.assertEqual(facts(raw)[1][uid, uid, "CALLS"], 1)
+        self.sheet(strict, raw)
+
+    def test_recursive_target_alone(self):
+        with TemporaryDirectory() as folder:
+            repo = Path(folder)
+            (repo / "go.mod").write_text("module example.org/walk\n\ngo 1.23\n")
+            (repo / "walk.go").write_text(
+                "package walk\nfunc Step(n int) { if n > 0 { Step(n - 1) } }\n"
+            )
+            g, raw = review.fresh(repo, "walk::Step", depth=5)
+            self.assertEqual(len(raw), 1)
+            self.assertEqual(facts(raw)[1], {(g["root"], g["root"], "CALLS"): 1})
+            self.sheet(g, raw)
+
+    def test_single_file_report(self):
+        g, raw = review.fresh(Path("billing"), "billing::Cart::Subtotal")
+        with TemporaryDirectory() as tmp:
+            out = Path(tmp) / "billing"
+            review.render(g, raw, out, html=True)
+            html = (out / "review.html").read_text()
+            self.assertEqual(html.count("<details "), 5)
+            self.assertIn("Direct · recursive", html)
+            self.assertIn("charge.go:14", html)
+            self.assertIn("interface implementer dispatch", html)
+            self.assertIn("default-src 'none'", html)
+            for name in ["review.svg", "review.isotopo.json"]:
+                token = f'download="{name}" href="data:'
+                data = html.split(token, 1)[1].split(",", 1)[1].split('"', 1)[0]
+                self.assertEqual(base64.b64decode(data), (out / name).read_bytes())
+            self.assertEqual(html, Path("subtotal/review.html").read_text())
+
+        g["edges"][0]["reason"] = "<script>alert(1)</script>"
+        g["queries"][g["root"]]["truncated"] = True
+        html = review.handoff(g, b"<svg/>", b"{}")
+        self.assertNotIn("<script>", html)
+        self.assertIn("&lt;script&gt;", html)
+        self.assertIn("Partial results", html)
+
     def test_reject_unknown_or_inconsistent(self):
         _, raw = review.fresh(ROOT, WORKER, depth=1)
         _, text = next(iter(raw.values()))
@@ -136,6 +217,9 @@ class CallerTest(unittest.TestCase):
             if edit == "tool":
                 env["tool"] = "get_callees"
             if edit == "self":
+                # This claimed self-call keeps the original caller’s line 5,
+                # outside Worker.Run on lines 9–13.
+                first = next(r for r in env["data"]["callers"] if r["sites"][0]["line"] == 5)
                 first["symbol"] = env["data"]["target"]
             with self.assertRaises(ValueError):
                 review.collect(ROOT, WORKER, 1, 10, False, lambda *_: json.dumps(env))

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Callers of $target</title>
+<style>
+  :root { color-scheme: light dark; --ink:#112f45; --muted:#475966; --paper:#fff; --line:#c3d0d5; --direct:#006354; --likely:#984216 }
+  @media screen and (prefers-color-scheme:dark) {
+    :root { --ink:#f2f5f8; --muted:#bfccd3; --paper:#151a1f; --line:#485463; --direct:#87e7cc; --likely:#ffb992 }
+  }
+  body { margin:auto; max-width:1120px; padding:2rem 4vw 4rem; background:var(--paper); color:var(--ink);
+         font:16px/1.5 system-ui,sans-serif; overflow-wrap:anywhere }
+  h1 { font-size:clamp(1.55rem,3.6vw,2.4rem); line-height:1.2; letter-spacing:-.035em; margin:.3rem 0 1.1rem }
+  h2 { font-size:1.2rem; margin:1.5rem 0 .25rem }
+  p { margin:.2rem 0 .85rem; color:var(--muted) }
+  header, nav { display:flex; flex-wrap:wrap; gap:0 1.5rem; align-items:center; justify-content:space-between }
+  a { display:inline-block; padding:.7rem 0; color:var(--direct); font-weight:600; text-underline-offset:.25rem }
+  figure { direction:rtl; margin:0; overflow:auto; background:#f7f9f9; border:1px solid var(--line) }
+  img { direction:ltr; display:block; width:100%; min-width:920px }
+  details { border-top:1px solid var(--line) }
+  summary { display:grid; grid-template-columns: 1fr 12rem 1fr; gap:.4rem 1rem; align-items:center;
+            padding:.9rem 0; cursor:pointer }
+  summary::-webkit-details-marker { display:none }
+  summary strong::before { content:"+"; display:inline-block; width:1.35rem; color:var(--muted) }
+  details[open] summary strong::before { content:"−" }
+  summary span { color:var(--direct); font-weight:600 }
+  .likely span { color:var(--likely) }
+  summary code { text-align:right; font-size:.94rem }
+  details p { margin:.5rem 0 .75rem 1.35rem }
+  :focus-visible { outline:2px solid var(--direct); outline-offset:-2px }
+  .guide, #fit { display:none }
+  @media screen and (max-width:1002px) {
+    #fit { display:inline-block; width:1.1rem; height:1.1rem; accent-color:var(--direct); vertical-align:middle }
+    #fit:checked ~ figure img { min-width:0 }
+    .guide { display:inline-block; padding:.75rem .2rem; font-size:.94rem; cursor:pointer }
+  }
+  @media (max-width:760px) {
+    body { padding-top:1rem }
+    summary { display:block }
+    summary span,summary code { display:block; margin-left:1.35rem; text-align:left }
+    h1 { margin-bottom:.25rem }
+  }
+  @media print {
+    @page { size:A4 landscape; margin:12mm }
+    body { padding:0; font-size:12px }
+    nav,.guide,h2+p,details p,summary strong::before { display:none }
+    h1 { margin:0 0 2mm; font-size:18pt }
+    h2 { margin:3mm 0 1mm; font-size:13pt }
+    summary code { font-size:10pt }
+    img { min-width:0; max-height:106mm; object-fit:contain }
+    summary { padding:.2rem 0 }
+    details { break-inside:avoid }
+  }
+</style>
+<header>
+  <div><small>GoGraphCtx · Depth $hops · $status</small><h1>Callers of $target</h1></div>
+  <nav><a download="review.svg" href="data:image/svg+xml;base64,$svg">Save SVG</a>
+  <a download="review.isotopo.json" href="data:application/json;base64,$project">Save editable project</a></nav>
+</header>
+<input type="checkbox" id="fit"><label for="fit" class="guide">Fit the whole diagram</label>
+<figure tabindex="0" aria-label="Scrollable caller diagram">
+  <img src="data:image/svg+xml;base64,$svg" alt="Calls leading to $target. Call sites and analyzer evidence follow.">
+</figure>
+<h2>Call sites</h2>
+<p>Select a caller to see its destination and how GoGraphCtx identified the link. Dashed arrows show possible targets.</p>
+$rows
+</html>

@@ -5,11 +5,13 @@ import json
 import re
 import subprocess
 import tempfile
-from collections import defaultdict, deque
+from collections import Counter, defaultdict, deque
 from hashlib import sha256
 from pathlib import Path
 
 import yaml
+
+from sheet import handoff
 
 
 def encode(obj):
@@ -91,10 +93,15 @@ def collect(root, name, depth, limit, strict, query):
                 edge["edge_kind"] in {"CALLS", "LIKELY_CALLS"}, "unknown relationship"
             )
             require(not strict or edge["edge_kind"] == "CALLS", "unexpected inference")
-            require(sid != tid, "self-recursive edge needs a loop glyph")
             require(
                 sid not in nodes or nodes[sid] == other, "conflicting evidence for UID"
             )
+            for site in edge.get("sites", []):
+                line = site.get("line")
+                require(
+                    type(line) is int and other["start_line"] <= line <= other["end_line"],
+                    "call site outside caller",
+                )
             nodes[sid] = other
             levels.setdefault(sid, d + 1)
             edges.append(
@@ -192,6 +199,12 @@ def scene(g):
     for uid, d in level.items():
         groups[d].append(uid)
     edges = g["edges"]
+    # Reserve a lane for each return path below a recursive symbol. With
+    # no recursion the original sheet keeps exactly the same coordinates.
+    loops = Counter(e["caller"] for e in edges if e["caller"] == e["callee"])
+    lanes = max(loops.values(), default=0)
+    require(lanes <= 3, "split more than three self calls per symbol")
+    spacing = 182 + 66 * lanes
     height = max(map(len, groups.values()))
     maxlevel = max(groups)
     width = 372
@@ -213,12 +226,12 @@ def scene(g):
         match = (
             d > 0
             and min(targets) > 0
-            and all(b - a >= 182 for a, b in zip(targets, targets[1:]))
+            and all(b - a >= spacing for a, b in zip(targets, targets[1:]))
         )
         for i, uid in enumerate(ordered):
             pos[uid] = (
                 (maxlevel - d) * pitch,
-                targets[i] if match else (height - len(items)) * 91 + i * 182 + 118,
+                targets[i] if match else (height - len(items)) * (spacing // 2) + i * spacing + 118,
             )
     inferred = {e["caller"] for e in edges if e["edge_kind"] == "LIKELY_CALLS"}
     partial = any(q["truncated"] for q in g["queries"].values())
@@ -249,8 +262,44 @@ def scene(g):
             )
         )
     sides = defaultdict(list)
+    loop_index = Counter()
     for i, e in enumerate(edges):
         a, b = e["caller"], e["callee"]
+        likely = e["edge_kind"] == "LIKELY_CALLS"
+        stroke = dict(color=orange if likely else green, width=4)
+        if likely:
+            stroke["dash"] = "10 8"
+        loc = ", ".join("L" + str(x["line"]) for x in e.get("sites", []))
+        links.append(
+            dict(
+                routing="orthogonal2",
+                arrow="triangle",
+                stroke=stroke,
+                label=loc,
+                labelColor=stroke["color"],
+                labelBg=paper,
+                labelFontSize=22,
+            )
+        )
+        if a == b:
+            x, y = pos[a]
+            lane = loop_index[a]
+            loop_index[a] += 1
+            start = 25 - 9 * lane
+            end = 100 - start
+            turn = y + 108 + 72 + 66 * lane
+            links[i].update(
+                {
+                    "from": f"s_{a}.port-front-{start}",
+                    "to": f"s_{a}.port-front-{end}",
+                    "planWaypoints": [
+                        {"wx": x + width * pct / 100, "wy": turn}
+                        for pct in (start, end)
+                    ],
+                    "label": loc or "Self",
+                }
+            )
+            continue
         dx, dy = pos[b][0] - pos[a][0], pos[b][1] - pos[a][1]
         s, t = (
             ("right", "left")
@@ -268,30 +317,19 @@ def scene(g):
                 t = "back" if dy > 0 else "front"
             else:
                 s = "back" if dy < 0 else "front"
+        # Keep incoming and outgoing paths away from the return lane.
+        if a in loops and s == "front":
+            s = "right" if dx >= 0 else "left"
+        if b in loops and t == "front":
+            t = "left" if dx >= 0 else "right"
         sides[(a, s)].append((pos[b][1] if dx else pos[b][0], i, "from"))
         sides[(b, t)].append((pos[a][1] if dx else pos[a][0], i, "to"))
-        likely = e["edge_kind"] == "LIKELY_CALLS"
-        stroke = dict(color=orange if likely else green, width=4)
-        if likely:
-            stroke["dash"] = "10 8"
-        loc = ", ".join("L" + str(x["line"]) for x in e.get("sites", []))
-        links.append(
-            dict(
-                routing="orthogonal2",
-                arrow="triangle",
-                stroke=stroke,
-                label=loc,
-                labelColor=stroke["color"],
-                labelBg=paper,
-                labelFontSize=22,
-            )
-        )
     for (uid, side), ends in sides.items():
         for slot, (_, i, which) in enumerate(sorted(ends), 1):
             percent = round(100 * slot / (len(ends) + 1))
             links[i][which] = "s_" + uid + ".port-" + side + "-" + str(percent)
     if maxlevel:
-        foot = height * 182 + 94
+        foot = height * spacing + 94
         parts.extend(
             [
                 card(
@@ -338,7 +376,7 @@ def scene(g):
     )
 
 
-def render(graph, answers, out):
+def render(graph, answers, out, *, html=False):
     out.mkdir()
     (out / "raw").mkdir()
     for uid, (_, text) in answers.items():
@@ -363,7 +401,10 @@ def render(graph, answers, out):
             check=True,
             timeout=45,
         )
-        (out / "review.svg").write_bytes((Path(tmp) / "topology.svg").read_bytes())
+        svg = (Path(tmp) / "topology.svg").read_bytes()
+        (out / "review.svg").write_bytes(svg)
+        if html:
+            (out / "review.html").write_text(handoff(graph, svg, project.read_bytes()))
 
 
 if __name__ == "__main__":
@@ -374,6 +415,7 @@ if __name__ == "__main__":
     p.add_argument("--depth", type=int, default=2)
     p.add_argument("--limit", type=int, default=10)
     p.add_argument("--strict", action="store_true")
+    p.add_argument("--html", action="store_true", help="include an offline call-site report")
     a = p.parse_args()
     graph, answers = fresh(a.repo, a.target, a.depth, a.limit, a.strict)
-    render(graph, answers, a.out)
+    render(graph, answers, a.out, html=a.html)

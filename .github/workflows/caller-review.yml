@@ -37,7 +37,12 @@ jobs:
       - name: Verify the retry budget, analyzer evidence and rendered arrows
         run: |
           (cd retry && go test ./...)
+          (cd billing && go test ./...)
           python review.py retry app::Worker::Run out
           cmp expected/review.isotopo.json out/review.isotopo.json
+          python review.py billing billing::Cart::Subtotal out-billing --html
+          for file in review.isotopo.json review.svg review.html evidence.json; do
+            cmp "subtotal/$file" "out-billing/$file"
+          done
           python -m unittest -v
-          git diff --exit-code -- retry expected
+          git diff --exit-code -- retry expected billing subtotal

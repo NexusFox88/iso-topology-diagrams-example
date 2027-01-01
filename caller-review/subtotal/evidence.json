@@ -1,0 +1,210 @@
+{
+  "depth": 2,
+  "edges": [
+    {
+      "callee": "9d03c788036539461a3a884fa4a9f648",
+      "caller": "9d03c788036539461a3a884fa4a9f648",
+      "confidence": 1,
+      "confidence_label": "certain",
+      "edge_kind": "CALLS",
+      "reason": "self receiver: Cart.Subtotal",
+      "sites": [
+        {
+          "column": 12,
+          "line": 14,
+          "tier": 1
+        }
+      ],
+      "tier": "self receiver"
+    },
+    {
+      "callee": "9d03c788036539461a3a884fa4a9f648",
+      "caller": "02c4a5f886715529761382edb8d9c393",
+      "confidence": 0.9,
+      "confidence_label": "certain",
+      "edge_kind": "CALLS",
+      "reason": "receiver type inferred: Cart.Subtotal",
+      "sites": [
+        {
+          "column": 11,
+          "line": 23,
+          "tier": 4
+        }
+      ],
+      "tier": "receiver type"
+    },
+    {
+      "callee": "9d03c788036539461a3a884fa4a9f648",
+      "caller": "0f8e33204e9a7803b25e144ddb3fdf07",
+      "confidence": 0.6,
+      "confidence_label": "likely",
+      "edge_kind": "LIKELY_CALLS",
+      "reason": "interface implementer dispatch: Cart.Subtotal",
+      "sites": [
+        {
+          "column": 46,
+          "line": 28,
+          "tier": 7
+        }
+      ],
+      "tier": "type narrowed"
+    },
+    {
+      "callee": "02c4a5f886715529761382edb8d9c393",
+      "caller": "708f08df63e75fba4f2e89dc3324031e",
+      "confidence": 0.85,
+      "confidence_label": "certain",
+      "edge_kind": "CALLS",
+      "reason": "same package: billing::Invoice",
+      "sites": [
+        {
+          "column": 12,
+          "line": 8,
+          "tier": 6
+        }
+      ],
+      "tier": "same package"
+    },
+    {
+      "callee": "0f8e33204e9a7803b25e144ddb3fdf07",
+      "caller": "40b4ea1e45cb4eec01a995be3a10bee0",
+      "confidence": 0.85,
+      "confidence_label": "certain",
+      "edge_kind": "CALLS",
+      "reason": "same package: billing::Quote",
+      "sites": [
+        {
+          "column": 12,
+          "line": 15,
+          "tier": 6
+        }
+      ],
+      "tier": "same package"
+    }
+  ],
+  "levels": {
+    "02c4a5f886715529761382edb8d9c393": 1,
+    "0f8e33204e9a7803b25e144ddb3fdf07": 1,
+    "40b4ea1e45cb4eec01a995be3a10bee0": 2,
+    "708f08df63e75fba4f2e89dc3324031e": 2,
+    "9d03c788036539461a3a884fa4a9f648": 0
+  },
+  "nodes": {
+    "02c4a5f886715529761382edb8d9c393": {
+      "complexity": 1,
+      "docstring": "Apply the sample 10% fee once per invoice, rounded down to a cent.",
+      "end_line": 25,
+      "exported": true,
+      "file": "charge.go",
+      "kind": "Function",
+      "language": "go",
+      "name": "Invoice",
+      "qualified_name": "billing::Invoice",
+      "return_type": "int",
+      "start_line": 22,
+      "uid": "02c4a5f886715529761382edb8d9c393"
+    },
+    "0f8e33204e9a7803b25e144ddb3fdf07": {
+      "complexity": 1,
+      "docstring": "A quote excludes the invoice fee and can use another pricing policy.",
+      "end_line": 28,
+      "exported": true,
+      "file": "charge.go",
+      "kind": "Function",
+      "language": "go",
+      "name": "Quote",
+      "qualified_name": "billing::Quote",
+      "return_type": "int",
+      "start_line": 28,
+      "uid": "0f8e33204e9a7803b25e144ddb3fdf07"
+    },
+    "40b4ea1e45cb4eec01a995be3a10bee0": {
+      "complexity": 2,
+      "decorators": [
+        "go:test"
+      ],
+      "end_line": 18,
+      "exported": true,
+      "file": "charge_test.go",
+      "kind": "Function",
+      "language": "go",
+      "name": "TestQuote",
+      "qualified_name": "billing::TestQuote",
+      "start_line": 13,
+      "uid": "40b4ea1e45cb4eec01a995be3a10bee0"
+    },
+    "708f08df63e75fba4f2e89dc3324031e": {
+      "complexity": 2,
+      "decorators": [
+        "go:test"
+      ],
+      "end_line": 11,
+      "exported": true,
+      "file": "charge_test.go",
+      "kind": "Function",
+      "language": "go",
+      "name": "TestInvoice",
+      "qualified_name": "billing::TestInvoice",
+      "start_line": 5,
+      "uid": "708f08df63e75fba4f2e89dc3324031e"
+    },
+    "9d03c788036539461a3a884fa4a9f648": {
+      "complexity": 2,
+      "end_line": 17,
+      "exported": true,
+      "file": "charge.go",
+      "kind": "Function",
+      "language": "go",
+      "name": "Subtotal",
+      "qualified_name": "billing::Cart::Subtotal",
+      "receiver": "Cart",
+      "return_type": "int",
+      "start_line": 11,
+      "uid": "9d03c788036539461a3a884fa4a9f648"
+    }
+  },
+  "queries": {
+    "02c4a5f886715529761382edb8d9c393": {
+      "args": {
+        "file": "charge.go",
+        "include_likely": true,
+        "limit": 10,
+        "symbol": "billing::Invoice"
+      },
+      "returned": 1,
+      "total": 1,
+      "truncated": false,
+      "unresolved": null
+    },
+    "0f8e33204e9a7803b25e144ddb3fdf07": {
+      "args": {
+        "file": "charge.go",
+        "include_likely": true,
+        "limit": 10,
+        "symbol": "billing::Quote"
+      },
+      "returned": 1,
+      "total": 1,
+      "truncated": false,
+      "unresolved": null
+    },
+    "9d03c788036539461a3a884fa4a9f648": {
+      "args": {
+        "include_likely": true,
+        "limit": 10,
+        "symbol": "billing::Cart::Subtotal"
+      },
+      "returned": 3,
+      "total": 3,
+      "truncated": false,
+      "unresolved": null
+    }
+  },
+  "root": "9d03c788036539461a3a884fa4a9f648",
+  "sources": {
+    "charge.go": "4ff8b185137dec7a356a562989b72376199f60afd5e34c5acbfca3e70fadb4c9",
+    "charge_test.go": "60886234a5469f4220b0155287daaf8a8122d93732eb0a949df91b8b4da324f2",
+    "go.mod": "3e909c713c0c53c94ef40659afbf156cfbe5407135189530468fe49ffac24982"
+  },
+  "strict": false
+}
