@@ -1,0 +1,41 @@
+name: Verify payment replay
+on:
+  push:
+    branches: [main]
+    paths: ['webhook-replay/**', '.github/workflows/webhook-replay.yml']
+  pull_request:
+    paths: ['webhook-replay/**', '.github/workflows/webhook-replay.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: webhook-replay
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26'
+          cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned tools
+        run: |
+          python -m pip install PyYAML==6.0.3
+          export GOBIN="$RUNNER_TEMP/webhook"
+          go install github.com/NexusFox88/iso-topology/cmd/isotopo@v0.36.0
+          echo "$GOBIN" >> "$GITHUB_PATH"
+      - name: Reproduce the ledger and all eleven arrows
+        env:
+          ISOTOPO_TELEMETRY: '0'
+        run: |
+          python draw.py
+          python -m unittest -v
+          git diff --exit-code -- .

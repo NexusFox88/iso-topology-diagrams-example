@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@HASH@@'; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<title>Did we charge twice? · Webhook replay</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f7f6f1;--ink:#142e36;--line:#b9c4c0;--accent:#ae3b20}
+body{max-width:1120px;margin:auto;padding:20px 36px 20px;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+header,footer,.bar,.strip,.pair{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{font:600 13px ui-monospace,monospace;letter-spacing:.05em;padding-bottom:14px;border-bottom:1px solid var(--ink)}
+a{color:inherit;text-underline-offset:4px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.038em;line-height:1.14}
+h2{font-size:clamp(20px,2.4vw,28px);letter-spacing:-.027em;line-height:1.25}
+label,small,footer,summary{font-size:14px}
+.bar{margin:20px 0 12px}
+select,button{font:inherit;background:transparent;color:inherit;border:1px solid #879590;padding:8px 14px;border-radius:2px;cursor:pointer}
+button:hover,select:hover{background:#e5ece8}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #2162aa;outline-offset:3px}
+select{margin-left:6px;font-weight:600;padding:8px}
+#scene{position:relative}
+svg{display:block;width:100%;height:auto}
+svg [data-part-id],svg [marker-end]{transition:opacity .24s}
+svg [marker-end]{opacity:.47}
+svg [data-part-id]{opacity:.69}
+svg .active[data-part-id],svg .active[marker-end]{opacity:1}
+svg .active[marker-end]{stroke:var(--accent);stroke-width:4px;marker-end:url(#focusArrow)}
+svg .active[data-part-id] rect{stroke-width:3;stroke:var(--ink)}
+#dot{fill:var(--accent)}
+svg [marker-end].lost{marker-end:none;stroke-dasharray:8 9}
+svg>path:not([marker-end]):not(#cross){display:none}
+svg.follow [marker-end]:not(.active),svg.follow [data-part-id]:not(.active){visibility:hidden}
+#cross{stroke:var(--accent);stroke-width:5;fill:none;stroke-linecap:round}
+#balance{background:#e3eee6}
+#balance.empty{background:transparent}
+#balance{position:absolute;right:1.7%;top:5%;width:17.4%;text-align:center;border-block:1px solid var(--line);padding:8px 0;line-height:1.24}
+#money{display:block;font-variant-numeric:tabular-nums;font-size:clamp(22px,3vw,34px);letter-spacing:-.05em;color:#006046}
+.strip{padding:12px 0;border-block:1px solid var(--line);gap:8px;font-size:14px}
+.strip b{font:600 14px ui-monospace,monospace}
+article{margin:16px 0;min-height:98px}
+#route{color:var(--accent);font:600 14px/1.5 ui-monospace,monospace;margin-bottom:4px}
+#detail{margin-top:6px}
+#controls{display:flex;align-items:center;gap:8px}
+#controls button{min-height:42px;font-weight:600}
+#next{background:var(--ink);color:white;border-color:var(--ink);min-width:100px}
+#next:hover{background:#2f5257}
+#counter{font:14px ui-monospace,monospace;white-space:nowrap}
+#phases{display:flex;gap:6px;margin:16px 0 12px}
+#phases button{flex:1 1 0;font-size:14px;font-weight:600;padding:5px 2px;text-align:left;border:none}
+#phases button[aria-current]{color:var(--accent)}
+.ticks{display:flex;gap:3px;margin-bottom:6px}
+.ticks i{height:8px;background:#ced5d1;flex:1;display:block}
+.ticks .past{background:#52726b}
+.ticks .here{background:var(--accent)}
+button:disabled{opacity:.4;cursor:default}
+footer{flex-wrap:wrap;border-top:1px solid var(--ink);margin-top:24px;padding:14px 0}
+summary{cursor:pointer}
+details p{max-width:75ch;font-size:14px;margin-top:10px}
+#fit{display:none}
+@media(max-width:760px){
+body{padding:16px}header{font-size:12px}.bar{align-items:flex-start;flex-direction:column;gap:10px;margin:14px 0}
+label{display:flex;align-items:center;justify-content:space-between;width:100%}
+#scene{display:flex;flex-direction:column}
+svg{height:168px}
+#balance{position:static;background:transparent;width:100%;display:flex;align-items:center;justify-content:space-between;border:0;margin:4px 0}
+#money{font-size:23px}
+#fit{display:inline;padding:6px 9px;font-size:13px}
+.strip{display:grid;grid-template-columns:1fr 1fr;font-size:13px;gap:4px}
+.strip span:nth-child(even){text-align:right}
+article{min-height:124px;margin:14px 0 4px}
+#phases{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 14px;margin:10px 0}
+#phases button{font-size:13px}
+#detail{font-size:15px}#route{font-size:13px}
+#controls{gap:5px}#controls button{padding:7px 10px;min-width:0}
+footer{margin-top:14px;gap:10px;font-size:13px}
+}
+@media(max-width:360px){#controls button{font-size:14px;padding:5px 8px}#counter{font-size:12px}}
+@media(prefers-reduced-motion:reduce){svg *{transition:none!important}#dot{display:none!important}}
+</style>
+<header><span>WEBHOOK REPLAY</span><span>evt_42 &nbsp; / &nbsp; USD 25.00</span></header>
+<div class="bar">
+<h1>Did we charge twice?</h1>
+<label>Scenario <select id="outcome"><option>Committed, reply lost</option><option>Never committed</option><option>No failures</option></select></label>
+</div>
+<div id="scene">
+@@SVG@@
+<div id="balance"><small>Ledger total</small><b id="money"></b><button id="fit">Full map</button></div>
+</div>
+<div class="strip">
+<span>Deliveries &nbsp;<b id="deliveries"></b></span><span>Job &nbsp;<b id="state"></b></span>
+<span>Attempts &nbsp;<b id="attempt"></b></span><span>Ledger rows &nbsp;<b id="postings"></b></span>
+</div>
+<article aria-live="polite" aria-atomic="true">
+<p id="route"></p><h2 id="title"></h2><p id="detail"></p>
+</article>
+<div class="pair">
+<div id="controls"><button id="prev" aria-label="Previous step">←</button><button id="play">Play</button><button id="next">Next →</button></div>
+<span id="counter"></span>
+</div>
+<nav id="phases" aria-label="Jump to a stage"></nav>
+<footer><a id="source" download="payment.isotopo.json">Studio project ↓</a><a id="graphic" download="payment.svg">SVG ↓</a><a id="evidence" download="trace.json">All traces ↓</a></footer>
+<details><summary>How to read this experiment</summary>
+<p>Compare the first two scenarios at step 11. Both workers see the same timeout. Only the ledger knows whether the $25 was already posted. Step 19 shows the result of replaying with the original key.</p>
+<p>Each run uses separate SQLite databases for the inbox and ledger. Choose No failures for a clean eight-step run. The sender, failures, authorization and time are simulated. The second failed attempt is summarized at step 13. The parked view shares the inbox table. Arrow keys step through the recording. Playback never sends a request.</p></details>
+<script>
+const get=id=>document.getElementById(id);
+const traces=@@TRACES@@;
+const current=()=>traces[get('outcome').selectedIndex];
+const svg=document.querySelector('svg'), original=svg.getAttribute('viewBox');
+svg.setAttribute('role','img');
+const nodes=new Map([...svg.querySelectorAll('[data-part-id]')].map(e=>[e.dataset.partId,e]));
+const arrows=[...svg.querySelectorAll('[marker-end]')];
+const pairs=@@PAIRS@@;
+const marker=svg.querySelector('marker').cloneNode(true);
+marker.id='focusArrow';marker.querySelector('path').setAttribute('fill','#ae3b20');
+marker.setAttribute('markerWidth',7);marker.setAttribute('markerHeight',7);
+svg.querySelector('defs').append(marker);
+const cross=document.createElementNS(svg.namespaceURI,'path');
+cross.id='cross'; cross.setAttribute('d','M-9 -9L9 9M-9 9L9 -9');svg.append(cross);
+const dot=document.createElementNS(svg.namespaceURI,'circle');
+dot.id='dot';dot.setAttribute('r',8);svg.append(dot);
+const narrow=matchMedia('(max-width:760px)'), still=matchMedia('(prefers-reduced-motion:reduce)');
+let index=10, timer, motion, full=false;
+function show(animate=true){
+ const trace=current(), step=trace[index];
+ for(const k of ['deliveries','state','attempt','postings','title','detail'])get(k).textContent=step[k];
+ get('money').textContent='$'+(step.cents/100).toFixed(2);
+ get("balance").classList.toggle("empty",!step.cents);
+ const labels=[step.src,step.dst].map(id=>nodes.get(id).querySelector('text').textContent);
+ get('route').textContent=labels.join(step.lost?' ⇢ ':' → ')+(step.lost?' · '+(step.src==='worker'?'failed':'lost'):'');
+ svg.setAttribute('aria-label','Payment flow. Highlighted: '+labels.join(' to '));
+ get('counter').textContent=String(index+1).padStart(2,'0')+' / '+trace.length;
+ get('prev').disabled=!index;
+ get('next').textContent=index===trace.length-1?'Restart':'Next →';
+ for(const e of get('phases').children){
+   if(e.textContent===step.flow)e.setAttribute('aria-current','step');
+   else e.removeAttribute('aria-current');
+ }
+ for(const [i,tick] of [...get('phases').querySelectorAll('i')].entries()){
+   tick.className=i<index?'past':i===index?'here':'';
+ }
+ const pair=[step.src,step.dst];
+ const path=arrows[pairs.indexOf(pair.join('>'))];
+ for(const [id,e] of nodes)e.classList.toggle('active',pair.includes(id));
+ for(const a of arrows){
+   a.classList.toggle('active',a===path);
+   a.classList.toggle('lost',a===path&&step.lost);
+ }
+ const half=path.getPointAtLength(path.getTotalLength()/2);
+ cross.setAttribute('transform','translate('+half.x+' '+half.y+')');
+ cross.style.display=step.lost?'':'none';
+ svg.classList.toggle('follow',narrow.matches&&!full);
+ if(narrow.matches&&!full){
+   const [a,b]=pair.map(id=>nodes.get(id).querySelector('rect').getBBox());
+   svg.setAttribute('viewBox',[Math.min(a.x,b.x)-15,Math.min(a.y,b.y)-15,
+     Math.abs(a.x-b.x)+a.width+30,Math.abs(a.y-b.y)+a.height+30].join(' '));
+ }else svg.setAttribute('viewBox',original);
+ get('fit').textContent=full?'Follow step':'Full map';
+ cancelAnimationFrame(motion);
+ dot.style.display='none';
+ if(!animate||still.matches||step.lost)return;
+ dot.style.display='';
+ const start=performance.now();
+ function move(t){
+   const f=Math.max(0,(t-start)/1450)%1;
+   const p=path.getPointAtLength(path.getTotalLength()*f);
+   dot.setAttribute('cx',p.x);dot.setAttribute('cy',p.y);
+   if(f>.95||!timer&&t-start>1450)dot.style.display='none';
+   else dot.style.display='';
+   if(timer||t-start<1450)motion=requestAnimationFrame(move);
+ }
+ move(start);
+}
+function stop(){clearInterval(timer);timer=null;get('play').textContent='Play'}
+function jump(i){stop();index=i;show()}
+get('prev').onclick=()=>jump(Math.max(index-1,0));
+get('next').onclick=()=>jump((index+1)%current().length);
+get('outcome').onchange=()=>{
+ const wasNormal=get('phases').children.length===2;
+ phases();
+ jump(current().length===8?0:wasNormal?10:index);
+};
+get('fit').onclick=()=>{full=!full;show()};
+get('play').onclick=()=>{
+ if(timer){stop();show(false);return}
+ if(index===current().length-1)index=0;
+ get('play').textContent='Pause';
+ timer=setInterval(()=>{index++;if(index===current().length-1)stop();show()},2700);
+ show();
+};
+function phases(){
+ get('phases').replaceChildren();
+ current().forEach((s,i)=>{
+ if(i&&s.flow===current()[i-1].flow)return;
+ const b=document.createElement('button');
+ const ticks=document.createElement('span');
+ ticks.className='ticks';
+ ticks.setAttribute('aria-hidden','true');
+ for(const step of current())if(step.flow===s.flow)ticks.append(document.createElement('i'));
+ b.append(ticks,s.flow);b.onclick=()=>jump(i);get('phases').append(b);
+});
+}
+phases();
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='SELECT'||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+   e.preventDefault();jump(Math.min(current().length-1,Math.max(0,index+(e.key==='ArrowRight'?1:-1))));
+ }
+});
+function download(id,s){get(id).href=URL.createObjectURL(new Blob([s],{type:'application/octet-stream'}))}
+download('source',@@SOURCE@@);
+download('graphic',new Uint8Array(Array.from(atob('@@FILE@@'),c=>c.charCodeAt(0))));
+download('evidence',@@EVIDENCE@@);
+narrow.onchange=still.onchange=show;
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();show(false)}});
+show();
+</script>
+</html>
