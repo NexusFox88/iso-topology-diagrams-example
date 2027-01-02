@@ -1,0 +1,101 @@
+{
+  "kind": "example",
+  "cables": [
+    {
+      "hop": "controller-expander:controller:mpr0->expander:controller:mpr0:5000c50000000e01",
+      "tag": "A01",
+      "from": "U24 / HBA A / P0",
+      "to": "U20 / IOM A / IN",
+      "pairs": [
+        [
+          0,
+          32
+        ],
+        [
+          1,
+          33
+        ],
+        [
+          2,
+          34
+        ],
+        [
+          3,
+          35
+        ]
+      ]
+    },
+    {
+      "hop": "controller-expander:controller:mpr1->expander:controller:mpr1:5000c50000000e11",
+      "tag": "B01",
+      "from": "U24 / HBA B / P0",
+      "to": "U20 / IOM B / IN",
+      "pairs": [
+        [
+          0,
+          32
+        ],
+        [
+          1,
+          33
+        ],
+        [
+          2,
+          34
+        ],
+        [
+          3,
+          35
+        ]
+      ]
+    },
+    {
+      "hop": "expander-expander:expander:controller:mpr0:5000c50000000e01->expander:controller:mpr0:5000c50000000e02",
+      "tag": "A02",
+      "from": "U20 / IOM A / OUT",
+      "to": "U16 / IOM A / IN",
+      "pairs": [
+        [
+          28,
+          0
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          30,
+          2
+        ],
+        [
+          31,
+          3
+        ]
+      ]
+    },
+    {
+      "hop": "expander-expander:expander:controller:mpr1:5000c50000000e11->expander:controller:mpr1:5000c50000000e12",
+      "tag": "B02",
+      "from": "U20 / IOM B / OUT",
+      "to": "U16 / IOM B / IN",
+      "pairs": [
+        [
+          28,
+          0
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          30,
+          2
+        ],
+        [
+          31,
+          3
+        ]
+      ]
+    }
+  ]
+}

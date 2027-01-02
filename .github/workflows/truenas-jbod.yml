@@ -1,0 +1,39 @@
+name: Replay TrueNAS SAS fabric exports
+on:
+  push:
+    branches: [main]
+    paths: ['truenas-jbod/**', '.github/workflows/truenas-jbod.yml']
+  pull_request:
+    paths: ['truenas-jbod/**', '.github/workflows/truenas-jbod.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: truenas-jbod
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26'
+          cache: false
+      - name: Install the pinned renderer and adapter dependencies
+        run: |
+          export GOBIN="$RUNNER_TEMP/bin"
+          mkdir -p "$GOBIN"
+          go install github.com/NexusFox88/iso-topology/cmd/isotopo@v0.36.0
+          echo "$GOBIN" >> "$GITHUB_PATH"
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check hop evidence and regenerate both views
+        run: |
+          npm test
+          npm run verify

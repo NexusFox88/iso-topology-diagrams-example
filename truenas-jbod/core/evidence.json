@@ -1,0 +1,1048 @@
+{
+  "renderer": "v0.36.0",
+  "devices": [
+    {
+      "id": "n6dee817c4ed4",
+      "ref": "controller:mpr0",
+      "name": "mpr0",
+      "x": 0,
+      "y": 0,
+      "w": 294,
+      "d": 166,
+      "type": "controller",
+      "arm": 0,
+      "level": 0
+    },
+    {
+      "id": "nb4b7dfd5d5a4",
+      "ref": "controller:mpr1",
+      "name": "mpr1",
+      "x": 0,
+      "y": 790,
+      "w": 294,
+      "d": 166,
+      "type": "controller",
+      "arm": 1,
+      "level": 0
+    },
+    {
+      "id": "n4740ae6347b0",
+      "ref": "host",
+      "name": "Synthetic CORE",
+      "x": 0,
+      "y": 395,
+      "w": 294,
+      "d": 166,
+      "type": "host",
+      "arm": -1,
+      "level": 0
+    },
+    {
+      "id": "n1a05d1712147",
+      "ref": "expander:controller:mpr0:5000c50000000e01",
+      "name": "5000c50000000e01",
+      "sas": "1",
+      "x": 576,
+      "y": 0,
+      "w": 386,
+      "d": 166,
+      "type": "expander",
+      "arm": 0,
+      "level": 1
+    },
+    {
+      "id": "n5786192f32ec",
+      "ref": "expander:controller:mpr1:5000c50000000e11",
+      "name": "5000c50000000e11",
+      "sas": "1",
+      "x": 576,
+      "y": 790,
+      "w": 386,
+      "d": 166,
+      "type": "expander",
+      "arm": 1,
+      "level": 1
+    },
+    {
+      "id": "n5d4ab9ef9597",
+      "ref": "enclosure:5000c50000000f01",
+      "name": "enclosure:5000c50000000f01",
+      "x": 576,
+      "y": 367,
+      "w": 386,
+      "d": 222,
+      "type": "shelf",
+      "arm": -1,
+      "level": 1,
+      "bays": [
+        {
+          "id": "bay:0",
+          "slot": 0,
+          "states": [
+            "active",
+            "passive"
+          ]
+        },
+        {
+          "id": "bay:1",
+          "slot": 1,
+          "states": [
+            "active",
+            "passive"
+          ]
+        },
+        {
+          "id": "bay:2",
+          "slot": 2,
+          "states": [
+            "active",
+            "fail"
+          ]
+        },
+        {
+          "id": "bay:3",
+          "slot": 3,
+          "states": [
+            "active",
+            "passive"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nb6566560f9cf",
+      "ref": "expander:controller:mpr0:5000c50000000e02",
+      "name": "5000c50000000e02",
+      "sas": "2",
+      "x": 1244,
+      "y": 0,
+      "w": 386,
+      "d": 166,
+      "type": "expander",
+      "arm": 0,
+      "level": 2
+    },
+    {
+      "id": "n387229bee8b1",
+      "ref": "expander:controller:mpr1:5000c50000000e12",
+      "name": "5000c50000000e12",
+      "sas": "2",
+      "x": 1244,
+      "y": 790,
+      "w": 386,
+      "d": 166,
+      "type": "expander",
+      "arm": 1,
+      "level": 2
+    },
+    {
+      "id": "n808cd85f0eb8",
+      "ref": "enclosure:5000c50000000f02",
+      "name": "enclosure:5000c50000000f02",
+      "x": 1244,
+      "y": 367,
+      "w": 386,
+      "d": 222,
+      "type": "shelf",
+      "arm": -1,
+      "level": 2,
+      "bays": [
+        {
+          "id": "bay:4",
+          "slot": 4,
+          "states": [
+            "active",
+            "passive"
+          ]
+        },
+        {
+          "id": "bay:5",
+          "slot": 5,
+          "states": [
+            "active",
+            "missing"
+          ]
+        },
+        {
+          "id": "bay:6",
+          "slot": 6,
+          "states": [
+            "active",
+            "passive"
+          ]
+        },
+        {
+          "id": "bay:7",
+          "slot": 7,
+          "states": [
+            "active",
+            "passive"
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "a": "n4740ae6347b0",
+      "b": "n6dee817c4ed4",
+      "from": "back",
+      "to": "front",
+      "type": "bus",
+      "arm": 0,
+      "ref": "host-controller:host->controller:mpr0",
+      "lanes": null,
+      "shared": false
+    },
+    {
+      "a": "n4740ae6347b0",
+      "b": "nb4b7dfd5d5a4",
+      "from": "front",
+      "to": "back",
+      "type": "bus",
+      "arm": 1,
+      "ref": "host-controller:host->controller:mpr1",
+      "lanes": null,
+      "shared": false
+    },
+    {
+      "a": "n6dee817c4ed4",
+      "b": "n1a05d1712147",
+      "from": "right",
+      "to": "left",
+      "type": "hop",
+      "arm": 0,
+      "ref": "controller-expander:controller:mpr0->expander:controller:mpr0:5000c50000000e01",
+      "lanes": {
+        "n": 4,
+        "s": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "t": [
+          32,
+          33,
+          34,
+          35
+        ],
+        "rate": 12,
+        "pairs": [
+          [
+            0,
+            32
+          ],
+          [
+            1,
+            33
+          ],
+          [
+            2,
+            34
+          ],
+          [
+            3,
+            35
+          ]
+        ],
+        "basis": "reciprocal_reported_phy_rows"
+      },
+      "shared": false,
+      "paths": [
+        {
+          "bay": "bay:0",
+          "slot": 0,
+          "shelf": "enclosure:5000c50000000f01",
+          "local": "0",
+          "controller": "controller:mpr0",
+          "arm": 0,
+          "exp": "expander:controller:mpr0:5000c50000000e01",
+          "state": "active",
+          "hops": [
+            "controller-expander:controller:mpr0->expander:controller:mpr0:5000c50000000e01"
+          ]
+        },
+        {
+          "bay": "bay:1",
+          "slot": 1,
+          "shelf": "enclosure:5000c50000000f01",
+          "local": "1",
+          "controller": "controller:mpr0",
+          "arm": 0,
+          "exp": "expander:controller:mpr0:5000c50000000e01",
+          "state": "active",
+          "hops": [
+            "controller-expander:controller:mpr0->expander:controller:mpr0:5000c50000000e01"
+          ]
+        },
+        {
+          "bay": "bay:2",
+          "slot": 2,
+          "shelf": "enclosure:5000c50000000f01",
+          "local": "2",
+          "controller": "controller:mpr0",
+          "arm": 0,
+          "exp": "expander:controller:mpr0:5000c50000000e01",
+          "state": "active",
+          "hops": [
+            "controller-expander:controller:mpr0->expander:controller:mpr0:5000c50000000e01"
+          ]
+        },
+        {
+          "bay": "bay:3",
+          "slot": 3,
+          "shelf": "enclosure:5000c50000000f01",
+          "local": "3",
+          "controller": "controller:mpr0",
+          "arm": 0,
+          "exp": "expander:controller:mpr0:5000c50000000e01",
+          "state": "active",
+          "hops": [
+            "controller-expander:controller:mpr0->expander:controller:mpr0:5000c50000000e01"
+          ]
+        },
+        {
+          "bay": "bay:4",
+          "slot": 4,
+          "shelf": "enclosure:5000c50000000f02",
+          "local": "0",
+          "controller": "controller:mpr0",
+          "arm": 0,
+          "exp": "expander:controller:mpr0:5000c50000000e02",
+          "state": "active",
+          "hops": [
+            "controller-expander:controller:mpr0->expander:controller:mpr0:5000c50000000e01",
+            "expander-expander:expander:controller:mpr0:5000c50000000e01->expander:controller:mpr0:5000c50000000e02"
+          ]
+        },
+        {
+          "bay": "bay:5",
+          "slot": 5,
+          "shelf": "enclosure:5000c50000000f02",
+          "local": "1",
+          "controller": "controller:mpr0",
+          "arm": 0,
+          "exp": "expander:controller:mpr0:5000c50000000e02",
+          "state": "active",
+          "hops": [
+            "controller-expander:controller:mpr0->expander:controller:mpr0:5000c50000000e01",
+            "expander-expander:expander:controller:mpr0:5000c50000000e01->expander:controller:mpr0:5000c50000000e02"
+          ]
+        },
+        {
+          "bay": "bay:6",
+          "slot": 6,
+          "shelf": "enclosure:5000c50000000f02",
+          "local": "2",
+          "controller": "controller:mpr0",
+          "arm": 0,
+          "exp": "expander:controller:mpr0:5000c50000000e02",
+          "state": "active",
+          "hops": [
+            "controller-expander:controller:mpr0->expander:controller:mpr0:5000c50000000e01",
+            "expander-expander:expander:controller:mpr0:5000c50000000e01->expander:controller:mpr0:5000c50000000e02"
+          ]
+        },
+        {
+          "bay": "bay:7",
+          "slot": 7,
+          "shelf": "enclosure:5000c50000000f02",
+          "local": "3",
+          "controller": "controller:mpr0",
+          "arm": 0,
+          "exp": "expander:controller:mpr0:5000c50000000e02",
+          "state": "active",
+          "hops": [
+            "controller-expander:controller:mpr0->expander:controller:mpr0:5000c50000000e01",
+            "expander-expander:expander:controller:mpr0:5000c50000000e01->expander:controller:mpr0:5000c50000000e02"
+          ]
+        }
+      ],
+      "counts": {
+        "active": 8
+      }
+    },
+    {
+      "a": "nb4b7dfd5d5a4",
+      "b": "n5786192f32ec",
+      "from": "right",
+      "to": "left",
+      "type": "hop",
+      "arm": 1,
+      "ref": "controller-expander:controller:mpr1->expander:controller:mpr1:5000c50000000e11",
+      "lanes": {
+        "n": 4,
+        "s": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "t": [
+          32,
+          33,
+          34,
+          35
+        ],
+        "rate": 12,
+        "pairs": [
+          [
+            0,
+            32
+          ],
+          [
+            1,
+            33
+          ],
+          [
+            2,
+            34
+          ],
+          [
+            3,
+            35
+          ]
+        ],
+        "basis": "reciprocal_reported_phy_rows"
+      },
+      "shared": true,
+      "paths": [
+        {
+          "bay": "bay:0",
+          "slot": 0,
+          "shelf": "enclosure:5000c50000000f01",
+          "local": "0",
+          "controller": "controller:mpr1",
+          "arm": 1,
+          "exp": "expander:controller:mpr1:5000c50000000e11",
+          "state": "passive",
+          "hops": [
+            "controller-expander:controller:mpr1->expander:controller:mpr1:5000c50000000e11"
+          ]
+        },
+        {
+          "bay": "bay:1",
+          "slot": 1,
+          "shelf": "enclosure:5000c50000000f01",
+          "local": "1",
+          "controller": "controller:mpr1",
+          "arm": 1,
+          "exp": "expander:controller:mpr1:5000c50000000e11",
+          "state": "passive",
+          "hops": [
+            "controller-expander:controller:mpr1->expander:controller:mpr1:5000c50000000e11"
+          ]
+        },
+        {
+          "bay": "bay:2",
+          "slot": 2,
+          "shelf": "enclosure:5000c50000000f01",
+          "local": "2",
+          "controller": "controller:mpr1",
+          "arm": 1,
+          "exp": "expander:controller:mpr1:5000c50000000e11",
+          "state": "fail",
+          "hops": [
+            "controller-expander:controller:mpr1->expander:controller:mpr1:5000c50000000e11"
+          ]
+        },
+        {
+          "bay": "bay:3",
+          "slot": 3,
+          "shelf": "enclosure:5000c50000000f01",
+          "local": "3",
+          "controller": "controller:mpr1",
+          "arm": 1,
+          "exp": "expander:controller:mpr1:5000c50000000e11",
+          "state": "passive",
+          "hops": [
+            "controller-expander:controller:mpr1->expander:controller:mpr1:5000c50000000e11"
+          ]
+        },
+        {
+          "bay": "bay:4",
+          "slot": 4,
+          "shelf": "enclosure:5000c50000000f02",
+          "local": "0",
+          "controller": "controller:mpr1",
+          "arm": 1,
+          "exp": "expander:controller:mpr1:5000c50000000e12",
+          "state": "passive",
+          "hops": [
+            "controller-expander:controller:mpr1->expander:controller:mpr1:5000c50000000e11",
+            "expander-expander:expander:controller:mpr1:5000c50000000e11->expander:controller:mpr1:5000c50000000e12"
+          ]
+        },
+        {
+          "bay": "bay:5",
+          "slot": 5,
+          "shelf": "enclosure:5000c50000000f02",
+          "local": "1",
+          "controller": "controller:mpr1",
+          "arm": 1,
+          "exp": "expander:controller:mpr1:5000c50000000e12",
+          "state": "missing",
+          "hops": [
+            "controller-expander:controller:mpr1->expander:controller:mpr1:5000c50000000e11",
+            "expander-expander:expander:controller:mpr1:5000c50000000e11->expander:controller:mpr1:5000c50000000e12"
+          ]
+        },
+        {
+          "bay": "bay:6",
+          "slot": 6,
+          "shelf": "enclosure:5000c50000000f02",
+          "local": "2",
+          "controller": "controller:mpr1",
+          "arm": 1,
+          "exp": "expander:controller:mpr1:5000c50000000e12",
+          "state": "passive",
+          "hops": [
+            "controller-expander:controller:mpr1->expander:controller:mpr1:5000c50000000e11",
+            "expander-expander:expander:controller:mpr1:5000c50000000e11->expander:controller:mpr1:5000c50000000e12"
+          ]
+        },
+        {
+          "bay": "bay:7",
+          "slot": 7,
+          "shelf": "enclosure:5000c50000000f02",
+          "local": "3",
+          "controller": "controller:mpr1",
+          "arm": 1,
+          "exp": "expander:controller:mpr1:5000c50000000e12",
+          "state": "passive",
+          "hops": [
+            "controller-expander:controller:mpr1->expander:controller:mpr1:5000c50000000e11",
+            "expander-expander:expander:controller:mpr1:5000c50000000e11->expander:controller:mpr1:5000c50000000e12"
+          ]
+        }
+      ],
+      "counts": {
+        "passive": 6,
+        "fail": 1,
+        "missing": 1
+      }
+    },
+    {
+      "a": "n1a05d1712147",
+      "b": "n5d4ab9ef9597",
+      "from": "front",
+      "to": "back",
+      "type": "member",
+      "arm": 0,
+      "ref": null,
+      "lanes": null,
+      "shared": false
+    },
+    {
+      "a": "n5786192f32ec",
+      "b": "n5d4ab9ef9597",
+      "from": "back",
+      "to": "front",
+      "type": "member",
+      "arm": 1,
+      "ref": null,
+      "lanes": null,
+      "shared": false
+    },
+    {
+      "a": "n1a05d1712147",
+      "b": "nb6566560f9cf",
+      "from": "right",
+      "to": "left",
+      "type": "hop",
+      "arm": 0,
+      "ref": "expander-expander:expander:controller:mpr0:5000c50000000e01->expander:controller:mpr0:5000c50000000e02",
+      "lanes": {
+        "n": 4,
+        "s": [
+          28,
+          29,
+          30,
+          31
+        ],
+        "t": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "rate": 12,
+        "pairs": [
+          [
+            28,
+            0
+          ],
+          [
+            29,
+            1
+          ],
+          [
+            30,
+            2
+          ],
+          [
+            31,
+            3
+          ]
+        ],
+        "basis": "reciprocal_reported_phy_rows"
+      },
+      "shared": false,
+      "paths": [
+        {
+          "bay": "bay:4",
+          "slot": 4,
+          "shelf": "enclosure:5000c50000000f02",
+          "local": "0",
+          "controller": "controller:mpr0",
+          "arm": 0,
+          "exp": "expander:controller:mpr0:5000c50000000e02",
+          "state": "active",
+          "hops": [
+            "controller-expander:controller:mpr0->expander:controller:mpr0:5000c50000000e01",
+            "expander-expander:expander:controller:mpr0:5000c50000000e01->expander:controller:mpr0:5000c50000000e02"
+          ]
+        },
+        {
+          "bay": "bay:5",
+          "slot": 5,
+          "shelf": "enclosure:5000c50000000f02",
+          "local": "1",
+          "controller": "controller:mpr0",
+          "arm": 0,
+          "exp": "expander:controller:mpr0:5000c50000000e02",
+          "state": "active",
+          "hops": [
+            "controller-expander:controller:mpr0->expander:controller:mpr0:5000c50000000e01",
+            "expander-expander:expander:controller:mpr0:5000c50000000e01->expander:controller:mpr0:5000c50000000e02"
+          ]
+        },
+        {
+          "bay": "bay:6",
+          "slot": 6,
+          "shelf": "enclosure:5000c50000000f02",
+          "local": "2",
+          "controller": "controller:mpr0",
+          "arm": 0,
+          "exp": "expander:controller:mpr0:5000c50000000e02",
+          "state": "active",
+          "hops": [
+            "controller-expander:controller:mpr0->expander:controller:mpr0:5000c50000000e01",
+            "expander-expander:expander:controller:mpr0:5000c50000000e01->expander:controller:mpr0:5000c50000000e02"
+          ]
+        },
+        {
+          "bay": "bay:7",
+          "slot": 7,
+          "shelf": "enclosure:5000c50000000f02",
+          "local": "3",
+          "controller": "controller:mpr0",
+          "arm": 0,
+          "exp": "expander:controller:mpr0:5000c50000000e02",
+          "state": "active",
+          "hops": [
+            "controller-expander:controller:mpr0->expander:controller:mpr0:5000c50000000e01",
+            "expander-expander:expander:controller:mpr0:5000c50000000e01->expander:controller:mpr0:5000c50000000e02"
+          ]
+        }
+      ],
+      "counts": {
+        "active": 4
+      }
+    },
+    {
+      "a": "n5786192f32ec",
+      "b": "n387229bee8b1",
+      "from": "right",
+      "to": "left",
+      "type": "hop",
+      "arm": 1,
+      "ref": "expander-expander:expander:controller:mpr1:5000c50000000e11->expander:controller:mpr1:5000c50000000e12",
+      "lanes": {
+        "n": 4,
+        "s": [
+          28,
+          29,
+          30,
+          31
+        ],
+        "t": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "rate": 12,
+        "pairs": [
+          [
+            28,
+            0
+          ],
+          [
+            29,
+            1
+          ],
+          [
+            30,
+            2
+          ],
+          [
+            31,
+            3
+          ]
+        ],
+        "basis": "reciprocal_reported_phy_rows"
+      },
+      "shared": false,
+      "paths": [
+        {
+          "bay": "bay:4",
+          "slot": 4,
+          "shelf": "enclosure:5000c50000000f02",
+          "local": "0",
+          "controller": "controller:mpr1",
+          "arm": 1,
+          "exp": "expander:controller:mpr1:5000c50000000e12",
+          "state": "passive",
+          "hops": [
+            "controller-expander:controller:mpr1->expander:controller:mpr1:5000c50000000e11",
+            "expander-expander:expander:controller:mpr1:5000c50000000e11->expander:controller:mpr1:5000c50000000e12"
+          ]
+        },
+        {
+          "bay": "bay:5",
+          "slot": 5,
+          "shelf": "enclosure:5000c50000000f02",
+          "local": "1",
+          "controller": "controller:mpr1",
+          "arm": 1,
+          "exp": "expander:controller:mpr1:5000c50000000e12",
+          "state": "missing",
+          "hops": [
+            "controller-expander:controller:mpr1->expander:controller:mpr1:5000c50000000e11",
+            "expander-expander:expander:controller:mpr1:5000c50000000e11->expander:controller:mpr1:5000c50000000e12"
+          ]
+        },
+        {
+          "bay": "bay:6",
+          "slot": 6,
+          "shelf": "enclosure:5000c50000000f02",
+          "local": "2",
+          "controller": "controller:mpr1",
+          "arm": 1,
+          "exp": "expander:controller:mpr1:5000c50000000e12",
+          "state": "passive",
+          "hops": [
+            "controller-expander:controller:mpr1->expander:controller:mpr1:5000c50000000e11",
+            "expander-expander:expander:controller:mpr1:5000c50000000e11->expander:controller:mpr1:5000c50000000e12"
+          ]
+        },
+        {
+          "bay": "bay:7",
+          "slot": 7,
+          "shelf": "enclosure:5000c50000000f02",
+          "local": "3",
+          "controller": "controller:mpr1",
+          "arm": 1,
+          "exp": "expander:controller:mpr1:5000c50000000e12",
+          "state": "passive",
+          "hops": [
+            "controller-expander:controller:mpr1->expander:controller:mpr1:5000c50000000e11",
+            "expander-expander:expander:controller:mpr1:5000c50000000e11->expander:controller:mpr1:5000c50000000e12"
+          ]
+        }
+      ],
+      "counts": {
+        "passive": 3,
+        "missing": 1
+      }
+    },
+    {
+      "a": "nb6566560f9cf",
+      "b": "n808cd85f0eb8",
+      "from": "front",
+      "to": "back",
+      "type": "member",
+      "arm": 0,
+      "ref": null,
+      "lanes": null,
+      "shared": false
+    },
+    {
+      "a": "n387229bee8b1",
+      "b": "n808cd85f0eb8",
+      "from": "back",
+      "to": "front",
+      "type": "member",
+      "arm": 1,
+      "ref": null,
+      "lanes": null,
+      "shared": false
+    }
+  ],
+  "colors": [
+    "#1853d6",
+    "#008473",
+    "#884dcc",
+    "#a85405"
+  ],
+  "paths": [
+    {
+      "bay": "bay:0",
+      "slot": 0,
+      "shelf": "enclosure:5000c50000000f01",
+      "local": "0",
+      "controller": "controller:mpr0",
+      "arm": 0,
+      "exp": "expander:controller:mpr0:5000c50000000e01",
+      "state": "active",
+      "hops": [
+        "controller-expander:controller:mpr0->expander:controller:mpr0:5000c50000000e01"
+      ]
+    },
+    {
+      "bay": "bay:0",
+      "slot": 0,
+      "shelf": "enclosure:5000c50000000f01",
+      "local": "0",
+      "controller": "controller:mpr1",
+      "arm": 1,
+      "exp": "expander:controller:mpr1:5000c50000000e11",
+      "state": "passive",
+      "hops": [
+        "controller-expander:controller:mpr1->expander:controller:mpr1:5000c50000000e11"
+      ]
+    },
+    {
+      "bay": "bay:1",
+      "slot": 1,
+      "shelf": "enclosure:5000c50000000f01",
+      "local": "1",
+      "controller": "controller:mpr0",
+      "arm": 0,
+      "exp": "expander:controller:mpr0:5000c50000000e01",
+      "state": "active",
+      "hops": [
+        "controller-expander:controller:mpr0->expander:controller:mpr0:5000c50000000e01"
+      ]
+    },
+    {
+      "bay": "bay:1",
+      "slot": 1,
+      "shelf": "enclosure:5000c50000000f01",
+      "local": "1",
+      "controller": "controller:mpr1",
+      "arm": 1,
+      "exp": "expander:controller:mpr1:5000c50000000e11",
+      "state": "passive",
+      "hops": [
+        "controller-expander:controller:mpr1->expander:controller:mpr1:5000c50000000e11"
+      ]
+    },
+    {
+      "bay": "bay:2",
+      "slot": 2,
+      "shelf": "enclosure:5000c50000000f01",
+      "local": "2",
+      "controller": "controller:mpr0",
+      "arm": 0,
+      "exp": "expander:controller:mpr0:5000c50000000e01",
+      "state": "active",
+      "hops": [
+        "controller-expander:controller:mpr0->expander:controller:mpr0:5000c50000000e01"
+      ]
+    },
+    {
+      "bay": "bay:2",
+      "slot": 2,
+      "shelf": "enclosure:5000c50000000f01",
+      "local": "2",
+      "controller": "controller:mpr1",
+      "arm": 1,
+      "exp": "expander:controller:mpr1:5000c50000000e11",
+      "state": "fail",
+      "hops": [
+        "controller-expander:controller:mpr1->expander:controller:mpr1:5000c50000000e11"
+      ]
+    },
+    {
+      "bay": "bay:3",
+      "slot": 3,
+      "shelf": "enclosure:5000c50000000f01",
+      "local": "3",
+      "controller": "controller:mpr0",
+      "arm": 0,
+      "exp": "expander:controller:mpr0:5000c50000000e01",
+      "state": "active",
+      "hops": [
+        "controller-expander:controller:mpr0->expander:controller:mpr0:5000c50000000e01"
+      ]
+    },
+    {
+      "bay": "bay:3",
+      "slot": 3,
+      "shelf": "enclosure:5000c50000000f01",
+      "local": "3",
+      "controller": "controller:mpr1",
+      "arm": 1,
+      "exp": "expander:controller:mpr1:5000c50000000e11",
+      "state": "passive",
+      "hops": [
+        "controller-expander:controller:mpr1->expander:controller:mpr1:5000c50000000e11"
+      ]
+    },
+    {
+      "bay": "bay:4",
+      "slot": 4,
+      "shelf": "enclosure:5000c50000000f02",
+      "local": "0",
+      "controller": "controller:mpr0",
+      "arm": 0,
+      "exp": "expander:controller:mpr0:5000c50000000e02",
+      "state": "active",
+      "hops": [
+        "controller-expander:controller:mpr0->expander:controller:mpr0:5000c50000000e01",
+        "expander-expander:expander:controller:mpr0:5000c50000000e01->expander:controller:mpr0:5000c50000000e02"
+      ]
+    },
+    {
+      "bay": "bay:4",
+      "slot": 4,
+      "shelf": "enclosure:5000c50000000f02",
+      "local": "0",
+      "controller": "controller:mpr1",
+      "arm": 1,
+      "exp": "expander:controller:mpr1:5000c50000000e12",
+      "state": "passive",
+      "hops": [
+        "controller-expander:controller:mpr1->expander:controller:mpr1:5000c50000000e11",
+        "expander-expander:expander:controller:mpr1:5000c50000000e11->expander:controller:mpr1:5000c50000000e12"
+      ]
+    },
+    {
+      "bay": "bay:5",
+      "slot": 5,
+      "shelf": "enclosure:5000c50000000f02",
+      "local": "1",
+      "controller": "controller:mpr0",
+      "arm": 0,
+      "exp": "expander:controller:mpr0:5000c50000000e02",
+      "state": "active",
+      "hops": [
+        "controller-expander:controller:mpr0->expander:controller:mpr0:5000c50000000e01",
+        "expander-expander:expander:controller:mpr0:5000c50000000e01->expander:controller:mpr0:5000c50000000e02"
+      ]
+    },
+    {
+      "bay": "bay:5",
+      "slot": 5,
+      "shelf": "enclosure:5000c50000000f02",
+      "local": "1",
+      "controller": "controller:mpr1",
+      "arm": 1,
+      "exp": "expander:controller:mpr1:5000c50000000e12",
+      "state": "missing",
+      "hops": [
+        "controller-expander:controller:mpr1->expander:controller:mpr1:5000c50000000e11",
+        "expander-expander:expander:controller:mpr1:5000c50000000e11->expander:controller:mpr1:5000c50000000e12"
+      ]
+    },
+    {
+      "bay": "bay:6",
+      "slot": 6,
+      "shelf": "enclosure:5000c50000000f02",
+      "local": "2",
+      "controller": "controller:mpr0",
+      "arm": 0,
+      "exp": "expander:controller:mpr0:5000c50000000e02",
+      "state": "active",
+      "hops": [
+        "controller-expander:controller:mpr0->expander:controller:mpr0:5000c50000000e01",
+        "expander-expander:expander:controller:mpr0:5000c50000000e01->expander:controller:mpr0:5000c50000000e02"
+      ]
+    },
+    {
+      "bay": "bay:6",
+      "slot": 6,
+      "shelf": "enclosure:5000c50000000f02",
+      "local": "2",
+      "controller": "controller:mpr1",
+      "arm": 1,
+      "exp": "expander:controller:mpr1:5000c50000000e12",
+      "state": "passive",
+      "hops": [
+        "controller-expander:controller:mpr1->expander:controller:mpr1:5000c50000000e11",
+        "expander-expander:expander:controller:mpr1:5000c50000000e11->expander:controller:mpr1:5000c50000000e12"
+      ]
+    },
+    {
+      "bay": "bay:7",
+      "slot": 7,
+      "shelf": "enclosure:5000c50000000f02",
+      "local": "3",
+      "controller": "controller:mpr0",
+      "arm": 0,
+      "exp": "expander:controller:mpr0:5000c50000000e02",
+      "state": "active",
+      "hops": [
+        "controller-expander:controller:mpr0->expander:controller:mpr0:5000c50000000e01",
+        "expander-expander:expander:controller:mpr0:5000c50000000e01->expander:controller:mpr0:5000c50000000e02"
+      ]
+    },
+    {
+      "bay": "bay:7",
+      "slot": 7,
+      "shelf": "enclosure:5000c50000000f02",
+      "local": "3",
+      "controller": "controller:mpr1",
+      "arm": 1,
+      "exp": "expander:controller:mpr1:5000c50000000e12",
+      "state": "passive",
+      "hops": [
+        "controller-expander:controller:mpr1->expander:controller:mpr1:5000c50000000e11",
+        "expander-expander:expander:controller:mpr1:5000c50000000e11->expander:controller:mpr1:5000c50000000e12"
+      ]
+    }
+  ],
+  "bad": [
+    {
+      "bay": "bay:2",
+      "slot": 2,
+      "shelf": "enclosure:5000c50000000f01",
+      "local": "2",
+      "controller": "controller:mpr1",
+      "arm": 1,
+      "exp": "expander:controller:mpr1:5000c50000000e11",
+      "state": "fail",
+      "hops": [
+        "controller-expander:controller:mpr1->expander:controller:mpr1:5000c50000000e11"
+      ]
+    },
+    {
+      "bay": "bay:5",
+      "slot": 5,
+      "shelf": "enclosure:5000c50000000f02",
+      "local": "1",
+      "controller": "controller:mpr1",
+      "arm": 1,
+      "exp": "expander:controller:mpr1:5000c50000000e12",
+      "state": "missing",
+      "hops": [
+        "controller-expander:controller:mpr1->expander:controller:mpr1:5000c50000000e11",
+        "expander-expander:expander:controller:mpr1:5000c50000000e11->expander:controller:mpr1:5000c50000000e12"
+      ]
+    }
+  ],
+  "common": [
+    "controller-expander:controller:mpr1->expander:controller:mpr1:5000c50000000e11"
+  ],
+  "core": true,
+  "gaps": [],
+  "platform": "core",
+  "cache": [
+    "miss",
+    "miss"
+  ],
+  "warnings": 0
+}

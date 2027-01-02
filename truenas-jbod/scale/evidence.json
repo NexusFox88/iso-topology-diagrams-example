@@ -1,0 +1,147 @@
+{
+  "renderer": "v0.36.0",
+  "devices": [
+    {
+      "id": "n28fc21a92d7a",
+      "ref": "expander:controller:host4:expander-4:2",
+      "name": "EXP-24",
+      "sas": 3,
+      "x": 2115,
+      "y": 0,
+      "w": 390,
+      "d": 166,
+      "type": "expander",
+      "arm": 0,
+      "level": 3
+    },
+    {
+      "id": "n466866edf300",
+      "ref": "expander:controller:host4:expander-4:1",
+      "name": "EXP-24",
+      "sas": 2,
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "d": 166,
+      "type": "expander",
+      "arm": 0,
+      "level": 2
+    },
+    {
+      "id": "n28ab8412fad4",
+      "ref": "expander:controller:host4:expander-4:0",
+      "name": "EXP-36",
+      "sas": 1,
+      "x": 705,
+      "y": 0,
+      "w": 390,
+      "d": 166,
+      "type": "expander",
+      "arm": 0,
+      "level": 1
+    },
+    {
+      "id": "n28eee1b80703",
+      "ref": "controller:host4",
+      "name": "host4",
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "d": 166,
+      "type": "controller",
+      "arm": 0,
+      "level": 0
+    }
+  ],
+  "edges": [
+    {
+      "a": "n466866edf300",
+      "b": "n28fc21a92d7a",
+      "from": "right",
+      "to": "left",
+      "type": "hop",
+      "arm": 0,
+      "ref": "expander-expander:expander:controller:host4:expander-4:1->expander:controller:host4:expander-4:2",
+      "lanes": {
+        "n": 4,
+        "s": [
+          20,
+          21,
+          22,
+          23
+        ],
+        "t": [],
+        "rate": 12,
+        "pairs": [],
+        "basis": "sysfs_parent_port_membership"
+      },
+      "shared": false,
+      "paths": []
+    },
+    {
+      "a": "n28ab8412fad4",
+      "b": "n466866edf300",
+      "from": "right",
+      "to": "left",
+      "type": "hop",
+      "arm": 0,
+      "ref": "expander-expander:expander:controller:host4:expander-4:0->expander:controller:host4:expander-4:1",
+      "lanes": {
+        "n": 4,
+        "s": [
+          28,
+          29,
+          30,
+          31
+        ],
+        "t": [],
+        "rate": 12,
+        "pairs": [],
+        "basis": "sysfs_parent_port_membership"
+      },
+      "shared": false,
+      "paths": []
+    },
+    {
+      "a": "n28eee1b80703",
+      "b": "n28ab8412fad4",
+      "from": "right",
+      "to": "left",
+      "type": "hop",
+      "arm": 0,
+      "ref": "controller-expander:controller:host4->expander:controller:host4:expander-4:0",
+      "lanes": {
+        "n": 4,
+        "s": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "t": [],
+        "rate": 12,
+        "pairs": [],
+        "basis": "sysfs_parent_port_membership"
+      },
+      "shared": false,
+      "paths": []
+    }
+  ],
+  "colors": [
+    "#1853d6",
+    "#008473",
+    "#884dcc",
+    "#a85405"
+  ],
+  "paths": [],
+  "bad": [],
+  "common": [],
+  "core": false,
+  "gaps": [],
+  "platform": "scale",
+  "cache": [
+    "miss",
+    "miss"
+  ],
+  "warnings": 1
+}
