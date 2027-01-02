@@ -1,0 +1,10 @@
+flowchart LR
+  load["Load order"]
+  guard["Validate"]
+  fork["Parallel work"]
+  credit["Credit lines"]
+  close["Cancel order"]
+  load --> guard
+  guard --> fork
+  fork --> credit
+  credit --> close

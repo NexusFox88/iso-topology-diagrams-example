@@ -1,0 +1,402 @@
+{
+  "layers": [],
+  "tour": [],
+  "version": "1.0.0",
+  "project": {
+    "name": "Medusa",
+    "languages": [
+      "TypeScript"
+    ],
+    "frameworks": [
+      "Medusa"
+    ],
+    "description": "Order cancellation",
+    "gitCommitHash": "15f04e74b17149bd7dd6eaaa5918def52d85d74b",
+    "analyzedAt": "2027-01-02T09:16:40.766Z"
+  },
+  "nodes": [
+    {
+      "id": "domain:orders",
+      "type": "domain",
+      "name": "Orders",
+      "summary": "Cancel orders and reconcile payments.",
+      "tags": [
+        "commerce"
+      ],
+      "complexity": "complex",
+      "domainMeta": {
+        "entities": [
+          "Order",
+          "Payment"
+        ],
+        "businessRules": [],
+        "crossDomainInteractions": []
+      }
+    },
+    {
+      "id": "flow:order",
+      "type": "flow",
+      "name": "Cancel order",
+      "summary": "Load order, Validate, Parallel work, Credit lines, Cancel order",
+      "tags": [
+        "orders"
+      ],
+      "complexity": "moderate",
+      "domainMeta": {
+        "entryPoint": "packages/core/core-flows/src/order/workflows/cancel-order.ts",
+        "entryType": "manual"
+      }
+    },
+    {
+      "id": "step:order:load",
+      "type": "step",
+      "name": "Load order",
+      "summary": "Retrieve the order with its items, fulfillments, captures and refunds.",
+      "tags": [],
+      "complexity": "simple",
+      "lineRange": [
+        137,
+        155
+      ],
+      "filePath": "packages/core/core-flows/src/order/workflows/cancel-order.ts"
+    },
+    {
+      "id": "step:order:guard",
+      "type": "step",
+      "name": "Validate",
+      "summary": "Reject a canceled or completed order, or one with an outstanding fulfillment.",
+      "tags": [],
+      "complexity": "simple",
+      "lineRange": [
+        79,
+        104
+      ],
+      "filePath": "packages/core/core-flows/src/order/workflows/cancel-order.ts"
+    },
+    {
+      "id": "step:order:fork",
+      "type": "step",
+      "name": "Parallel work",
+      "summary": "Four operations start together. The cancellation event runs here, before the final status write.",
+      "tags": [],
+      "complexity": "simple",
+      "lineRange": [
+        182,
+        192
+      ],
+      "filePath": "packages/core/core-flows/src/order/workflows/cancel-order.ts"
+    },
+    {
+      "id": "step:order:credit",
+      "type": "step",
+      "name": "Credit lines",
+      "summary": "Reconcile refunded amounts and create the order credit lines.",
+      "tags": [],
+      "complexity": "simple",
+      "lineRange": [
+        209,
+        257
+      ],
+      "filePath": "packages/core/core-flows/src/order/workflows/cancel-order.ts"
+    },
+    {
+      "id": "step:order:close",
+      "type": "step",
+      "name": "Cancel order",
+      "summary": "Update payment collections if present, then mark the order canceled.",
+      "tags": [],
+      "complexity": "simple",
+      "lineRange": [
+        259,
+        272
+      ],
+      "filePath": "packages/core/core-flows/src/order/workflows/cancel-order.ts"
+    },
+    {
+      "id": "flow:parallel",
+      "type": "flow",
+      "name": "Parallel work",
+      "summary": "In parallel, Refund, Release stock, Void payment, Emit event",
+      "tags": [
+        "orders"
+      ],
+      "complexity": "moderate",
+      "domainMeta": {
+        "entryPoint": "packages/core/core-flows/src/order/workflows/cancel-order.ts",
+        "entryType": "manual"
+      }
+    },
+    {
+      "id": "step:parallel:batch",
+      "type": "step",
+      "name": "In parallel",
+      "summary": "These operations share one parallelize call. They are peers, with no ordering between them.",
+      "tags": [],
+      "complexity": "simple",
+      "lineRange": [
+        182,
+        192
+      ],
+      "filePath": "packages/core/core-flows/src/order/workflows/cancel-order.ts"
+    },
+    {
+      "id": "step:parallel:refund",
+      "type": "step",
+      "name": "Refund",
+      "summary": "Refund captured payments only if a positive balance remains.",
+      "tags": [],
+      "complexity": "simple",
+      "lineRange": [
+        183,
+        185
+      ],
+      "filePath": "packages/core/core-flows/src/order/workflows/cancel-order.ts"
+    },
+    {
+      "id": "step:parallel:release",
+      "type": "step",
+      "name": "Release stock",
+      "summary": "Drop reservations for the order items. Their deletion events follow the parallel block.",
+      "tags": [],
+      "complexity": "simple",
+      "lineRange": [
+        186,
+        186
+      ],
+      "filePath": "packages/core/core-flows/src/order/workflows/cancel-order.ts"
+    },
+    {
+      "id": "step:parallel:void",
+      "type": "step",
+      "name": "Void payment",
+      "summary": "Cancel only uncaptured payments. The earlier filter excludes payments with captures.",
+      "tags": [],
+      "complexity": "simple",
+      "lineRange": [
+        187,
+        187
+      ],
+      "filePath": "packages/core/core-flows/src/order/workflows/cancel-order.ts"
+    },
+    {
+      "id": "step:parallel:emit",
+      "type": "step",
+      "name": "Emit event",
+      "summary": "Publish the order cancellation event here. The final cancelOrdersStep is still ahead.",
+      "tags": [],
+      "complexity": "simple",
+      "lineRange": [
+        188,
+        191
+      ],
+      "filePath": "packages/core/core-flows/src/order/workflows/cancel-order.ts"
+    },
+    {
+      "id": "flow:refund",
+      "type": "flow",
+      "name": "Refund captured payments",
+      "summary": "Captures, Net balance, Total > 0 ?, Issue refund, Return [ ]",
+      "tags": [
+        "orders"
+      ],
+      "complexity": "moderate",
+      "domainMeta": {
+        "entryPoint": "packages/core/core-flows/src/order/workflows/payments/refund-captured-payments.ts",
+        "entryType": "manual"
+      }
+    },
+    {
+      "id": "step:refund:paid",
+      "type": "step",
+      "name": "Captures",
+      "summary": "Keep payments with at least one capture.",
+      "tags": [],
+      "complexity": "simple",
+      "lineRange": [
+        50,
+        61
+      ],
+      "filePath": "packages/core/core-flows/src/order/workflows/payments/refund-captured-payments.ts"
+    },
+    {
+      "id": "step:refund:balance",
+      "type": "step",
+      "name": "Net balance",
+      "summary": "Subtract earlier refunds per payment. Keep positive balances only.",
+      "tags": [],
+      "complexity": "simple",
+      "lineRange": [
+        62,
+        84
+      ],
+      "filePath": "packages/core/core-flows/src/order/workflows/payments/refund-captured-payments.ts"
+    },
+    {
+      "id": "step:refund:check",
+      "type": "step",
+      "name": "Total > 0 ?",
+      "summary": "Sum the refundable amounts. Only a positive total invokes the refund workflow.",
+      "tags": [],
+      "complexity": "simple",
+      "lineRange": [
+        87,
+        99
+      ],
+      "filePath": "packages/core/core-flows/src/order/workflows/payments/refund-captured-payments.ts"
+    },
+    {
+      "id": "step:refund:send",
+      "type": "step",
+      "name": "Issue refund",
+      "summary": "Pass the positive balances to the refund workflow.",
+      "tags": [],
+      "complexity": "simple",
+      "lineRange": [
+        96,
+        100
+      ],
+      "filePath": "packages/core/core-flows/src/order/workflows/payments/refund-captured-payments.ts"
+    },
+    {
+      "id": "step:refund:empty",
+      "type": "step",
+      "name": "Return [ ]",
+      "summary": "With no balance to return, the workflow skips the refund and falls back to an empty list.",
+      "tags": [],
+      "complexity": "simple",
+      "lineRange": [
+        102,
+        106
+      ],
+      "filePath": "packages/core/core-flows/src/order/workflows/payments/refund-captured-payments.ts"
+    }
+  ],
+  "edges": [
+    {
+      "source": "domain:orders",
+      "type": "contains_flow",
+      "target": "flow:order",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "flow:order",
+      "target": "step:order:load",
+      "type": "flow_step",
+      "weight": 0.2,
+      "direction": "forward"
+    },
+    {
+      "source": "flow:order",
+      "target": "step:order:guard",
+      "type": "flow_step",
+      "weight": 0.4,
+      "direction": "forward"
+    },
+    {
+      "source": "flow:order",
+      "target": "step:order:fork",
+      "type": "flow_step",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "flow:order",
+      "target": "step:order:credit",
+      "type": "flow_step",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "flow:order",
+      "target": "step:order:close",
+      "type": "flow_step",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "domain:orders",
+      "type": "contains_flow",
+      "target": "flow:parallel",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "flow:parallel",
+      "target": "step:parallel:batch",
+      "type": "flow_step",
+      "weight": 0.2,
+      "direction": "forward"
+    },
+    {
+      "source": "flow:parallel",
+      "target": "step:parallel:refund",
+      "type": "flow_step",
+      "weight": 0.4,
+      "direction": "forward"
+    },
+    {
+      "source": "flow:parallel",
+      "target": "step:parallel:release",
+      "type": "flow_step",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "flow:parallel",
+      "target": "step:parallel:void",
+      "type": "flow_step",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "flow:parallel",
+      "target": "step:parallel:emit",
+      "type": "flow_step",
+      "weight": 1,
+      "direction": "forward"
+    },
+    {
+      "source": "domain:orders",
+      "type": "contains_flow",
+      "target": "flow:refund",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "flow:refund",
+      "target": "step:refund:paid",
+      "type": "flow_step",
+      "weight": 0.2,
+      "direction": "forward"
+    },
+    {
+      "source": "flow:refund",
+      "target": "step:refund:balance",
+      "type": "flow_step",
+      "weight": 0.4,
+      "direction": "forward"
+    },
+    {
+      "source": "flow:refund",
+      "target": "step:refund:check",
+      "type": "flow_step",
+      "weight": 0.6,
+      "direction": "forward"
+    },
+    {
+      "source": "flow:refund",
+      "target": "step:refund:send",
+      "type": "flow_step",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "flow:refund",
+      "target": "step:refund:empty",
+      "type": "flow_step",
+      "weight": 1,
+      "direction": "forward"
+    }
+  ]
+}

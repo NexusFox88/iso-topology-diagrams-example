@@ -1,0 +1,104 @@
+{
+  "bots": [
+    {
+      "id": "b-coord",
+      "name": "Coordinator",
+      "engine": "claude",
+      "delegation": null,
+      "chats": [
+        {
+          "id": "baed652c-0dbf-4757-b0ac-4151ece82d46",
+          "home": false,
+          "cleanTitle": "Coordinate api-server pool verification",
+          "status": "running",
+          "askText": null,
+          "itemId": 101,
+          "workers": []
+        },
+        {
+          "id": "chat-coord-home",
+          "home": true,
+          "cleanTitle": "Home",
+          "status": "active",
+          "askText": null,
+          "itemId": null,
+          "workers": []
+        }
+      ]
+    },
+    {
+      "id": "b-fe",
+      "name": "Frontend Bot",
+      "engine": "gemini",
+      "delegation": {
+        "active": true,
+        "parentBotId": "b-coord",
+        "parentChatId": "baed652c-0dbf-4757-b0ac-4151ece82d46",
+        "targetChatId": "d72ab7f2-b15a-4056-8827-11236533fd40",
+        "kind": "handoff",
+        "subject": "Verify the web layout"
+      },
+      "chats": [
+        {
+          "id": "d72ab7f2-b15a-4056-8827-11236533fd40",
+          "home": false,
+          "cleanTitle": "Implement web-app layout grid",
+          "status": "running",
+          "askText": null,
+          "itemId": null,
+          "workers": []
+        },
+        {
+          "id": "home-Frontend Bot",
+          "home": true,
+          "cleanTitle": "Home",
+          "status": "active",
+          "askText": null,
+          "itemId": null,
+          "workers": []
+        }
+      ]
+    },
+    {
+      "id": "b-be",
+      "name": "Backend Bot",
+      "engine": "codex",
+      "delegation": {
+        "active": true,
+        "parentBotId": "b-coord",
+        "parentChatId": "baed652c-0dbf-4757-b0ac-4151ece82d46",
+        "targetChatId": "928edda5-9772-4b10-9070-19ddedb8bc4e",
+        "kind": "question",
+        "subject": "Verify api-server pool config"
+      },
+      "chats": [
+        {
+          "id": "928edda5-9772-4b10-9070-19ddedb8bc4e",
+          "home": true,
+          "cleanTitle": "Home",
+          "status": "running",
+          "askText": null,
+          "itemId": null,
+          "workers": [
+            {
+              "id": "worker-pool",
+              "dispatchId": null,
+              "title": "Pool audit",
+              "status": "working",
+              "repoName": "api-server",
+              "branch": "test/pool"
+            },
+            {
+              "id": "worker-smoke",
+              "dispatchId": null,
+              "title": "API smoke",
+              "status": "working",
+              "repoName": "api-server",
+              "branch": "test/smoke"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

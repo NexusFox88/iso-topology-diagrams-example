@@ -16,6 +16,8 @@ maintained by the iso-topology team.
 
 [Which SAS hop do two shelves share?](truenas-jbod/) · Trace a failed path and a missing path from a TrueNAS JBOD UI snapshot. [Watch the 14-second replay](truenas-jbod/walkthrough/bay05.gif).
 
+[Follow a Medusa cancellation into its refund branch](flow-replay/understand-anything/) · [Find the chat responsible for an Orca worker](flow-replay/agent-panorama/). Both examples include offline replays and editable projects.
+
 [Check a cable move and replay a WAN outage](network-events/) · [Export an EventCatalog payment flow to Mermaid, SVG or PNG](network-events/EVENTCATALOG.md)
 
 [Which handoffs were logged?](handoff-review/) · Compare an MAS Office team plan with its event log, then follow a return trip back to the sender.

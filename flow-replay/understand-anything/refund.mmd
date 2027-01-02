@@ -1,0 +1,10 @@
+flowchart LR
+  paid["Captures"]
+  balance["Net balance"]
+  check["Total > 0 ?"]
+  send["Issue refund"]
+  empty["Return [ ]"]
+  paid --> balance
+  balance --> check
+  check -->|Yes| send
+  check -->|No| empty

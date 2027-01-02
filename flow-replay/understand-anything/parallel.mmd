@@ -1,0 +1,10 @@
+flowchart TB
+  batch["In parallel"]
+  refund["Refund"]
+  release["Release stock"]
+  void["Void payment"]
+  emit["Emit event"]
+  batch --> refund
+  batch --> release
+  batch --> void
+  batch --> emit

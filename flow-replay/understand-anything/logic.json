@@ -1,0 +1,245 @@
+{
+  "detail": {
+    "step:order:load": {
+      "id": "load",
+      "icon": "Database",
+      "focus": 137,
+      "code": [
+        "  cancelOrderWorkflowId,",
+        "  (input: WorkflowData<OrderWorkflow.CancelOrderWorkflowInput>) => {",
+        "    const orderQuery = useQueryGraphStep({",
+        "      entity: \"order\",",
+        "      fields: ["
+      ]
+    },
+    "step:order:guard": {
+      "id": "guard",
+      "icon": "ShieldCheck",
+      "focus": 81,
+      "code": [
+        "    throwIfOrderIsCancelled({ order })",
+        "",
+        "    if (order.status === OrderStatus.COMPLETED) {",
+        "      throw new MedusaError(",
+        "        MedusaError.Types.NOT_ALLOWED,"
+      ]
+    },
+    "step:order:fork": {
+      "id": "fork",
+      "icon": "Split",
+      "focus": 182,
+      "child": "parallel",
+      "code": [
+        "    })",
+        "",
+        "    const [refundedPayments, deletedReservationIds] = parallelize(",
+        "      refundCapturedPaymentsWorkflow.runAsStep({",
+        "        input: { order_id: order.id, created_by: input.canceled_by },"
+      ]
+    },
+    "step:order:credit": {
+      "id": "credit",
+      "icon": "ReceiptText",
+      "focus": 252,
+      "code": [
+        "    )",
+        "",
+        "    createOrderRefundCreditLinesWorkflow.runAsStep({",
+        "      input: {",
+        "        order_id: order.id,"
+      ]
+    },
+    "step:order:close": {
+      "id": "close",
+      "icon": "PackageCheck",
+      "focus": 272,
+      "code": [
+        "    })",
+        "",
+        "    cancelOrdersStep({ orderIds: [order.id] })",
+        "",
+        "    const orderCanceled = createHook(\"orderCanceled\", {"
+      ]
+    },
+    "step:parallel:batch": {
+      "id": "batch",
+      "icon": "Split",
+      "focus": 182,
+      "code": [
+        "    })",
+        "",
+        "    const [refundedPayments, deletedReservationIds] = parallelize(",
+        "      refundCapturedPaymentsWorkflow.runAsStep({",
+        "        input: { order_id: order.id, created_by: input.canceled_by },"
+      ]
+    },
+    "step:parallel:refund": {
+      "id": "refund",
+      "icon": "Undo2",
+      "focus": 183,
+      "child": "refund",
+      "code": [
+        "",
+        "    const [refundedPayments, deletedReservationIds] = parallelize(",
+        "      refundCapturedPaymentsWorkflow.runAsStep({",
+        "        input: { order_id: order.id, created_by: input.canceled_by },",
+        "      }),"
+      ]
+    },
+    "step:parallel:release": {
+      "id": "release",
+      "icon": "Boxes",
+      "focus": 186,
+      "code": [
+        "        input: { order_id: order.id, created_by: input.canceled_by },",
+        "      }),",
+        "      deleteReservationsByLineItemsStep(lineItemIds),",
+        "      cancelPaymentStep({ paymentIds: uncapturedPaymentIds }),",
+        "      emitEventStep({"
+      ]
+    },
+    "step:parallel:void": {
+      "id": "void",
+      "icon": "CreditCard",
+      "focus": 187,
+      "code": [
+        "      }),",
+        "      deleteReservationsByLineItemsStep(lineItemIds),",
+        "      cancelPaymentStep({ paymentIds: uncapturedPaymentIds }),",
+        "      emitEventStep({",
+        "        eventName: OrderWorkflowEvents.CANCELED,"
+      ]
+    },
+    "step:parallel:emit": {
+      "id": "emit",
+      "icon": "Radio",
+      "focus": 189,
+      "code": [
+        "      cancelPaymentStep({ paymentIds: uncapturedPaymentIds }),",
+        "      emitEventStep({",
+        "        eventName: OrderWorkflowEvents.CANCELED,",
+        "        data: { id: order.id },",
+        "      })"
+      ]
+    },
+    "step:refund:paid": {
+      "id": "paid",
+      "icon": "Wallet",
+      "focus": 60,
+      "code": [
+        "",
+        "        const capturedPayments = payments.filter(",
+        "          (payment) => payment.captures?.length",
+        "        )",
+        ""
+      ]
+    },
+    "step:refund:balance": {
+      "id": "balance",
+      "icon": "Calculator",
+      "focus": 74,
+      "code": [
+        "            )",
+        "",
+        "            const amountToRefund = MathBN.sub(capturedAmount, refundedAmount)",
+        "",
+        "            return {"
+      ]
+    },
+    "step:refund:check": {
+      "id": "check",
+      "icon": "GitFork",
+      "focus": 97,
+      "code": [
+        "",
+        "    const refundedPayments = when({ totalCaptured }, ({ totalCaptured }) => {",
+        "      return !!MathBN.gt(totalCaptured, 0)",
+        "    }).then(() => {",
+        "      return refundPaymentsWorkflow.runAsStep({ input: refundPaymentsData })"
+      ]
+    },
+    "step:refund:send": {
+      "id": "send",
+      "icon": "Banknote",
+      "focus": 99,
+      "code": [
+        "      return !!MathBN.gt(totalCaptured, 0)",
+        "    }).then(() => {",
+        "      return refundPaymentsWorkflow.runAsStep({ input: refundPaymentsData })",
+        "    })",
+        ""
+      ]
+    },
+    "step:refund:empty": {
+      "id": "empty",
+      "icon": "Braces",
+      "focus": 104,
+      "code": [
+        "    const response = transform(",
+        "      { refundedPayments },",
+        "      ({ refundedPayments }) => refundedPayments ?? []",
+        "    )",
+        "    return new WorkflowResponse(response as PaymentDTO[])"
+      ]
+    }
+  },
+  "layers": {
+    "order": [
+      [
+        "load",
+        "guard"
+      ],
+      [
+        "guard",
+        "fork"
+      ],
+      [
+        "fork",
+        "credit"
+      ],
+      [
+        "credit",
+        "close"
+      ]
+    ],
+    "parallel": [
+      [
+        "batch",
+        "refund"
+      ],
+      [
+        "batch",
+        "release"
+      ],
+      [
+        "batch",
+        "void"
+      ],
+      [
+        "batch",
+        "emit"
+      ]
+    ],
+    "refund": [
+      [
+        "paid",
+        "balance"
+      ],
+      [
+        "balance",
+        "check"
+      ],
+      [
+        "check",
+        "send",
+        "Yes"
+      ],
+      [
+        "check",
+        "empty",
+        "No"
+      ]
+    ]
+  },
+  "revision": "15f04e74b17149bd7dd6eaaa5918def52d85d74b"
+}

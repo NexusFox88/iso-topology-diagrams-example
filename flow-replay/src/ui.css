@@ -1,0 +1,1027 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Plex, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+}
+button,
+a {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-weight: 500;
+  transition:
+    color 0.15s,
+    background 0.15s;
+}
+button {
+  border: none;
+  padding: 0;
+  background: none;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+button:hover,
+a:hover {
+  color: var(--acc);
+}
+.ua,
+.orca {
+  --bg: #100f0e;
+  --panel: #151413;
+  --line: #322d28;
+  --soft: #211f1c;
+  --ink: #f7f1e8;
+  --sub: #b4a99d;
+  --acc: #ebba80;
+  --press: #2f2922;
+  --grid: #c4956726;
+  --btn: #1a130a;
+  background: var(--bg);
+  color: var(--ink);
+  height: 100dvh;
+  min-height: 620px;
+  display: flex;
+  flex-direction: column;
+}
+.orca {
+  --bg: #f6f8fc;
+  --panel: #fff;
+  --line: #d9e0eb;
+  --soft: #f0f4fa;
+  --ink: #16243d;
+  --sub: #586982;
+  --acc: #255de2;
+  --press: #eaf1ff;
+  --grid: #7a98c74a;
+  --btn: white;
+  font-family: Manrope, sans-serif;
+  font-weight: 550;
+}
+header,
+.topline,
+.asidehead,
+.eyebrow,
+.modes,
+.sub,
+.tools,
+footer,
+.legend,
+.bar,
+.listing > div,
+.amount > div {
+  display: flex;
+  align-items: center;
+}
+header {
+  height: 62px;
+  flex: none;
+  background: var(--panel);
+  padding: 0 25px;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+header > .lucide,
+.crumb {
+  color: var(--sub);
+}
+.brand {
+  font-weight: 650;
+  font-size: 17px;
+  letter-spacing: -0.5px;
+  gap: 11px;
+}
+.ua .brand svg {
+  color: var(--acc);
+}
+.orca .brand {
+  font-weight: 820;
+  font-size: 20px;
+}
+.bar {
+  height: 20px;
+  border-right: 1px solid var(--line);
+  margin: 0 6px;
+}
+.space {
+  flex: 1;
+}
+.export {
+  border: 1px solid var(--line);
+  padding: 8px 13px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+main {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+.orca main {
+  flex-direction: row-reverse;
+}
+section {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background-image: radial-gradient(var(--grid) 1px, transparent 1.2px);
+  background-size: 21px 21px;
+  isolation: isolate;
+}
+section:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(var(--bg), transparent 24%, transparent 80%, var(--bg)),
+    radial-gradient(ellipse at 50% 50%, #96552010, transparent 66%);
+}
+.orca section:before {
+  background:
+    linear-gradient(var(--bg), transparent 22%, transparent 84%, var(--bg)),
+    radial-gradient(ellipse at 50% 50%, #508cf811, transparent 70%);
+}
+.topline {
+  justify-content: space-between;
+  padding: 26px 32px 0;
+  gap: 12px;
+  z-index: 1;
+}
+.eyebrow,
+.proof,
+.listing,
+.tools,
+.tick small,
+.edgeLabel {
+  font:
+    12px IBM,
+    monospace;
+}
+.eyebrow {
+  gap: 8px;
+  color: var(--acc);
+  letter-spacing: 0.04em;
+}
+.eyebrow button {
+  font: inherit;
+}
+.orca .eyebrow {
+  color: var(--sub);
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font:
+    400 clamp(32px, 2.7vw, 47px) Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  margin-top: 6px;
+}
+.orca h1 {
+  font:
+    780 clamp(29px, 2.3vw, 42px) Manrope,
+    sans-serif;
+  letter-spacing: -0.045em;
+}
+.modes,
+.tools {
+  border: 1px solid var(--line);
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--sub);
+  gap: 2px;
+}
+.modes button,
+.tools button {
+  padding: 7px 12px;
+  border-radius: 5px;
+  font-size: 13px;
+  gap: 6px;
+  min-height: 32px;
+}
+.modes button[aria-pressed='true'],
+.amount button[aria-pressed='true'] {
+  background: var(--press);
+  color: var(--acc);
+}
+.stage {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.stage:active {
+  cursor: grabbing;
+}
+.world {
+  position: absolute;
+  inset: 0 1%;
+  transition: transform 0.16s ease-out;
+}
+.scene,
+.mermaid,
+.mermaid svg {
+  height: 100%;
+  width: 100%;
+  display: block;
+  overflow: visible;
+}
+.mermaid svg {
+  max-width: none !important;
+}
+.mermaid {
+  padding: 3%;
+  display: grid;
+  place-items: center;
+}
+.part {
+  cursor: pointer;
+  transition: opacity 0.28s;
+  outline: 0;
+}
+.part .piece {
+  transition: transform 0.28s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.part:hover .piece,
+.part:focus-visible .piece {
+  transform: translateY(-6px);
+}
+.ring {
+  opacity: 0;
+}
+.chosen .ring,
+.part:focus-visible .ring {
+  opacity: 1;
+}
+.chosen .base {
+  filter: drop-shadow(0 4px 16px #e6a14c36);
+}
+.orca .base {
+  filter: drop-shadow(0 18px 18px #1c478622);
+}
+.orca .chosen .base {
+  filter: drop-shadow(0 12px 20px #1b4dc54d);
+}
+.botlabel,
+.edgeLabel {
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 9px;
+  stroke-linejoin: round;
+}
+.edgeLabel {
+  font-size: 22px;
+}
+.muted {
+  opacity: 0.28;
+}
+.muted:hover {
+  opacity: 0.76;
+}
+.packet {
+  animation: dash 1.65s linear infinite;
+}
+.eyes {
+  animation: blink 4s infinite;
+  transform-origin: 28px 23px;
+}
+.scene,
+.detail {
+  animation: appear 0.34s ease-out;
+}
+.orca .scene {
+  animation: none;
+}
+@keyframes appear {
+  from {
+    opacity: 0.12;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes dash {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes blink {
+  0%,
+  47%,
+  51%,
+  100% {
+    transform: none;
+  }
+  49% {
+    transform: scaleY(0.1);
+  }
+}
+.sub {
+  padding: 5px 30px 20px;
+  color: var(--sub);
+  font-size: 14px;
+}
+.tools button {
+  padding: 6px 9px;
+  font-size: 12px;
+}
+.legend {
+  gap: 9px;
+  font-size: 12px;
+}
+.legend i {
+  border-radius: 3px;
+  width: 11px;
+  height: 11px;
+  background: #3268ed;
+}
+.legend i + i {
+  background: white;
+  border: 1px solid #8e9fbd;
+  margin-left: 12px;
+}
+.legend i + i + i {
+  background: #ffbd51;
+  border-color: #df8a1f;
+}
+footer {
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+  min-height: 74px;
+  gap: 6px;
+  padding: 0 25px;
+  overflow: auto;
+}
+footer button {
+  white-space: nowrap;
+  font-size: 13px;
+  justify-content: center;
+  height: 38px;
+  border-radius: 5px;
+  padding: 0 10px;
+}
+.play {
+  background: var(--ink);
+  color: var(--bg);
+  min-width: 110px;
+  font-weight: 600;
+  margin-right: 12px;
+}
+.play:hover {
+  background: var(--acc);
+  color: var(--btn);
+}
+.tick {
+  color: var(--sub);
+  flex: 1;
+}
+.tick[data-now='true'] {
+  background: var(--press);
+  color: var(--acc);
+}
+.tick small {
+  opacity: 0.72;
+  font-size: 11px;
+}
+aside {
+  width: clamp(316px, 25.8vw, 420px);
+  background: var(--panel);
+  border-left: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+.orca aside {
+  width: clamp(266px, 21vw, 346px);
+  border-right: 1px solid var(--line);
+  border-left: none;
+}
+.asidehead {
+  padding: 20px 23px;
+  color: var(--sub);
+  font-size: 13px;
+  border-bottom: 1px solid var(--line);
+}
+.asidehead strong {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.detail {
+  padding: 32px 24px 20px;
+}
+.detail h2 {
+  font:
+    400 32px Georgia,
+    serif;
+  margin: 10px 0;
+  letter-spacing: -0.03em;
+}
+.detail p {
+  color: var(--sub);
+  font-size: 15px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.action {
+  background: var(--acc);
+  color: var(--btn);
+  padding: 11px 16px;
+  margin: 22px 0 0;
+  border-radius: 5px;
+  justify-content: space-between;
+  width: 100%;
+  font-weight: 600;
+}
+.action:hover {
+  filter: brightness(1.1);
+  color: var(--btn);
+}
+.source {
+  margin: 29px -3px 16px;
+}
+.source > a {
+  font-size: 13px;
+  margin-bottom: 12px;
+  word-break: break-word;
+}
+.source svg {
+  flex: none;
+}
+.listing {
+  background: #0c0b0a;
+  color: #c3bbb1;
+  line-height: 1.85;
+  border: 1px solid var(--line);
+  padding: 12px 0;
+  border-radius: 5px;
+}
+.listing > div {
+  align-items: baseline;
+  padding: 1px 8px;
+}
+.listing small {
+  color: #928577;
+  min-width: 31px;
+  text-align: right;
+  padding-right: 11px;
+}
+.listing code {
+  font: inherit;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.listing .line {
+  color: #ffcb8c;
+  background: #d59a5322;
+}
+.jump,
+.copy {
+  color: var(--sub);
+  font-size: 13px;
+}
+.proof {
+  color: var(--sub);
+  margin-top: auto;
+  padding: 19px 24px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+}
+.amount {
+  margin-top: 22px;
+  color: var(--sub);
+  font-size: 13px;
+}
+.amount button {
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+.amount > div {
+  margin: 10px 0;
+}
+.amount > div + div {
+  border: 1px solid var(--line);
+  padding: 3px;
+  width: fit-content;
+  border-radius: 6px;
+}
+.team {
+  padding: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.team button {
+  padding: 8px 12px;
+  width: 100%;
+  font-weight: 680;
+  gap: 11px;
+  border-radius: 6px;
+}
+.team button[aria-pressed='true'],
+.team button:hover {
+  background: var(--press);
+  color: var(--acc);
+}
+.avatar {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 6px;
+  font-size: 12px;
+  min-width: 25px;
+  padding: 3px;
+}
+.team .nested {
+  padding-left: 46px;
+  color: var(--sub);
+  font-weight: 550;
+  font-size: 13px;
+}
+.orca i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background: #17ac83;
+  border-radius: 50%;
+}
+.orca .legend i {
+  border-radius: 2px;
+  background: #376bea;
+  width: 12px;
+  height: 12px;
+}
+.orca .legend i + i {
+  background: white;
+}
+.orca .legend i + i + i,
+.orca i.amber {
+  background: #f5a324;
+}
+.orca i.indicator {
+  background: var(--acc);
+}
+.orca i.active {
+  background: #9eacc6;
+}
+.orca .detail {
+  padding-top: 24px;
+}
+.orca .detail h2 {
+  font:
+    750 24px Manrope,
+    sans-serif;
+}
+.orca .detail p {
+  font-size: 14px;
+}
+.orca dl {
+  margin: 20px 0;
+  font-size: 13px;
+}
+.orca dl div {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+}
+.orca dt {
+  color: var(--sub);
+}
+.orca dd {
+  margin: 0;
+  font-weight: 650;
+}
+.full aside {
+  display: none;
+}
+@media (max-width: 1100px) {
+  footer {
+    padding: 0 12px;
+    gap: 2px;
+  }
+  .tick {
+    padding: 0 6px;
+  }
+  .tick small {
+    display: none;
+  }
+  .topline {
+    padding: 20px 20px 0;
+  }
+  .sub {
+    padding: 6px 15px 15px;
+  }
+  .ua .sub > span:first-child {
+    font-size: 12px;
+  }
+  .modes button {
+    padding: 6px 9px;
+  }
+  .play {
+    margin-right: 4px;
+  }
+  .detail {
+    padding: 22px 17px;
+  }
+  .modes svg {
+    display: none;
+  }
+}
+@media (max-width: 850px) {
+  header {
+    height: 52px;
+    gap: 9px;
+    padding: 0 16px;
+    font-size: 12px;
+  }
+  .crumb,
+  .bar,
+  .export span {
+    display: none;
+  }
+  .brand {
+    font-size: 14px;
+  }
+  .export {
+    padding: 6px;
+  }
+  main,
+  .orca main {
+    display: block;
+    overflow: auto;
+  }
+  section {
+    height: 62dvh;
+    min-height: 445px;
+  }
+  .full section {
+    height: 100%;
+  }
+  aside,
+  .orca aside {
+    width: 100%;
+    border: none;
+  }
+  .topline {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 13px 16px 0;
+  }
+  .eyebrow {
+    font-size: 11px;
+  }
+  h1,
+  .orca h1 {
+    font-size: 25px;
+  }
+  .modes button {
+    font-size: 11px;
+    min-height: 26px;
+  }
+  .sub {
+    font-size: 12px;
+    padding: 0 13px 9px;
+  }
+  .sub span:first-child,
+  .legend {
+    display: none;
+  }
+  .tools button {
+    min-height: 25px;
+    padding: 4px 7px;
+  }
+  .asidehead {
+    padding: 12px 18px;
+  }
+  .detail {
+    padding: 16px 18px;
+  }
+  .orca .team {
+    display: flex;
+    gap: 6px;
+    overflow: auto;
+    padding: 7px;
+  }
+  .orca .team button {
+    min-width: max-content;
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+  .orca .team .nested {
+    padding-left: 12px;
+  }
+  .orca .asidehead {
+    display: none;
+  }
+  .detail h2 {
+    font-size: 24px;
+  }
+  footer {
+    min-height: 55px;
+  }
+  footer button {
+    font-size: 12px;
+    height: 32px;
+  }
+  .play {
+    min-width: 84px;
+  }
+  .tick {
+    padding: 0 8px;
+  }
+  .world {
+    inset: 0;
+  }
+  .orca .detail {
+    padding-top: 16px;
+  }
+  .action {
+    margin-top: 10px;
+  }
+  .detail p {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  .packet,
+  .eyes,
+  .scene,
+  .detail,
+  .part .piece {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.mermaid .node {
+  cursor: pointer;
+}
+.mermaid .node:hover {
+  filter: brightness(1.5);
+}
+.trail {
+  color: var(--acc);
+  font-weight: 680;
+}
+.team {
+  flex: none;
+}
+.muted {
+  opacity: 0.39;
+}
+.part:hover .piece,
+.part:focus-visible .piece {
+  transform: translateY(-3px);
+}
+.ua .chosen .base {
+  filter: drop-shadow(0 6px 19px #e6a14c47);
+}
+.scene {
+  font-family: Manrope;
+}
+.edgeLabel {
+  font-size: 22px;
+}
+.ua .scene text {
+  font-weight: 750;
+}
+.ua .scene .edgeLabel {
+  font-weight: 500;
+}
+.ui {
+  overflow: hidden;
+}
+@media (max-width: 660px) {
+  header {
+    gap: 8px;
+  }
+  .brand {
+    white-space: nowrap;
+  }
+  .topline {
+    gap: 8px;
+    padding-top: 10px;
+  }
+  .ua .topline {
+    display: block;
+  }
+  .ua .modes {
+    margin-top: 10px;
+    width: fit-content;
+  }
+  .ua .modes button {
+    padding: 4px 14px;
+  }
+  .orca .topline {
+    padding: 15px 12px 0;
+  }
+  .orca h1 {
+    font-size: 22px;
+  }
+  .eyebrow {
+    font-size: 10px;
+  }
+  .orca .modes {
+    gap: 0;
+  }
+  .orca .modes button {
+    padding: 4px 5px;
+  }
+  .edgeLabel {
+    font-size: 33px;
+  }
+  .orca .edgeLabel {
+    display: none;
+  }
+  .trail {
+    font-size: 10px;
+  }
+  .tools button {
+    padding: 4px;
+  }
+  .stage .botlabel {
+    stroke-width: 12px;
+  }
+  .play {
+    position: sticky;
+    left: 0;
+    box-shadow:
+      -16px 0 var(--panel),
+      4px 0 var(--panel);
+    z-index: 2;
+  }
+  .orca .team {
+    flex-wrap: wrap;
+  }
+  .orca .team button {
+    font-size: 11px;
+    gap: 5px;
+  }
+  .orca .team .nested {
+    padding-left: 6px;
+  }
+  .ua section {
+    height: 65dvh;
+  }
+  .sub {
+    font-size: 12px;
+  }
+}
+.mark {
+  height: 28px;
+  width: 28px;
+  object-fit: contain;
+}
+.orca .mark {
+  filter: brightness(0.2);
+}
+.compact {
+  display: none;
+}
+@media (max-width: 850px) {
+  .tick {
+    display: none;
+  }
+  .compact {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .compact select {
+    appearance: none;
+    text-align: center;
+    text-align-last: center;
+    width: 135px;
+    background: var(--press);
+    border: none;
+    color: var(--acc);
+    font: 600 13px Plex;
+    height: 32px;
+    border-radius: 4px;
+  }
+  footer {
+    justify-content: space-between;
+  }
+  .compact button {
+    padding: 4px;
+  }
+  .team {
+    display: none !important;
+  }
+  .orca .detail {
+    padding: 18px;
+  }
+  .orca .detail h2 {
+    margin: 4px 0;
+  }
+  .orca .action {
+    margin-top: 10px;
+  }
+  .orca dl {
+    margin: 12px 0;
+  }
+  .orca .proof {
+    padding: 10px 18px;
+  }
+  .mark {
+    width: 20px;
+    height: 20px;
+  }
+}
+@media (max-width: 500px) {
+  .orca section {
+    height: 54dvh;
+    min-height: 376px;
+  }
+  .ua section {
+    height: 59dvh;
+    min-height: 416px;
+  }
+  .ua .detail {
+    padding: 14px 16px;
+  }
+  .ua .asidehead {
+    padding: 9px 16px;
+  }
+  .ua h1 {
+    font-size: 23px;
+  }
+  .compact {
+    gap: 4px;
+  }
+  .compact select {
+    width: 120px;
+  }
+  .compact button {
+    padding: 4px 2px;
+  }
+  .brand {
+    gap: 4px;
+  }
+  header {
+    gap: 6px;
+  }
+  .eyebrow {
+    letter-spacing: 0;
+  }
+  .modes button {
+    min-height: 23px;
+  }
+  .ua .stage {
+    overflow: visible;
+  }
+  .topline,
+  .sub,
+  footer {
+    position: relative;
+    z-index: 2;
+  }
+  .ua .stage {
+    overflow: hidden;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .orca .part .base,
+  .orca .bot {
+    animation: mount 0.48s cubic-bezier(0.1, 0.7, 0.22, 1);
+  }
+  @keyframes mount {
+    from {
+      opacity: 0;
+      translate: 0 -14px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}
+.mermaid .match rect {
+  fill: #614322 !important;
+  stroke: #ffcf95 !important;
+  stroke-width: 2.2 !important;
+}
+.orca .detail p {
+  overflow-wrap: anywhere;
+}

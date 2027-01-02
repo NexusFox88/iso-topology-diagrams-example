@@ -1,0 +1,23 @@
+{
+  "name": "flow-replay-examples",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/ibm-plex-sans": "6.0.3",
+    "@fontsource-variable/manrope": "6.0.1",
+    "@fontsource/ibm-plex-mono": "6.0.2",
+    "@nexusfox88/iso-topology-sdk": "0.1.0",
+    "esbuild": "0.28.2",
+    "lucide-react": "1.98.0",
+    "mermaid": "11.12.2",
+    "playwright": "1.66.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "private": true,
+  "scripts": {
+    "build": "node src/render.mjs && node src/mermaid.mjs && node src/pack.mjs",
+    "test": "node --test src/adapters.test.mjs && node src/verify.mjs"
+  }
+}
