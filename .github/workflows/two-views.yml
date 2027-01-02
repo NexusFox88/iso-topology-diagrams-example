@@ -1,0 +1,37 @@
+name: Check flat and isometric diagrams
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['two-views/**', 'atlas/**/diagram.isotopo.json', 'cloud-handoff/**', '.github/workflows/two-views.yml']
+  pull_request:
+    paths: ['two-views/**', 'atlas/**/diagram.isotopo.json', 'cloud-handoff/**', '.github/workflows/two-views.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      ISOTOPO_TELEMETRY: 'off'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install the public CLI and MCP server
+        run: |
+          npm install --prefix "$RUNNER_TEMP/cli" --no-save --ignore-scripts @nexusfox88/iso-topology@0.36.0
+          echo "$RUNNER_TEMP/cli/node_modules/.bin" >> "$GITHUB_PATH"
+          python -m pip install PyYAML==6.0.2
+      - name: Compare source graphs with both SVGs
+        run: |
+          python two-views/check.py
+          python -m unittest discover -s two-views -v
+      - name: Replay the Studio handoff and reject the wrong write
+        run: python cloud-handoff/replay.py

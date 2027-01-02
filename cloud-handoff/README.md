@@ -21,7 +21,7 @@ sample inputs. Nothing connects to an AWS account or deploys infrastructure.
 Use Node.js, npm and Python 3.10 or newer. In the extracted folder run
 
 ```sh
-npm install --global @nexusfox88/iso-topology@0.30.0
+npm install --global @nexusfox88/iso-topology@0.36.0
 isotopo --version
 python3 replay.py
 isotopo review studio.isotopo.json proposed.isotopo.json
@@ -40,6 +40,6 @@ and open it with `isotopo studio mine.isotopo.json`. Change the reporting
 connection in Source. Compare your copy against the saved file. The
 [rule](expected.json) protects this particular review, including port choices.
 
-[Try the two-session Claude Code exercise](https://iso-topology.beauty/guides/claude-code-architecture-diagram#continue-from-a-saved-cloud-diagram).
+[Try a second Claude Code session against the saved file](claude-code.md).
 The supplied projects are reproducible fixtures. The recording shows automated
 Studio controls and an MCP edit. It does not record a Claude Code conversation.

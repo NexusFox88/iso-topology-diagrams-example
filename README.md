@@ -4,6 +4,8 @@ A small, working iso-topology example: edit `architecture.yaml`, push the change
 and GitHub Actions redraws `docs/architecture.svg`. This repository contains working examples
 maintained by the iso-topology team.
 
+[Compare flat and isometric diagrams](two-views/) for Kubernetes, an office network, a data pipeline, Google Cloud and Azure. [Test a Claude Code handoff](cloud-handoff/claude-code.md) where one connection can change and four must stay put.
+
 [Run five more examples](cases/) with Quarkus Dev UI, Excalidraw, Jaeger traces, Drizzle migrations and Google ADK.
 
 [Embed two views in a service page](graph-view/) · [Trace the payment event](network-events/EVENTCATALOG.md) · [Move reporting reads to Replica while Orders keeps writing to Primary](https://nexusfox88.github.io/iso-topology/?example=replica&utm_source=github&utm_medium=example&utm_campaign=replica)
